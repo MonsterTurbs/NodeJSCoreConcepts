@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NodeJS Study Notes – Beginner Friendly</title>
+  <title>Kilalanin natin ang Node.js, paisa-isang piraso ☕</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -60,133 +60,9 @@
       }
     }
   </style>
+<link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
+<script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📘 NodeJS Core Concepts: Beginner-Friendly Study Notes</h1>
-  <div class="container">
-    <!-- Card 1: Welcome & Course Focus -->
-    <div class="card">
-      <h2>👋 Welcome & Course Focus</h2>
-      <ul>
-        <li><span class="emoji">😊</span>Hi and welcome to our NodeJS course!</li>
-        <li><span class="emoji">🚫</span>This is <strong>not</strong> an Express.js, MongoDB, or TypeScript course.</li>
-        <li><span class="emoji">✔️</span>We will focus on <strong>NodeJS fundamentals</strong> only.</li>
-        <li><span class="emoji">ℹ️</span>Other tools like MySQL, Redis, TypeScript are important but separate—this course will mention them but not teach them in depth.</li>
-        <li><span class="emoji">🔗</span>After you master NodeJS, you can easily learn and use any npm package on your own.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Importance of Fundamentals -->
-    <div class="card">
-      <h2>🔧 Why Fundamentals Matter</h2>
-      <ul>
-        <li><span class="emoji">💡</span>Knowing patterns is okay, but understanding <strong>how things really work</strong> is better.</li>
-        <li><span class="emoji">🔬</span>Before using modules (e.g., <code>net</code> or <code>http</code>), learn underlying concepts (TCP, IP, HTTP).</li>
-        <li><span class="emoji">📊</span>If you only learn “how to call a function,” you’ll struggle when building complex tools (like a custom Express-like framework).</li>
-        <li><span class="emoji">🔥</span>Fundamentals are the building blocks:  
-          <ul>
-            <li><span class="emoji">🔢</span>Binary & hexadecimal (for buffers)</li>
-            <li><span class="emoji">🔄</span>Character encodings (UTF-8, ASCII)</li>
-            <li><span class="emoji">🌐</span>Networking basics (TCP, UDP, ports, IP addresses)</li>
-            <li><span class="emoji">📂</span>File system internals (how files are stored/read)</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🏆</span>Mastering fundamentals lets you adapt quickly to new tools and avoid being “stuck” on advanced tasks.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Course Structure & Dependencies -->
-    <div class="card">
-      <h2>🗂️ Course Structure & Section Dependencies</h2>
-      <ul>
-        <li><span class="emoji">1️⃣</span>Each section is like a mini-course. You build on previous sections.</li>
-        <li><span class="emoji">➡️</span>Examples of dependencies:  
-          <ul>
-            <li><span class="emoji">📦</span>To understand File System (<strong>Section 4</strong>), you need Buffers (<strong>Section 3</strong>).</li>
-            <li><span class="emoji">💧</span>To understand Streams (<strong>Section 5</strong>), you need File System and Buffers.</li>
-            <li><span class="emoji">🌐</span>To understand Networking (<strong>Section 6</strong>), you need Streams and prior sections.</li>
-            <li><span class="emoji">📡</span>To understand HTTP (<strong>Section 7</strong>), you need Networking.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🛠️</span>Projects in each section help practice concepts, but aren’t combined across sections (except building on knowledge).</li>
-        <li><span class="emoji">👍</span>If you’re already strong in, say, Networking, you may skip that section—but only if you fully grasp the fundamentals.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Real-World Examples in Docs -->
-    <div class="card">
-      <h2>📖 Exploring Official NodeJS Docs</h2>
-      <ul>
-        <li><span class="emoji">🔗</span>Visit <a href="https://nodejs.org" target="_blank">nodejs.org</a>, click “Docs,” choose version (e.g., v20).</li>
-        <li><span class="emoji">📚</span>Open a module page (e.g., <code>net</code> module). It shows you can create TCP/IPC servers—but don’t just copy/paste code; understand the concepts first!</li>
-        <li><span class="emoji">❓</span>If you see “create TCP server,” ask:  
-          <ul>
-            <li><span class="emoji">❔</span>What is TCP? Why does it work that way?</li>
-            <li><span class="emoji">❔</span>How do you build HTTP on top of <code>net</code>?</li>
-            <li><span class="emoji">❔</span>What if you wanted to build an SSH app on top of <code>net</code>?</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🙇‍♂️</span>Without fundamentals, these questions seem impossible. When you learn TCP deeply, you can build higher-level tools easily!</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Hands-On Practice & Projects -->
-    <div class="card">
-      <h2>🧩 Hands-On Practice & Projects</h2>
-      <ul>
-        <li><span class="emoji">📁</span>Create one main folder on your computer (e.g., <code>unk-codes</code>).</li>
-        <li><span class="emoji">📂</span>Inside it, make subfolders for each section (e.g., <code>events</code>, <code>buffers</code>, <code>file-system</code>, <code>streams</code>, <code>networking</code>, <code>http</code>, etc.).</li>
-        <li><span class="emoji">🚀</span>Each section’s code goes into its own folder—keeps things organized and easy to revisit.</li>
-        <li><span class="emoji">📥</span>For each lecture, there may be “starter” and “final” code archives.  
-          <ul>
-            <li><span class="emoji">🔰</span>Starter code: Code up to the beginning of that lecture—so you can jump right in.</li>
-            <li><span class="emoji">🏁</span>Final code: Code including that lecture’s steps—useful for reviewing or debugging.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">💡</span>After finishing each lecture/project, experiment! Modify code, try challenges, and reinforce learning.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Learning Tips & Mindset -->
-    <div class="card">
-      <h2>💭 Learning Tips & Mindset</h2>
-      <ul>
-        <li><span class="emoji">🧠</span>Focus deeply—avoid trying to do this in “15-minute breaks.” Plan 1–2 hour sessions to fully absorb concepts.</li>
-        <li><span class="emoji">❗</span>Understand your weaknesses—if a topic confuses you, spend extra time researching and practicing.</li>
-        <li><span class="emoji">📚</span>Use Q&A sections—ask questions if you get stuck and help others when you can.</li>
-        <li><span class="emoji">⚙️</span>Practice quizzes and challenges to reinforce ideas and ensure you truly grasp them.</li>
-        <li><span class="emoji">🏆</span>If your goal is mastery (top 5% of developers), commit to deep understanding, not just pattern memorization.</li>
-        <li><span class="emoji">☕</span>This course may feel “too much” if you only want casual learning—focus if you’re serious about a long-term career.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Audience & Prerequisites -->
-    <div class="card">
-      <h2>👥 Audience & Prerequisites</h2>
-      <ul>
-        <li><span class="emoji">🔰</span>Beginner to intermediate developers who want a strong foundation in NodeJS.</li>
-        <li><span class="emoji">📜</span>You need at least <strong>1 year of programming experience</strong> and <strong>good JavaScript knowledge</strong>.</li>
-        <li><span class="emoji">📖</span>“Good JavaScript” means you know basic syntax and can learn new JS concepts on your own.  
-          <ul>
-            <li><span class="emoji">🔗</span>If an advanced JS feature appears you don’t know, pause the video, research, and then resume.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🧐</span>If you’re brand new to programming or JS, finish a beginner’s JavaScript course first, then revisit this course.</li>
-        <li><span class="emoji">🎓</span>If you already have 10 years of backend experience with strong computer science, you may find parts too basic—feel free to skip ahead to modules you need.</li>
-      </ul>
-    </div>
-
-    <!-- Card 8: Long-Term Vision & Next Steps -->
-    <div class="card">
-      <h2>🚀 Long-Term Vision & Next Steps</h2>
-      <ul>
-        <li><span class="emoji">🌱</span>This course moves you closer to the top 5% of developers by focusing on fundamentals.</li>
-        <li><span class="emoji">🤝</span>As new sections (e.g., Security, Cryptography, Child Processes, Massive Codewalk) release, you’ll keep building on the core knowledge.</li>
-        <li><span class="emoji">🛠️</span>Future: We’ll demo a large real-world NodeJS project (tens of thousands of lines) and see how everything ties together.</li>
-        <li><span class="emoji">⚙️</span>We’ll even refactor that project to use our own Express-like framework—solidifying what you learned in HTTP section.</li>
-        <li><span class="emoji">🎯</span>By the end, your NodeJS skills will surpass most developers—you’ll understand “why” behind every module and be ready to innovate.</li>
-      </ul>
-    </div>
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Course overview · Taglish lesson</p><h1>Kilalanin natin ang Node.js, paisa-isang piraso ☕</h1><p>Welcome! Dito tayo magfo-focus sa Node.js fundamentals: paano gumagana ang tools na ginagamit mo, at bakit ganoon ang behavior nila. Hindi kailangang sabay-sabay maintindihan ang lahat. Ang trabaho natin ngayon ay alamin kung saan magsisimula.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>🎯 Ano ang focus ng course?</h2><p>Node.js fundamentals ang sentro nito. Mababanggit ang Express.js, MongoDB, MySQL, Redis, at TypeScript, pero hindi sila ang pangunahing ituturo nang malalim sa course na ito.</p><p>Kapag mas malinaw sa iyo ang core concepts, mas may batayan ka sa pag-aaral ng npm packages. Hindi ibig sabihin na automatic nang madali ang bawat library—pero mas alam mo na kung anong tanong ang dapat itanong.</p></section><section class="tl-card"><h2>🧱 Bakit babalik pa sa fundamentals?</h2><p>Magandang marunong tumawag ng function. Mas nakakatulong kung alam mo rin kung anong problem ang sinosolusyunan nito. Halimbawa, mas maiintindihan mo ang <code>net</code> at <code>http</code> kapag pamilyar ka sa TCP, IP, at HTTP.</p><ul><li><strong>Binary at hexadecimal:</strong> paghahanda para sa buffers at raw data.</li><li><strong>Character encoding:</strong> paano nagiging text ang bytes, gamit halimbawa ang UTF-8 at ASCII.</li><li><strong>Networking:</strong> TCP, UDP, ports, at IP addresses.</li><li><strong>File system:</strong> paano nagbabasa, nagsusulat, at nag-oorganize ng files.</li></ul><div class="tl-note">Hindi kailangang “expert agad.” Ang goal ay may paliwanag kang mababalikan kapag may hindi inaasahang result.</div></section><section class="tl-card"><h2>🗺️ Paano magkakaugnay ang sections?</h2><p>Parang magkakapatong na building blocks ang sections. May sariling projects ang bawat isa, at ang dating knowledge ang dadalhin natin sa susunod.</p><ol><li><strong>Buffers → File System:</strong> mahalagang maintindihan ang bytes bago lumalim sa file operations.</li><li><strong>Buffers + File System → Streams:</strong> dito natin makikita ang paunti-unting pagproseso ng data.</li><li><strong>Streams → Networking:</strong> makakatulong ang stream concepts sa pag-unawa ng data na dumadaloy sa network.</li><li><strong>Networking → HTTP:</strong> mas malinaw ang HTTP kapag may ideya ka na sa koneksiyon sa ilalim nito.</li></ol><p>Kung pamilyar ka na sa isang section, puwedeng mag-review muna bago mag-skip. Subukang ipaliwanag ang concept sa sarili mo; mas magandang sukatan iyon kaysa basta nakilala ang pangalan.</p></section><section class="tl-card"><h2>📖 Kaibigan natin ang official docs</h2><p>Sa <a href="https://nodejs.org/">nodejs.org</a>, buksan ang Docs at piliin ang version na gamit mo. Kapag binasa mo ang <code>net</code> module at nakita ang TCP o IPC servers, puwede nating gawing simula ng tanong iyon.</p><ul><li>Ano ang TCP, at anong responsibility nito?</li><li>Paano nagagamit ang <code>net</code> sa pagbuo ng mas mataas na protocol?</li><li>Ano pa ang kailangang idagdag para makabuo ng HTTP o SSH behavior?</li></ul><p>Hindi kailangang masagot mo na ngayon. Itabi muna ang mga tanong—magkakaroon tayo ng mas matibay na sagot habang umuusad.</p></section><section class="tl-card"><h2>🛠️ Ayusin ang practice space mo</h2><p>Gumawa ng isang main folder, halimbawa <code>unk-codes</code>. Sa loob nito, magkaroon ng hiwalay na folders gaya ng <code>events</code>, <code>buffers</code>, <code>file-system</code>, <code>streams</code>, <code>networking</code>, at <code>http</code>.</p><p>Kung may kasamang archives sa lesson, ang <strong>starter code</strong> ang starting point bago ang mga hakbang sa lecture. Ang <strong>final code</strong> naman ang result pagkatapos ng mga hakbang. Kapaki-pakinabang itong pangkumpara kapag may bug, pero subukan munang intindihin kung bakit magkaiba ang outputs.</p><p>Pagkatapos ng sample, magbago ng isang maliit na bagay: ibang input, ibang file, o ibang event name. Tingnan kung tumugma ang result sa hula mo.</p></section><section class="tl-card"><h2>🌿 Practice na kaya mong panindigan</h2><p>May malalalim na topics dito. Kung kaya ng schedule mo, maglaan ng focused study time. Kung maikli lang ang oras, pumili ng isang concept at isang maliit na experiment kaysa piliting tapusin ang buong section.</p><ul><li>Kapag malabo ang topic, puwedeng mag-pause, magbasa, at bumalik.</li><li>Gamitin ang quizzes, challenges, at course Q&amp;A para makita kung aling bahagi ang kailangan pang linawin.</li><li>Kapag nagtatanong, isama ang inaasahan mo, actual result, at maliit na code sample.</li><li>Hindi natin kailangang ikumpara ang progress mo sa ranking ng ibang developers. Mas mahalaga ang pag-unawa na nadadala mo sa practice.</li></ul></section><section class="tl-card"><h2>🎒 Ano ang magandang baon bago magsimula?</h2><p>Para ito sa beginner-to-intermediate developers na gustong lumalim sa Node.js. Inirerekomenda ng course ang maayos na JavaScript foundation at programming experience; sa original overview, humigit-kumulang isang taon ang binanggit na gabay.</p><p>Makakatulong kung komportable ka sa basic syntax at kaya mong mag-research ng unfamiliar na JavaScript feature. Kung bagong-bago ka pa sa programming, magandang unahin ang beginner JavaScript material. Hindi iyon atras—paghahanda iyon para mas magaan ang susunod na hakbang.</p><p>Kung matagal ka nang backend developer, puwedeng gamitin ang reviewer para pumili ng topics na kailangan mong balikan.</p></section><section class="tl-card"><h2>🚀 Saan tayo papunta?</h2><p>Pagkatapos ng core sections, may mas malalim pang topics gaya ng security, cryptography, at processes. Binanggit din sa course ang pagtingin sa malaking real-world Node.js project at pag-uugnay ng mga concepts, kabilang ang paggawa ng Express-like framework mula sa HTTP knowledge.</p><p>Ang goal natin: mas maipaliwanag mo ang “bakit” sa likod ng isang module, mas maingat kang makapag-debug, at mas alam mo kung saan maghahanap ng sagot.</p><details><summary>Quick self-check: bakit mauuna ang buffers bago lumalim sa file system?</summary><p>Dahil ang file data ay binabasa at sinusulat bilang bytes. Ang buffers ang tumutulong sa paghawak at pag-unawa ng data na iyon.</p></details><p>Sa ngayon, sapat nang alam mo ang mapa. Tara, isang concept muna sa susunod na lesson.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

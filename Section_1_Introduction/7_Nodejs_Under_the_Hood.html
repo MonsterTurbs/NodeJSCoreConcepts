@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>What Is Node.js? – Beginner-Friendly Study Notes</title>
+  <title>Sino ang nagtatrabaho sa likod ng JavaScript mo? 🔎</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -66,170 +66,9 @@
       }
     }
   </style>
+<link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
+<script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🤔 What Is Node.js? – Beginner-Friendly Study Notes</h1>
-  <div class="container">
-
-    <!-- Card 1: Introduction -->
-    <div class="card">
-      <h2>👋 Introduction</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>We’ll explore what Node.js really is and why it’s unique.</li>
-        <li><span class="emoji">🛠️</span>We’ll also clarify terms like “asynchronous,” “event-driven,” “V8,” and “JavaScript engine.”</li>
-        <li><span class="emoji">🧠</span>No worries if you don’t know C++ or Assembly yet—we’ll explain everything clearly.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: From Machine Code to High-Level Languages -->
-    <div class="card">
-      <h2>💻 From Machine Code to High-Level Languages</h2>
-      <ul>
-        <li><span class="emoji">0️⃣</span><strong>Machine Code:</strong> The CPU’s native “language”—just 0s and 1s. Different CPUs (ARM, x86, etc.) have different instruction sets.</li>
-        <li><span class="emoji">📝</span><strong>Assembly Language:</strong> Easier to read than raw 0s and 1s. An <em>assembler</em> translates it into machine code.</li>
-        <li><span class="emoji">⚙️</span><strong>C / C++:</strong> Mid-level languages that let you control hardware directly (files, network, memory). Use a <em>compiler</em> to convert into machine code.</li>
-        <li><span class="emoji">🌐</span><strong>JavaScript / Python:</strong> High-level languages. Normally don’t talk to hardware directly—you need an engine or runtime to bridge that gap.</li>
-        <li><span class="emoji">📚</span>To run JavaScript on a server (reading files, handling HTTP), we need Node.js to “help” JS communicate with the hardware.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Assembly & C++ Examples -->
-    <div class="card">
-      <h2>🔍 Assembly and C++ Examples</h2>
-      <ul>
-        <li><span class="emoji">🔣</span><em>Assembly (Hello World):</em> Over 20 lines of low-level code just to print “Hello World.” Requires specifying string length, exit code, etc.</li>
-        <li><span class="emoji">🚀</span>After running through an assembler and linker, it becomes a binary executable that works on the correct CPU & OS.</li>
-        <li><span class="emoji">🖥️</span><em>C++ (File Creator):</em> Looks more like JavaScript: it asks for a filename and content, then creates the file. Behind the scenes, <code>g++</code> turns it into over 8,000 lines of assembly!</li>
-        <li><span class="emoji">⚠️</span>You can copy the final executable to another machine with the same CPU & OS—no recompilation needed.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Running JavaScript -->
-    <div class="card">
-      <h2>🌐 How JavaScript Runs</h2>
-      <ul>
-        <li><span class="emoji">❓</span>JavaScript is human-readable text, but CPUs only understand 0s and 1s.</li>
-        <li><span class="emoji">⚙️</span><strong>JavaScript Engine:</strong> A program that converts JS into machine code.</li>
-        <li><span class="emoji">🕷️</span><strong>Spidermonkey:</strong> The first JS engine by Brendan Eich (used in Firefox).</li>
-        <li><span class="emoji">🔧</span><strong>V8:</strong> Google’s JS engine in Chrome and Node.js. It compiles JS directly into machine code, making it very fast.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: What Is V8? -->
-    <div class="card">
-      <h2>🚀 What Is the V8 JavaScript Engine?</h2>
-      <ul>
-        <li><span class="emoji">🏷️</span><strong>Name:</strong> V8 (open-source, high-performance engine for JavaScript & WebAssembly).</li>
-        <li><span class="emoji">💎</span><strong>Written in:</strong> C++. It compiles JS directly into machine code—no extra layers.</li>
-        <li><span class="emoji">🌐</span>Used in both Chrome and Node.js (<code>node</code> itself includes V8).</li>
-        <li><span class="emoji">📜</span><strong>ECMAScript:</strong> A specification defining how JavaScript should work so all engines behave consistently.</li>
-        <li><span class="emoji">🔍</span>Key roles of V8:
-          <ul>
-            <li>Providing built-in JS features (e.g., <code>console.log</code>).</li>
-            <li>Compiling JS into highly optimized machine code.</li>
-            <li>Enabling embedding into other C++ apps to run JS there.</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Embedding V8 in a C++ App -->
-    <div class="card">
-      <h2>🔗 Embedding V8 in a C++ Application</h2>
-      <ul>
-        <li><span class="emoji">📚</span>In C++ code, you can <code>#include &lt;v8.h&gt;</code> and bind C++ functions into the JS world.</li>
-        <li><span class="emoji">📜</span>Example: Suppose you write a C++ function <code>createFile(path, content)</code> and bind it to JS. Then in JS you can call:
-          <pre><code>createFile("/home/user/file.txt", "Hello!");</code></pre>
-        </li>
-        <li><span class="emoji">🛠️</span>Node.js itself is a C++ program that embeds V8 plus other libraries like libuv, OpenSSL, zlib, etc.</li>
-        <li><span class="emoji">🌱</span>As a result, you get a full JavaScript runtime on the server side, with direct access to files, network, and more.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Exploring Node.js Source Code -->
-    <div class="card">
-      <h2>📂 Exploring Node.js Source Code</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>Find the code at <a href="https://github.com/nodejs/node">GitHub: nodejs/node</a> (or download from nodejs.org &rarr; Downloads &rarr; Source).</li>
-        <li><span class="emoji">🗂️</span>Key folders:
-          <ul>
-            <li><code>deps/v8/</code> – V8 engine source (tens of thousands of C++ lines!).</li>
-            <li><code>deps/uv/</code> – libuv source (C code for async I/O).</li>
-            <li><code>src/</code> – C++ code that builds the <code>node</code> binary.</li>
-            <li><code>lib/</code> – JavaScript files for built-in modules (fs.js, http.js, buffer.js, etc.).</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🔧</span>You can compile locally (using <code>make</code> or build tools) to produce the <code>node</code> executable.</li>
-        <li><span class="emoji">🏗️</span>In <code>src/node.h</code>, you’ll see <code>#include &lt;v8.h&gt;</code> and <code>#include &lt;uv.h&gt;</code>—showing V8 and libuv are embedded.</li>
-      </ul>
-    </div>
-
-    <!-- Card 8: What Is libuv? -->
-    <div class="card">
-      <h2>🔌 What Is libuv?</h2>
-      <ul>
-        <li><span class="emoji">📚</span>libuv – A C library for non-blocking I/O (files, networking, timers, etc.).</li>
-        <li><span class="emoji">⚡</span>“Non-blocking I/O” means your app doesn’t pause while waiting for file or network operations.</li>
-        <li><span class="emoji">🔄</span>Has a built-in <strong>thread pool</strong> (default 4 threads) for file system chores and heavy tasks.</li>
-        <li><span class="emoji">🌐</span>Network (TCP/UDP) tasks skip the thread pool and go straight to the event loop for speed.</li>
-        <li><span class="emoji">🔧</span>Node.js links to libuv, so JS modules like “fs” or “net” run via libuv behind the scenes.</li>
-      </ul>
-    </div>
-
-    <!-- Card 9: Understanding the Event Loop -->
-    <div class="card">
-      <h2>🔄 Understanding the Event Loop</h2>
-      <ul>
-        <li><span class="emoji">🎯</span>Node.js is single‐threaded for JS (one “main thread” + event loop) but can handle I/O on libuv threads in the background.</li>
-        <li><span class="emoji">📋</span>Execution flow example:
-          <ol>
-            <li>Program sees <code>console.log("A")</code> and prints “A.”</li>
-            <li>Encounters <code>fs.readFile(...)</code>, queues a read-file event, then immediately moves on.</li>
-            <li>Prints <code>console.log("C")</code> before file I/O is done.</li>
-            <li>When libuv finishes reading, the event loop invokes the callback to print “B.”</li>
-          </ol>
-        </li>
-        <li><span class="emoji">⏱️</span>Timer calls (e.g., <code>setTimeout(fn, 0)</code>) also queue events—so even with 0ms delay, synchronous code finishes first.</li>
-        <li><span class="emoji">⚠️</span>Don’t block the main thread! If you run a huge <code>for</code> loop, it freezes your entire server until it finishes.</li>
-        <li><span class="emoji">🛑</span>If no JS tasks or I/O events remain, the Node process exits automatically.</li>
-      </ul>
-    </div>
-
-    <!-- Card 10: Why Node.js Is So Scalable -->
-    <div class="card">
-      <h2>🚀 Why Node.js Is So Scalable</h2>
-      <ul>
-        <li><span class="emoji">📈</span><strong>Event-Driven, Non-Blocking I/O:</strong> While waiting on files or network, JS continues running other code—no freezing.</li>
-        <li><span class="emoji">🖥️</span><strong>Single JS Thread:</strong> Simpler model (avoids expensive thread-switching), with libuv threads handling heavy I/O.</li>
-        <li><span class="emoji">🌐</span><strong>Network I/O:</strong> Directly handled by libuv → OS-level sockets, doesn’t block the JS thread.</li>
-        <li><span class="emoji">🔧</span><strong>Scaling Techniques:</strong>
-          <ul>
-            <li>“Cluster” module to run multiple Node processes across CPU cores.</li>
-            <li>“Child Process” module to offload heavy tasks (e.g., complex computations) to separate processes.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">💡</span>Result: Can handle thousands of connections concurrently without slowing down.</li>
-      </ul>
-    </div>
-
-    <!-- Card 11: Summary & Next Steps -->
-    <div class="card">
-      <h2>📚 Summary &amp; Next Steps</h2>
-      <ul>
-        <li><span class="emoji">🔑</span>Node.js = <strong>JavaScript runtime</strong> (powered by V8) + <strong>C++ libraries</strong> (libuv, etc.) → Enables server-side capabilities.</li>
-        <li><span class="emoji">🎉</span>Node.js is not just a JS library—it’s a full C++ application embedding V8 to run JS on the server.</li>
-        <li><span class="emoji">⚙️</span>Key takeaways so far:
-          <ul>
-            <li>Language hierarchy: Machine Code → Assembly → C/C++ → JavaScript</li>
-            <li>Essentials: V8 engine, libuv (thread pool + event loop)</li>
-            <li>Event loop is what makes Node fast and scalable.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🚀</span>In the next videos, we’ll dive into modules like <code>fs</code>, <code>http</code>, <code>buffer</code>, and streams to see Node.js in action.</li>
-        <li><span class="emoji">👍</span>Take a break and replay these concepts—details will become clearer as you apply them in code.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Sa likod ng runtime · Taglish lesson</p><h1>Sino ang nagtatrabaho sa likod ng JavaScript mo? 🔎</h1><p>May JavaScript kang sinusulat, pero paano nito nababasa ang files o naaabot ang network? Silipin natin ang Node.js runtime. Hindi mo kailangan maging C++ programmer para maintindihan ang mapa—kilalanin muna natin kung sino ang may anong trabaho.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>🧱 Mula human-readable code hanggang CPU instructions</h2><p>Ang CPU ay nagpapatakbo ng machine instructions para sa architecture nito, halimbawa ARM o x86. Ang assembly ay mas nababasang low-level representation na dumadaan sa assembler.</p><p>Sa C o C++, compiler ang bahagi ng toolchain na gumagawa ng mas mababang-level output. Sa JavaScript, kailangan natin ng engine at runtime para ma-execute ang program at makagamit ng host capabilities gaya ng files at network.</p><p>Ang punto ng Assembly at C++ examples sa lecture ay hindi para ipamemorize ang dami ng lines. Ipinapakita nila na kahit maliit ang high-level code, maraming trabaho ang nangyayari sa ilalim.</p></section><section class="tl-card"><h2>⚙️ Ano ang trabaho ng JavaScript engine?</h2><p>Ang engine ang nagpa-parse at nag-e-execute ng JavaScript. <strong>V8</strong> ang engine na ginagamit ng Node.js at Chrome. May iba ring engines, gaya ng SpiderMonkey sa Firefox.</p><p>Ang <strong>ECMAScript</strong> ang language specification. Ang engine ang implementation; ang runtime ang nagdadagdag ng environment-specific APIs. Halimbawa, ang file system API ng Node.js ay hindi simpleng bahagi ng JavaScript language specification.</p><p>Ang V8 ay written largely in C++ at gumagamit ng execution at optimization machinery para sa JavaScript at WebAssembly. Huwag nating gawing mental shortcut na bawat linya ay dumidiretso agad sa iisang machine-code step.</p></section><section class="tl-card"><h2>🧰 Ang Node.js ay runtime, hindi lang isang library</h2><p>Ini-embed ng Node.js ang V8 at isinasama ang iba pang libraries para sa tasks na kailangan ng application. Kabilang dito ang libuv para sa event loop at asynchronous I/O support, OpenSSL para sa cryptography/TLS, at zlib para sa compression.</p><p>Sa conceptual C++ example, puwedeng mag-bind ng host function para matawag mula sa JavaScript:</p><pre><code>createFile("/home/user/file.txt", "Hello!");</code></pre><p>Illustration ito ng host integration. Ang <code>createFile</code> sa sample ay hindi awtomatikong built-in Node.js global function. Kailangan itong i-provide ng host o ng program sa example.</p></section><section class="tl-card"><h2>📂 Saan makikita ang mga piraso?</h2><p>Sa <a href="https://github.com/nodejs/node">Node.js source repository</a>, may folders para sa engine, dependencies, runtime implementation, at built-in JavaScript modules:</p><ul><li><code>deps/v8/</code>: V8 source.</li><li><code>deps/uv/</code>: libuv source.</li><li><code>src/</code>: native implementation ng Node.js.</li><li><code>lib/</code>: JavaScript implementation ng built-in modules.</li></ul><p>Sa lecture, ipinapakita rin ang <code>src/node.h</code> at references sa V8 at libuv. Hindi kailangang basahin ang buong repository ngayon. Gamitin muna ito para makita na may malinaw na implementation sa likod ng API names.</p></section><section class="tl-card"><h2>🔌 Ano ang libuv at non-blocking I/O?</h2><p>Ang libuv ay library na nagbibigay ng event loop at support para sa asynchronous operations. Sa maraming file system operations, ginagamit nito ang thread pool; para sa maraming network operations, nakikipagtulungan ito sa operating system facilities.</p><p>Ang <strong>non-blocking</strong> ay hindi paghinto ng main JavaScript execution para hintayin ang asynchronous operation. Hindi rin nito sinasabing bawat Node.js API ay asynchronous—may synchronous APIs ding kailangang kilalanin.</p><p>Parang nag-order ka muna bago gumawa ng ibang gawain. May naghahanda ng order sa likod, pero ikaw pa rin ang mag-aasikaso sa result kapag maaari na itong iproseso.</p></section><section class="tl-card"><h2>🔄 Sundan natin ang A, B, C na example</h2><ol><li>Na-execute ang synchronous <code>console.log("A")</code>, kaya may A na sa output.</li><li>Nagsimula ang asynchronous <code>fs.readFile(...)</code>.</li><li>Tumuloy ang synchronous code at na-print ang C.</li><li>Kapag ready na ang file result at na-schedule na ang callback, saka maipapakita ang B.</li></ol><p>Sa ganitong setup, A → C → B ang expected mental picture. Ang <code>setTimeout(fn, 0)</code> ay hindi pangakong “takbo agad ngayon”; kailangan pa ring matapos ang kasalukuyang synchronous work at umabot sa angkop na scheduling point.</p></section><section class="tl-card"><h2>🚦 Bakit mahalagang huwag barahan ang main thread?</h2><p>Karaniwang may isang main JavaScript thread ang isang Node.js isolate. Kapag may mahabang CPU-heavy synchronous loop dito, hindi makakatakbo ang ibang JavaScript callbacks hangga't hindi ito nagyi-yield o natatapos.</p><p>Makakatulong ang asynchronous I/O sa maraming sabay-sabay na connections, pero hindi garantiya ang performance dahil lang Node.js ang gamit. Nakadepende pa rin sa workload, code, at resource limits ang result.</p><p>Binabanggit sa lecture ang <code>cluster</code> para sa maraming processes at ang <code>child_process</code> para sa hiwalay na process work. May hiwalay ding worker-thread concepts sa course para sa ibang parallel-work scenarios.</p></section><section class="tl-card"><h2>☕ Baon nating mental picture</h2><p><strong>JavaScript language + V8 engine + Node.js runtime APIs + supporting libraries</strong>: magkakaibang responsibility ang mga pirasong ito, pero nagtutulungan sila para makapagpatakbo ng application.</p><p>Karaniwang nag-e-exit ang Node process kapag wala nang work o active handles na nagpapanatili sa event loop. Sa susunod na modules, mas makikita natin ang details sa <code>fs</code>, <code>http</code>, buffers, at streams.</p><details><summary>Kung mabilis ang V8, ibig bang sabihin puwede nang maglagay ng napakahabang loop sa request handler?</summary><p>Hindi. Puwede pa ring ma-block ang main JavaScript thread at maantala ang ibang callbacks. Magkaibang usapan ang engine optimization at ang pagdisenyo ng non-blocking application flow.</p></details><p>Maraming bagong pangalan? Puwedeng balikan ang tatlong tanong: sino ang nag-e-execute ng JS, sino ang nagbibigay ng APIs, at sino ang tumutulong sa I/O? May mapa ka na para sa susunod na examples.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>
