@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Understanding PKI 🔐</title>
+  <title>PKI: sino ang pinagkakatiwalaan at paano pinapalitan?</title>
   <style>
     body {
       background-color: #eef2f5;
@@ -44,24 +44,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🔐</span>Understanding PKI</h2>
-    <p><span class="emoji">🌐</span><strong>What is PKI?</strong>  
-      Public Key Infrastructure (PKI) is a system for managing digital certificates and public–private key pairs.</p>
-    <p><span class="emoji">🛠️</span><strong>Main Components:</strong></p>
-    <ul>
-      <li><span class="emoji">🏛️</span><strong>Certificate Authority (CA):</strong> Issues and revokes certificates.</li>
-      <li><span class="emoji">🗝️</span><strong>Public/Private Keys:</strong> Public key shared openly; private key kept secret.</li>
-      <li><span class="emoji">📜</span><strong>Digital Certificates:</strong> Bind a public key to an identity (website, person, service).</li>
-      <li><span class="emoji">🔄</span><strong>CRL/OCSP:</strong> Methods to check if a certificate has been revoked.</li>
-    </ul>
-    <p><span class="emoji">🔒</span><strong>Why it matters:</strong>  
-      Ensures that encrypted connections (HTTPS, email) are trusted and that identities can be verified.</p>
-    <p class="note"><span class="emoji">📅</span>This lecture is part of the second module release (May–July). Title and timing may change before final publication.</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · PKI · Taglish lesson</p><h1>PKI: sino ang pinagkakatiwalaan at paano pinapalitan?</h1><p>Mas malaki ang PKI kaysa certificate file. Kasama ang issuance, renewal, revocation, at key lifecycle.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Unahin ang context</h2><p><strong>Status ng source:</strong> preview/announcement lang ang original page, wala pang buong lecture. Ang orientation sa ibaba ay dagdag na study note; hindi ito transcript ng unreleased video. Walang confirmed release date sa local source, kaya hindi natin ituturing na bagong schedule ang lumang May–July announcement.</p></section><section class="tl-card"><h2>Maikling Taglish orientation</h2><p>Certificate authorities issue signed identity bindings under policy; trust anchors are explicitly configured. Public/private key pairs have ownership at protection requirements. Intermediate CA constraints limit delegated capabilities.</p><p>CRLs at OCSP are revocation mechanisms, pero actual checking/failure policy depends on client at environment. Plan renewal, rotation, compromised-key response, at monitoring. A valid signature on an expired or wrong-host certificate is not enough.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>✂️ Minification vs Compression – Study Notes</title>
+  <title>Minify then compress: magkaibang transformation</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f9fafb; color:#333; }
     h1 { text-align:center; margin-bottom:1em; color:#2563eb; }
@@ -27,51 +27,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>✂️ Minification vs Compression</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>📝 What Is Minification?</h2>
-      <ul>
-        <li>Removes “extra” text in source files (JS/CSS/HTML): comments, whitespace, long names</li>
-        <li>Shortens variable/function names to single letters</li>
-        <li>Result: same code behavior but smaller file size</li>
-        <li>Not altering the binary format—still plain JS/CSS/HTML text 😊</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔍 How It Differs from Compression</h2>
-      <ul>
-        <li><strong>Minification:</strong> strips and renames in source code (text-level)</li>
-        <li><strong>Compression:</strong> encodes binary data (gzip, brotli…) using algorithms like LZ77/Huffman</li>
-        <li>Minified files still readable by JS engine; compressed files need to be decompressed first</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚙️ Example Workflow</h2>
-      <ul>
-        <li>Take your JS file → <code>minifyjs.com</code> or build-step tool → get <code>app.min.js</code> (½ size)</li>
-        <li>Then run compression:
-          <pre><code>brotli app.min.js -o app.min.js.br</code></pre>
-          → yields even smaller file (~700 B in demo)
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>✅ Best Practice</h2>
-      <ul>
-        <li>Use <strong>both</strong> minification + compression on web assets</li>
-        <li>Minify to remove useless text, then gzip/brotli to encode efficiently</li>
-        <li>Other size-reducing techniques (resizing, cropping) also differ from compression</li>
-        <li>Minification ≠ lossy compression—no quality/data loss in minification 👍</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Minify then compress · Taglish lesson</p><h1>Minify then compress: magkaibang transformation</h1><p>Minification preserves intended behavior; lossless compression later restores those minified bytes. Hindi pareho ang kanilang contract.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Language-aware minifier ang gamitin. Arbitrary whitespace/comment regex can break semantics, license obligations, o source maps. Identifier renaming has public/dynamic API caveats. Test the built application.</p><p>Hindi original formatting/comments ang guaranteed preserved ng minification; behavior ang goal. Compression is byte-reversible. Use trusted local/build tools kaysa mag-upload ng private source sa unknown websites.</p><p>Precompressed .br asset needs correct Content-Encoding at original media type with negotiation; hindi filename extension lang. Smaller build is useful kung tama pa rin ang app.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="Command line"><code>brotli app.min.js -o app.min.js.br</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📝 Beginner Notes: Unix Shells</title>
+  <title>Shell at terminal: magkaibang role</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -44,63 +44,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔎 What Is a Shell?</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2><span class="emoji">🌐</span>Shell in the OS</h2>
-      <p>
-        The <strong>kernel</strong> is the core of Unix (talks to hardware).  
-        A <strong>shell</strong> is just another program—an interface between you and the kernel.  
-        When you type commands in your terminal, the shell turns them into system calls.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">📞</span>System Calls</h2>
-      <p>
-        System calls let programs talk to the kernel (e.g., <code>open()</code>, <code>read()</code>, <code>write()</code>).  
-        You find them in <code>man 2</code> pages.  
-        They’re usually used in C, but shells use them too under the hood.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">📚</span>Man‐Page Sections</h2>
-      <ul>
-        <li><code>man 1</code>: User commands (<code>ls</code>, <code>mkdir</code>)</li>
-        <li><code>man 2</code>: System calls (<code>open</code>, <code>read</code>)</li>
-        <li><code>man 3</code>: C library functions (<code>printf</code>, <code>malloc</code>)</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🐚</span>Popular Shells</h2>
-      <ul>
-        <li><strong>sh</strong> (Thompson, 1971) – original, now obsolete</li>
-        <li><strong>Bourne sh</strong> (1979) – added features</li>
-        <li><strong>bash</strong> (“Bourne Again SHell”, 1989) – default on Linux</li>
-        <li><strong>zsh</strong> (1990) – more features, default on macOS</li>
-        <li>…and others (dash, csh, ksh)</li>
-      </ul>
-      <p> </p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🔄</span>Launching a Shell</h2>
-      <p>
-        1. You open your <strong>terminal</strong> (app) → it tells the kernel: “Spawn a shell for me.”<br>
-        2. The kernel starts the shell process (bash, zsh, etc.).<br>
-        3. You type commands; the shell makes system calls and shows results.
-      </p>
-      <p>
-        Each new tab runs a <em>new</em> shell process.  
-        Type <code>echo $SHELL</code> to see which one you’re in! 😊
-      </p>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Shell · Taglish lesson</p><h1>Shell at terminal: magkaibang role</h1><p>Terminal ang interface/session host; shell ang language interpreter na nagbabasa ng commands. Kernel ang nagbibigay ng underlying system services.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Sa man pages, karaniwang section 1 ang commands, 2 ang syscalls, at 3 ang library functions. Maaaring iba ang availability. May shell builtins at external programs; hindi bawat command ay eksaktong isang syscall.</p><p>Ang sh ngayon ay karaniwang Bourne/POSIX-style interface, hindi necessarily original Thompson shell. Iba-iba ang Bash, zsh, dash, at defaults. echo $SHELL usually shows configured login shell, hindi proof ng current executing shell.</p><p>New tabs can be login o non-login depende sa terminal settings. Kapag kakaiba ang startup behavior, identify muna ang actual shell at invocation bago mag-edit ng config.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

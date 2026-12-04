@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>🧑‍💻 Node Native Add-ons & Multithreading: Beginner Notes</title>
+  <title>Native add-ons: C/C++ na konektado sa Node</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -54,89 +54,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🛠️ Node.js Native Add-ons & Multithreading</h1>
-  <div class="container">
-
-    <!-- Card 1: Why Native Add-ons? -->
-    <div class="card">
-      <h2>💡 Why Use Native Add-ons?</h2>
-      <ul>
-        <li><span class="emoji">⚡</span>Run C/C++ code directly inside Node.js for 🔥 high CPU tasks</li>
-        <li><span class="emoji">🚀</span>Massive speedups (e.g. prime gen in 1s vs 60s in JS)</li>
-        <li><span class="emoji">🤝</span>Leverage existing C/C++ libraries & multithreading</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: How It Works -->
-    <div class="card">
-      <h2>🔧 How Native Add-ons Work</h2>
-      <ul>
-        <li><span class="emoji">🔗</span>Write C/C++ functions (e.g. `generatePrimes`)  
-          & compile into a binary module</li>
-        <li><span class="emoji">🔌</span>Use Node-API (N-API) or `node-addon-api` to bind C++ ↔ JS</li>
-        <li><span class="emoji">📦</span>`require('bindings')('your_module')` → call as normal JS function</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Binding Example -->
-    <div class="card">
-      <h2>📑 Binding Example</h2>
-      <ul>
-        <li><span class="emoji">🗂️</span><code>binding.cc</code> defines wrapper:
-          <pre>napi_create_function(…, "generatePrimes", generatePrimesWrapped)</pre>
-        </li>
-        <li><span class="emoji">🔄</span>Convert between JS types & C++ (arrays, strings, BigInt)</li>
-        <li><span class="emoji">🎯</span>Run C++ logic off the main thread, callback when done</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Performance Gains -->
-    <div class="card">
-      <h2>📈 Real-World Speedup</h2>
-      <ul>
-        <li><span class="emoji">🕐</span>JS Prime gen (1 thread): ~60 s</li>
-        <li><span class="emoji">🏃‍♂️</span>C++ Prime gen (1 thread): ~1 s</li>
-        <li><span class="emoji">💥</span>C++ (8 threads): ~0.16 s</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Integrating in Node -->
-    <div class="card">
-      <h2>🖥 Integrating in Your App</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>Include in JS:
-          <pre>const { generatePrimes } = require('bindings')('heavyLifter');</pre>
-        </li>
-        <li><span class="emoji">▶️</span>Call naturally:
-          <pre>generatePrimes({count:400, start:"900...", threads:8}, (err, primes)=>{…});</pre>
-        </li>
-        <li><span class="emoji">💤</span>Runs async—main thread remains free!</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Getting Started -->
-    <div class="card">
-      <h2>🚀 Getting Started</h2>
-      <ul>
-        <li><span class="emoji">📘</span>Read Node.js docs:  
-          “C/C++ Add-ons” & “C/C++ Add-ons with N-API”</li>
-        <li><span class="emoji">📂</span>Explore <a href="https://github.com/nodejs/node-addon-examples">node-addon-examples</a></li>
-        <li><span class="emoji">🔧</span>Try the “node-cpu-intensive” demo repo on GitHub</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Key Tips -->
-    <div class="card">
-      <h2>📝 Key Tips</h2>
-      <ul>
-        <li><span class="emoji">🛡️</span>Use mutexes (e.g. `std::lock_guard`) to protect shared data</li>
-        <li><span class="emoji">📈</span>Profile & compare: only offload heavy CPU work</li>
-        <li><span class="emoji">👥</span>Collaborate with C/C++ colleagues for complex tasks</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Native add-ons · Taglish lesson</p><h1>Native add-ons: C/C++ na konektado sa Node</h1><p>Useful kung may existing native library o tunay na bottleneck. Hindi automatic async o mas mabilis dahil C++ ang language.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Binding at execution</h2><p>Compile ang native module at i-expose ang functions through Node-API o wrapper gaya ng node-addon-api. binding.cc bridges types and ownership; build tooling, architecture, at runtime compatibility matter. bindings package is one optional loader.</p><p>Kapag synchronous native function ang tinawag mula main, puwede pa ring block ang main. Async work needs explicit scheduling—halimbawa async work API o dedicated worker—at callback/result delivery sa tamang environment/thread.</p></section><section class="tl-card"><h2>Memory at thread rules</h2><p>Validate inputs, integer range, Buffer lifetimes, at errors sa language boundary. Hindi basta puwedeng gumamit ng JS objects mula arbitrary native thread. Shared native data needs synchronization at safe shutdown.</p><p>Source seconds/speedups are benchmark observations, not language guarantees. Compare equivalent algorithm at output. Native crashes can bring down the process, kaya meaningful review at testing ang kapalit ng extra control.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre data-language="C / C++ (sketch)">napi_create_function(…, "generatePrimes", generatePrimesWrapped)</pre><h3>Example 2</h3><pre data-language="JS">const { generatePrimes } = require('bindings')('heavyLifter');</pre><h3>Example 3</h3><pre data-language="JS">generatePrimes({count:400, start:"900...", threads:8}, (err, primes)=&gt;{…});</pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

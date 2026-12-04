@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>🧰 DIY Thread Pool in Node.js</title>
+  <title>Sariling Worker pool: reuse, queue, settle</title>
   <style>
     body { background: #f0f4f8; font-family: sans-serif; margin: 0; padding: 20px; }
     .container { max-width: 700px; margin: auto; }
@@ -16,29 +16,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <div class="container">
-    <h1>🧰 DIY Thread Pool in Node.js</h1>
-    <div class="card">
-      <h2>🔍 What You'll Build</h2>
-      <ul>
-        <li>A simple “worker pool” to reuse threads instead of spawning per task.</li>
-        <li>Improves performance by avoiding thread‐creation overhead. ⚡</li>
-      </ul>
-
-      <h2>📦 Core Concepts</h2>
-      <ul>
-        <li><strong>Pool Size:</strong> Fixed number of threads ready to run jobs.</li>
-        <li><strong>Job Queue:</strong> Holds incoming tasks when all threads are busy.</li>
-        <li><strong>Worker Threads:</strong> Take tasks from queue, process, then signal completion.</li>
-      </ul>
-
-      <h2>🛠️ Simplified Code Outline</h2>
-      <ul>
-        <li>Create pool:
-          <br/><code>for (let i=0; i<poolSize; i++) new Worker('task.js')</code>
-        </li>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Sariling Worker pool · Taglish lesson</p><h1>Sariling Worker pool: reuse, queue, settle</h1><p>Parang task dispatcher: may available workers, may waiting jobs, at may malinaw na result o error para sa bawat isa.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>State ng maliit na pool</h2><p>Gumawa ng fixed bounded worker set, idle-worker collection, at bounded pending queue. Kapag may job, validate at bigyan ng id; assign kung may idle, kung wala ay queue o reject kapag puno. Sa matched completion, settle promise once at kunin ang susunod.</p><p>Putol ang for-loop outline sa source notes, kaya huwag ituring na runnable implementation. Kailangan din ng map mula worker papunta sa active job para ma-reject ang tamang task kapag nag-crash.</p></section><section class="tl-card"><h2>Failures at shutdown</h2><p>I-handle ang synchronous send failure, error, exit, timeout, at malformed/duplicate/late message. Huwag ibalik sa idle ang worker na tumatakbo pa o patay na. Replacement workers need backoff para hindi crash loop.</p><p>Sa shutdown, stop acceptance, piliing drain o cancel, reject pending jobs, at await termination. Ang retry ay maaaring mag-ulit ng side effects; hindi automatic exactly-once ang pool. Test first job failure followed by successful job para makita kung umuusad pa rin.</p></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>
         <li>Maintain <code>freeWorkers</code> list and <code>taskQueue</code> array.</li>
         <li>When a job comes:
           <ul>
@@ -52,7 +32,7 @@
             <li>If <code>taskQueue</code> not empty, dequeue and assign next job.</li>
           </ul>
         </li>
-      </ul>
+      </code></p><p><code>
 
       <h2>💡 Tips</h2>
       <ul>
@@ -60,7 +40,5 @@
         <li>Monitor queue length &amp; busy threads to tune pool size. 📈</li>
         <li>Avoid unbounded queue growth—impose max queue length or reject excess tasks. 🚫</li>
       </ul>
-    </div>
-  </div>
-</body>
+    </code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🗜️ How Lossless Compression Works – Study Notes</title>
+  <title>Lossless coding: patterns na mas maikling ilarawan</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f0f4f8; color:#333; }
     h1 { text-align:center; margin-bottom:1em; }
@@ -30,58 +30,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🗜️ How Lossless Compression Works</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🔧 Compression Methods</h2>
-      <ul>
-        <li><strong>gzip</strong> (built on deflate)</li>
-        <li><strong>brotli</strong> (often better ratio but slower)</li>
-        <li><strong>deflate</strong> (core algorithm)</li>
-        <li>All return transform streams in Node’s <code>zlib</code></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📦 LZ77 (Lempel–Ziv)</h2>
-      <ul>
-        <li>Idea: replace repeated chunks with “<em>pointer</em>” back to first occurrence</li>
-        <li>Example: “Mr. Bingley” appears 3× → store once + 3 pointers</li>
-        <li>Pointers encode <em>distance back</em> + <em>length</em> (e.g. 16-bit distance + 4-bit length)</li>
-        <li>Saves bytes by not re-storing repeated data</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🧮 Huffman Coding</h2>
-      <ul>
-        <li>Assign shorter codes to common symbols, longer to rare ones</li>
-        <li>Compute symbol frequencies (e.g. “t” appears 83×, “v” 9× in text)</li>
-        <li>Build a binary tree to generate prefix codes</li>
-        <li>Example: “t” → 4 bits, “v” → 8 bits → big savings over fixed 8 bits/char</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔗 Combining LZ77 + Huffman</h2>
-      <ul>
-        <li>gzip, brotli, deflate use LZ77 then Huffman on those pointers/data</li>
-        <li>Result: transform stream that outputs fewer bits, exactly reversible</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📄 Text Example</h2>
-      <ul>
-        <li>Original text: 1 164 bytes</li>
-        <li>gzip via <code>zlib.createGzip()</code> → ~684 bytes (≈1.7× smaller)</li>
-        <li>Shows real-world half-size savings on random novel excerpt!</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Lossless coding · Taglish lesson</p><h1>Lossless coding: patterns na mas maikling ilarawan</h1><p>Describe repetition at frequent symbols efficiently, pero magtira ng sapat na information para ma-reconstruct ang original.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>LZ-style references use distances/lengths within format-specific rules. Illustrative lang ang source bit widths. Huffman assigns prefix codes based on symbol frequencies. DEFLATE combines LZ77-style matching at Huffman coding; different wrappers ang gzip at zlib.</p><p>Brotli has other details gaya ng context modeling at static dictionary; hindi identical DEFLATE in another file. Metadata/code tables add overhead, at walang lossless scheme na magpapaliit sa lahat ng possible inputs.</p><p>Compare exact decompressed bytes, hindi similar printed text lang. Mas malinaw ang concept sa tiny repeated string at random-byte counterexample.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

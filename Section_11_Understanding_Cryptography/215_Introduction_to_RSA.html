@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Introduction to RSA 🔐</title>
+  <title>RSA orientation: padding ang bahagi ng security</title>
   <style>
     body {
       background-color: #f0f4f8;
@@ -34,16 +34,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🛡️</span>Introduction to RSA</h2>
-    <p>This lecture is part of <strong>Part 2: Asymmetric Cryptography</strong> and will cover the fundamentals of RSA, the world’s most famous public-key encryption system.</p>
-    <p><span class="emoji">📅</span>Scheduled for release between May and July.</p>
-    <p><span class="emoji">🔄</span>Title and details may update before the final launch.</p>
-    <p><span class="emoji">✨</span>Get ready to learn how RSA keeps data safe with math!</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · RSA orientation · Taglish lesson</p><h1>RSA orientation: padding ang bahagi ng security</h1><p>Math primitive lang ang raw RSA. Standard scheme at parameters ang nagbibigay ng tamang usage contract.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Unahin ang context</h2><p><strong>Status ng source:</strong> preview/announcement lang ang original page, wala pang buong lecture. Ang orientation sa ibaba ay dagdag na study note; hindi ito transcript ng unreleased video. Walang confirmed release date sa local source, kaya hindi natin ituturing na bagong schedule ang lumang May–July announcement.</p></section><section class="tl-card"><h2>Maikling Taglish orientation</h2><p>RSA involves a modulus at public/private exponents. Sa practical encryption, gumamit ng established RSA-OAEP scheme; sa signatures, suitable RSA-PSS configuration when applicable. Hindi safe ang textbook raw modular exponentiation para sa real messages.</p><p>Limited ang RSA plaintext size at mahal para sa bulk data. Hybrid encryption uses a suitable random content key at reviewed format. Key length, hashing, padding, at interoperability must agree sa magkabilang panig.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

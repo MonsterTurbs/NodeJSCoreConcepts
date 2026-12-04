@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>⚙️ Node.js Clustering Explained</title>
+  <title>Cluster: maraming processes, hiwalay ang memory</title>
   <style>
     body {
       margin: 0;
@@ -56,82 +56,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>⚙️ Node.js Clustering Explained</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>1️⃣ What Is Clustering? 🤔</h2>
-      <p>Clustering runs your Node.js app multiple times (processes) so you can use <strong>all CPU cores</strong> instead of just one.</p>
-    </div>
-
-    <div class="card">
-      <h2>2️⃣ Why Cluster? 🚀</h2>
-      <ul>
-        <li>💪 Utilise full CPU power (e.g. 8 cores → 8 worker processes)</li>
-        <li>🔧 Handle heavy tasks without freezing the server</li>
-        <li>🔄 If one worker crashes, the master can restart it</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>3️⃣ CPU Count in Node.js 🖥️</h2>
-      <pre><code>const os = require('os');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Cluster · Taglish lesson</p><h1>Cluster: maraming processes, hiwalay ang memory</h1><p>Habang busy ang isang worker process, puwedeng may iba pang tumanggap ng request. Hindi ibig sabihin na wala nang blocking work.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>os.cpus().length is a number, hindi list. availableParallelism gives an estimate, hindi physical-core pinning guarantee. Container quotas, CPU/memory budgets, at ibang apps matter sa worker count.</p><p>Primary coordinates; separate heaps ang workers at OS ang scheduler. Sessions, queues, at mutable state are not automatically shared. CPU-heavy JS still blocks its worker. More workers can oversubscribe resources.</p><p>Restart needs backoff at shutdown awareness. Retried failed request can repeat a mutation. Capacity at correctness muna bago paramihan ng processes.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const os = require('os');
 console.log(os.cpus().length);           // List of core objects
-console.log(os.availableParallelism());  // Number of cores</code></pre>
-      <p>Use <code>os.cpus()</code> or <code>os.availableParallelism()</code> to know how many workers to spawn.</p>
-    </div>
-
-    <div class="card">
-      <h2>4️⃣ Master &amp; Workers 🎭</h2>
-      <ul>
-        <li>👑 <strong>Master</strong> process: forks workers, monitors them</li>
-        <li>🤖 <strong>Worker</strong> processes: run your app logic</li>
-        <li>🔁 Master can respawn workers if they exit</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>5️⃣ How Fork Works 🔄</h2>
-      <ol>
-        <li>Master calls <code>cluster.fork()</code></li>
-        <li>Node spawns a new process running the same code</li>
-        <li>New worker gets its own CPU core and memory</li>
-        <li>Repeat to match number of cores</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>6️⃣ Diagram Overview 📊</h2>
-      <p>
-        Hardware → Kernel → Master → Worker 1 (Core A)<br/>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Worker 2 (Core B)<br/>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;… up to number of cores
-      </p>
-    </div>
-
-    <div class="card">
-      <h2>7️⃣ Blocking vs. Non-Blocking ⚠️</h2>
-      <p>
-        A CPU-heavy loop (e.g., counting to millions) will block a single process for seconds, making the server unresponsive to other requests.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2>8️⃣ Clustering Solves Blocking 💡</h2>
-      <p>With clustering, if one worker is busy, other workers can still handle new incoming requests—no freezing! 🛡️</p>
-    </div>
-
-    <div class="card">
-      <h2>9️⃣ Next Steps 🛠️</h2>
-      <ul>
-        <li>Learn the <code>cluster</code> module API</li>
-        <li>Implement a master script that forks <code>os.cpus().length</code> workers</li>
-        <li>Optionally implement a restart-on-exit strategy</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+console.log(os.availableParallelism());  // Number of cores</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

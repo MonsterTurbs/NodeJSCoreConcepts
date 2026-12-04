@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>⚙️ CPU-Intensive Task Demo</title>
+  <title>CPU-heavy demo: bakit naghihintay pati profile page?</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f7fafc; color:#2d3748; }
     .container { max-width:600px; margin:auto; }
@@ -19,31 +19,10 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <div class="container">
-    <div class="card">
-      <h1>⚙️ Intro to Our CPU-Intensive Program</h1>
-      <h2>Key Concepts</h2>
-      <ul>
-        <li>🖥️ <b>CPU-Intensive Task</b>: Generating large prime numbers takes significant processor time.</li>
-        <li>⏳ When one request runs this heavy work synchronously, the entire Node.js server blocks.</li>
-        <li>🚫 While blocked, other requests (e.g., visiting profile) wait until completion.</li>
-        <li>❌ Spawning extra <code>cluster</code> processes helps capacity but doesn’t remove blocking.</li>
-        <li>✅ Solution: Offload heavy computation into separate threads (or child processes) so main loop stays free.</li>
-      </ul>
-      <h2>Code Example Sketch</h2>
-      <pre><code>app.get('/primes', (req, res) =&gt; {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · CPU-heavy demo · Taglish lesson</p><h1>CPU-heavy demo: bakit naghihintay pati profile page?</h1><p>Kapag matagal ang synchronous prime calculation, hindi makakabalik ang main thread para sa susunod na request callback.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Sundan ang bottleneck</h2><p>Sa example route, diretso ang generatePrimes sa main. Habang umiikot ito, naiipon ang ibang callbacks; kahit simpleng profile response ay naghihintay. Input at machine ang magdidikta ng actual tagal, hindi fixed ten seconds.</p><p>Cluster can add independent serving processes, pero blocked pa rin ang bawat process na tumanggap ng mabigat na trabaho. Kapag lahat abala, wala ring free capacity. Async function declaration lang ay hindi lumilipat ng computation sa ibang thread.</p></section><section class="tl-card"><h2>Practical next step</h2><p>Ilipat sa bounded Worker pool o child process ang compute. Limitahan ang start/count, task duration, queue, at per-user submissions. I-test na may maliit na endpoint na sumasagot habang may prime job; isama ang failure at cancellation. Una nating habulin ang responsive na app, saka speedup.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre><code>app.get('/primes', (req, res) =&gt; {
   const result = generatePrimes(start, count); // 10s CPU work
   res.json(result);
-});</code></pre>
-      <p>👉 This blocks the event loop for ~10 seconds per request.</p>
-      <h2>Next Steps</h2>
-      <ul>
-        <li>🔨 Use <code>worker_threads</code> or <code>child_process</code> to run <code>generatePrimes</code> off the main thread.</li>
-        <li>⚙️ Communicate results back so the server can handle other requests concurrently.</li>
-      </ul>
-    </div>
-  </div>
-</body>
+});</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

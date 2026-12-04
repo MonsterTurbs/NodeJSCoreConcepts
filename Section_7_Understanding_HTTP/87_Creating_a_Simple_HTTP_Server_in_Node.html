@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Simple HTTP Server – Study Notes</title>
+  <title>Unang HTTP server: readable req, writable res</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -34,83 +34,16 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🚀</span>Include the HTTP Module</h2>
-    <p>
-      Use Node’s built-in HTTP feature—no install needed!  
-      <code>const http = require('node:http');</code>  
-      The <code>node:</code> prefix means “native to Node.js.”
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🛠️</span>Create &amp; Start the Server</h2>
-    <p>
-      ```js
-      const server = http.createServer();
-      server.listen(8050, () => {
-        console.log('Server listening on http://localhost:8050');
-      });
-      ```
-      This opens port <code>8050</code> on all network interfaces (by default).
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📬</span>Handle Incoming Requests</h2>
-    <p>
-      Listen for the <code>'request'</code> event to see each HTTP call:
-      ```js
-      server.on('request', (req, res) => {
-        // req = incoming request (readable stream)
-        // res = outgoing response (writable stream)
-      });
-      ```
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔍</span>Log Method, URL &amp; Headers</h2>
-    <p>
-      Inside your handler:
-      ```js
-      console.log('→ Method:', req.method);
-      console.log('→ URL:',    req.url);
-      console.log('→ Headers:', req.headers);
-      ```
-      • <strong>Method</strong> tells what action the client wants (GET, POST…).<br>
-      • <strong>URL</strong> is the path after <code>/</code> (like <code>/users</code>).<br>
-      • <strong>Headers</strong> describe the request format and metadata.
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📦</span>Read the Body as a Stream</h2>
-    <p>
-      Don’t do <code>req.body</code>—that would load all data into memory!<br>
-      Instead, stream it chunk by chunk:
-      ```js
-      req.on('data', chunk => {
-        console.log('📥 Chunk:', chunk.toString());
-      });
-      ```
-      Great for large uploads without crashing!
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">✅</span>Putting It All Together</h2>
-    <pre><code>const http = require('node:http');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · First HTTP server · Taglish lesson</p><h1>Unang HTTP server: readable req, writable res</h1><p>Built-in node:http ang gagamitin. Makikita ang method, target, headers, at body stream sa maliit na local test.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>node: prefix explicitly names built-in module; walang npm install para rito. createServer callback o request event gets req/res. Explicit 127.0.0.1 for local-only practice; handle server/request errors. Huwag log credentials/cookies/full private bodies.</p><p>IncomingMessage is Readable; ServerResponse is Writable. Core Node has no automatic parsed req.body. Parser—not property name—controls memory. Source hello responds before complete body; body-dependent mutation must await bounded validated input.</p><p>Decode split UTF-8 properly, hindi separate toString per chunk. Try GET, small POST, malformed input, at port conflict. Stream flow does not replace request size/time limits.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const http = require('node:http');
 
 const server = http.createServer();
-server.on('request', (req, res) => {
+server.on('request', (req, res) =&gt; {
   console.log('→', req.method, req.url);
   console.log('Headers:', req.headers);
 
-  req.on('data', chunk => {
+  req.on('data', chunk =&gt; {
     console.log('Body chunk:', chunk.toString());
   });
 
@@ -119,13 +52,7 @@ server.on('request', (req, res) => {
   res.end('Hello, HTTP!');
 });
 
-server.listen(8050, () => {
+server.listen(8050, () =&gt; {
   console.log('Server listening on http://localhost:8050');
-});</code></pre>
-    <p>
-      Visit <code>http://localhost:8050</code> in your browser or use curl/postman to test!
-    </p>
-  </div>
-
-</body>
+});</code></pre></div><h3>Fragment 2</h3><div><code>const http = require('node:http');</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

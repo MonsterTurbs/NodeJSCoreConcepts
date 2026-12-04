@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📼 Adding HTTP Compression – Study Notes</title>
+  <title>Deploy compression: isang responsible layer</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f3f4f6; color:#1f2937; }
     h1 { text-align:center; color:#2563eb; margin-bottom:1em; }
@@ -27,53 +27,17 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📼 Adding Compression to Your App</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>⚙️ 1. Why Compress?</h2>
-      <ul>
-        <li>Reduces bytes sent over network → faster page loads 🚀</li>
-        <li>Lower bandwidth usage (mobile data savings!) 📶</li>
-        <li>Simple switch in code or proxy gives big gains (~2–3× speedup) ✨</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🧩 2. Enable in Node Code</h2>
-      <ul>
-        <li>Import built-in module:
-          <pre><code>const zlib = require('zlib');</code></pre>
-        </li>
-        <li>For file responses (streams):
-          <pre><code>res.setHeader('Content-Encoding','gzip');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Deploy compression · Taglish lesson</p><h1>Deploy compression: isang responsible layer</h1><p>Puwedeng app o reverse proxy ang mag-encode. Iwas conflicting headers at accidental double compression.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>JSON gzip callback must check error before success. Async byte API still consumes resources. Stream chains need failure/client-abort cleanup. Keep media type, set selected encoding, remove stale length, at merge Vary.</p><p>Source block called custom Node proxy is nginx config, hindi JS. nginx options/context must match docs; text/* is not universal gzip_types wildcard. May text/html defaults. Express middleware also needs compatible package at deliberate filter policy.</p><p>May compression side-channel considerations kapag secrets at attacker-controlled content share responses. Hindi automatic 2–3× faster ang app. Measure CPU, latency, memory, at caching across actual deployment layers.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="JS"><code>const zlib = require('zlib');</code></pre></div><h3>Fragment 2</h3><div><pre data-language="JS"><code>res.setHeader('Content-Encoding','gzip');
 fs.createReadStream(path)
   .pipe(zlib.createGzip())
-  .pipe(res);</code></pre>
-        </li>
-        <li>For small JSON bodies:
-          <pre><code>zlib.gzip(JSON.stringify(data), (err, buf) =&gt; {
+  .pipe(res);</code></pre></div><h3>Fragment 3</h3><div><pre data-language="JS"><code>zlib.gzip(JSON.stringify(data), (err, buf) =&gt; {
   res.setHeader('Content-Encoding','gzip');
   res.end(buf);
-});</code></pre>
-        </li>
-        <li>Adjust headers: keep original Content-Type, update Content-Encoding, Content-Length</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🌐 3. Enable in Proxy (nginx / custom)</h2>
-      <ul>
-        <li>No code changes! Let your HTTP proxy handle it:</li>
-        <li>nginx example:
-          <pre><code>gzip on;
+});</code></pre></div><h3>Fragment 4</h3><div><pre data-language="Nginx"><code>gzip on;
 gzip_min_length 256;
-gzip_types text/html text/css application/json application/javascript;</code></pre>
-        </li>
-        <li>Or custom Node proxy:
-          <pre><code>upstream your_app { server localhost:8060; }
+gzip_types text/html text/css application/json application/javascript;</code></pre></div><h3>Fragment 5</h3><div><pre data-language="Nginx"><code>upstream your_app { server localhost:8060; }
 server {
   listen 80;
   location / {
@@ -82,29 +46,6 @@ server {
     gzip on;
     gzip_types text/* application/json;
   }
-}</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔒 4. Best Practices &amp; Caveats</h2>
-      <ul>
-        <li>Check <code>Accept-Encoding</code> header first → choose gzip/deflate/brotli supported by client ✅</li>
-        <li>Avoid compressing:
-          <ul>
-            <li>Already-compressed files (images, videos) 📷</li>
-            <li>Small responses (<256 B) – overhead may exceed benefit ⚖️</li>
-            <li>Sensitive payloads (authentication tokens) to prevent BREACH risk 🔐</li>
-          </ul>
-        </li>
-        <li>Use middleware if on Express:
-          <pre><code>const compression = require('compression');
-app.use(compression());</code></pre>
-        </li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+}</code></pre></div><h3>Fragment 6</h3><div><pre data-language="JS"><code>const compression = require('compression');
+app.use(compression());</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

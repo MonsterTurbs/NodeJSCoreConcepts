@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>🔐 One-Time Pad Encryption</title>
+  <title>One-time pad: bakit espesyal ang one time?</title>
   <style>
     body { font-family: Arial, sans-serif; background: #eef2f5; margin: 0; padding: 20px; color: #333; }
     h1 { text-align: center; color: #2c3e50; }
@@ -20,57 +20,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔐 Perfect Encryption: One-Time Pad</h1>
-  <main>
-    <section class="card">
-      <h2><span class="emoji">✨</span>What Is One-Time Pad?</h2>
-      <p>A <strong>perfect encryption</strong> using a random key (pad) the same length as the message, used only once and then destroyed.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">📏</span>Key Rules</h2>
-      <ul>
-        <li><strong>Length:</strong> Key length = message length.</li>
-        <li><strong>Randomness:</strong> Key must be truly random.</li>
-        <li><strong>One-Time Use:</strong> Destroy key after encryption/decryption.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔄</span>Core Operation: XOR</h2>
-      <p>XOR (⊕) compares bits: identical → 0, different → 1. Only with the same key can you reverse (decrypt) the ciphertext.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">💻</span>Node.js XOR Demo</h2>
-      <p>In REPL: <code>a = Buffer.from([0xA4]); b = Buffer.from([0xF3]); a[0] ^ b[0] → 0x87</code>. Matches bitwise XOR table.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🚀</span>Encryption Flow</h2>
-      <ul>
-        <li>Generate random key bytes (e.g., 100 bytes): <code>crypto.randomBytes()</code>.</li>
-        <li>Encrypt: For each byte, <code>cipher[i] = plaintext[i] ⊕ key[i]</code> and then zero-out <code>key[i]</code>.</li>
-        <li>Share ciphertext; key never travels online.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">📡</span>Practical Example</h2>
-      <p>Commander and submarine each hold a copy of the key (exchanged physically). Commander sends XORed message over insecure channel; submarine XORs back to recover plaintext.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">⚠️</span>Key Management Challenge</h2>
-      <p>Key must match message size—encrypting large data (e.g., terabyte) needs huge key and secure distribution, making OTP impractical at scale.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔜</span>Next Up</h2>
-      <p>With OTP understood, we'll explore AES for practical, secure symmetric encryption without massive key distribution.</p>
-    </section>
-  </main>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · One-time pad · Taglish lesson</p><h1>One-time pad: bakit espesyal ang one time?</h1><p>XOR ang simpleng operation, pero napakahigpit ng key rules. Dito natin makikita ang kaibahan ng elegant theory at practical key management.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Mga kondisyon ng perfect secrecy</h2><p>Ang pad ay secret, independent, uniformly random, at kasinghaba ng message; bawat key segment ay isang beses lang ginagamit. XOR plaintext with pad gives ciphertext; XOR again with the same pad recovers plaintext.</p><p>Correction sa original arithmetic: 0xA4 XOR 0xF3 is <strong>0x57</strong>, hindi 0x87. Subukan ang bit table: equal bits give 0, different bits give 1. Huwag i-clear ang only key copy bago makatanggap at makapag-decrypt ang intended receiver.</p></section><section class="tl-card"><h2>Bakit hindi ito default app encryption?</h2><p>Malaking file needs equally large secret pad, secure distribution, at tracking ng never-reused offsets. Two-time use reveals the XOR of plaintexts. OTP also does not authenticate a message; puwedeng ma-manipulate ang ciphertext.</p><p>crypto.randomBytes is a cryptographically secure generator interface, pero generated pseudorandom key material is not by itself a proof of information-theoretic OTP assumptions. Buffer.fill(0) can reduce exposure pero hindi guarantee na wiped lahat ng runtime/system copies.</p><p>Commander/submarine story illustrates pre-shared pads, hindi instruction na ipagbawal lahat ng online key exchange. Para sa practical apps, use reviewed authenticated schemes at established key management.</p></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>a = Buffer.from([0xA4]); b = Buffer.from([0xF3]); a[0] ^ b[0] → 0x87</code></p><p><code>cipher[i] = plaintext[i] ⊕ key[i]</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>AWS Cost Warning – Study Notes</title>
+  <title>Cloud cleanup: tingnan lahat ng naiwan</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -28,20 +28,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">💸</span>Avoid Unexpected AWS Charges</h2>
-    <p>When you finish using your AWS server, always <strong>terminate it</strong> through the AWS console.  
-    AWS bills by the hour for each running instance, and prices vary by server type—so stopping or terminating your server stops the hourly charges.</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔌</span>Release Unused Elastic IPs</h2>
-    <p>If you assigned an Elastic IP to your server, remember to <strong>delete or release it</strong> when you no longer need it.  
-    AWS charges a small fee for each unused Elastic IP address, so releasing them keeps your bill lower.</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Cloud cleanup · Taglish lesson</p><h1>Cloud cleanup: tingnan lahat ng naiwan</h1><p>Stopping one instance need not stop every bill. Review actual resources at regions bago tapusin ang lab.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Compute stops under applicable offering rules, pero volumes, snapshots, public IPv4, at other services can continue charges. Termination is different at volume deletion depends on settings. Billing granularity is not universally always-hourly.</p><p>Inspect instances, EBS/snapshots, IPs, load balancers, NAT gateways, at resources actually created. Public IPv4 may be billed even in use under applicable terms. Current account pricing/eligibility ang basehan, hindi historical lecture numbers.</p><p>Understand permanent data deletion before releasing unneeded resources. Budget alerts help notice spending, hindi universal hard cap. Checklist ito, hindi claim na may nilaunch/tinerminate tayo ngayon.</p></section><section class="tl-card"><h2>Official reference</h2><p><a href="https://aws.amazon.com/ec2/pricing/on-demand/">Buksan ang kaugnay na official documentation</a> para sa exact platform/version details.</p><p><a href="https://aws.amazon.com/vpc/pricing/">Buksan ang kaugnay na official documentation</a> para sa exact platform/version details.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

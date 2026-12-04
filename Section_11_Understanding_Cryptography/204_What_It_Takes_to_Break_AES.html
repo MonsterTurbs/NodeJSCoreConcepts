@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>🔓 Breaking AES Encryption</title>
+  <title>AES brute force: keyspace at practical attacks</title>
   <style>
     body { font-family: Arial, sans-serif; background: #fcfcfc; margin: 0; padding: 20px; color: #333; }
     h1 { text-align: center; color: #2c3e50; }
@@ -20,60 +20,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔓 How Hard is it to Break AES?</h1>
-  <main>
-    <section class="card">
-      <h2><span class="emoji">🕵️‍♂️</span>Attacker’s Challenge</h2>
-      <p>Without the secret key, AES ciphertext looks like random gibberish. To guess a missing 4 bits, try 2⁴=16 keys.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">⌛</span>Brute Force Basics</h2>
-      <ul>
-        <li>Try all key combos until plaintext makes sense (detect HTTP headers, meaningful data).</li>
-        <li>16 tries took ~23 ms on a laptop in demo.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">💻</span>Real-World AES-128</h2>
-      <ul>
-        <li>Requires 2¹²⁸ attempts to guarantee finding the key.</li>
-        <li>Even on the world’s fastest supercomputer (El Capitan), two²¹⁶⁻¹ operations ≈ 30 trillion years.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔢</span>Why So Long?</h2>
-      <ul>
-        <li>2^128 ≈ 3.4×10³⁸ possible keys.</li>
-        <li>Each AES encrypt ~1,000 integer steps; supercomputer does ~10¹⁷ ops/sec.</li>
-        <li>Even halving searches (lucky 50%) still impossibly long.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">⚛️</span>Quantum Threat?</h2>
-      <p>Grover’s algorithm on a future quantum computer reduces to √2¹²⁸=2⁶⁴ ~1.8×10¹⁹ tries. Still trillions of years on best hardware.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔐</span>Key Security is Crucial</h2>
-      <ul>
-        <li>AES is mathematically strong—only practical attacks target the key (leaks, bad storage, lost secrets).</li>
-        <li>Keep keys truly random, private, and safe; never share or expose them (GitHub, logs, misconfig).</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">💡</span>Takeaways</h2>
-      <ul>
-        <li>AES-128 is safe for decades; AES-256 adds even more breathing room.</li>
-        <li>Perfect encryption (OTP) is unbreakable, but AES is practically unbreakable if keys stay secret.</li>
-      </ul>
-    </section>
-  </main>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · AES brute force · Taglish lesson</p><h1>AES brute force: keyspace at practical attacks</h1><p>Malaki ang 2^128. Pero mas kapaki-pakinabang ang malinaw na assumptions kaysa isang dramatic na years estimate.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Ano ang hinahanap?</h2><p>Four missing key bits mean 16 possibilities kung alam ang ibang bits. Sa uniform full 128-bit keyspace, may 2^128 candidates at roughly half the space ang average exhaustive search bago ang target. Kailangan din ng reliable way to recognize the right result.</p><p>Ang source supercomputer estimate at malformed exponent ay hindi reliable universal calculation. FLOPS are not equivalent to AES key trials. Hardware, implementation, parallelism, at validation cost all matter.</p></section><section class="tl-card"><h2>Bantayan ang buong system</h2><p>Practical failures can involve leaked keys, weak passwords, nonce reuse, side channels, bad authentication, at compromised endpoints. Hindi lang key theft ang possible problem, at hindi future security guarantee ang “safe for decades.”</p><p>Idealized Grover search gives square-root query scaling, pero actual fault-tolerant quantum cost is not a laptop timing extrapolation. AES-256 offers larger key-search margin. Use vetted modes and managed key lifecycle kaysa sariling optimistic security claims.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

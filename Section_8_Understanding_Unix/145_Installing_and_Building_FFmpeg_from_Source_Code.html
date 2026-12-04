@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🎥 Installing FFmpeg & FFprobe</title>
+  <title>FFmpeg setup: tamang build para sa machine</title>
   <style>
     body {
       margin: 0;
@@ -58,81 +58,11 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🎥 Installing FFmpeg & FFprobe</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>1️⃣ What Are FFmpeg & FFprobe?</h2>
-      <p>FFmpeg is a powerful C-based tool for video/audio tasks: extract audio, resize, crop, convert formats… 🎬<br/>
-      FFprobe (part of FFmpeg) inspects media files and shows detailed info. 🔍</p>
-    </div>
-
-    <div class="card">
-      <h2>2️⃣ macOS: Download Prebuilt Binaries 🍎</h2>
-      <ul>
-        <li>Go to <a href="https://osxexperts.net/ffmpeg">osxexperts.net/ffmpeg</a></li>
-        <li>Download both “Apple Silicon” &amp; “Intel” zip files for <code>ffmpeg</code> and <code>ffprobe</code>.</li>
-        <li>Unzip to get two executable files.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>3️⃣ Add to PATH 🔧</h2>
-      <p>1. Pick a folder in your <code>$PATH</code> (e.g. <code>/usr/local/bin</code>)<br/>
-      2. Copy executables there:<br/>
-      <code>mv ~/Downloads/ffmpeg /usr/local/bin/</code><br/>
-      <code>mv ~/Downloads/ffprobe /usr/local/bin/</code><br/>
-      3. Reload your shell (<code>source ~/.bashrc</code> or restart).</p>
-    </div>
-
-    <div class="card">
-      <h2>4️⃣ Linux &amp; WSL: Simple APT Install 🐧</h2>
-      <p>On Ubuntu or Debian-based:</p>
-      <pre><code>sudo apt update
-sudo apt install ffmpeg</code></pre>
-      <p>This also installs <code>ffprobe</code>. Verify with <code>ffmpeg -version</code>.</p>
-    </div>
-
-    <div class="card">
-      <h2>5️⃣ Build from Source (All Platforms) 🏗️</h2>
-      <ol>
-        <li>Install Git &amp; build tools:<br/>
-        <code>sudo apt install git build-essential</code> (Linux)<br/>
-        <code>brew install git</code> (macOS)</li>
-        <li>Clone repo:<br/>
-        <code>git clone https://github.com/FFmpeg/FFmpeg.git</code></li>
-        <li>Configure &amp; compile:<br/>
-        <code>cd FFmpeg
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · FFmpeg install · Taglish lesson</p><h1>FFmpeg setup: tamang build para sa machine</h1><p>Piliin ang trusted package/build na tugma sa OS, architecture, at features. Notes ito; walang tools na ini-install dito.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Huwag parehong architecture binaries ang basta ilipat o mag-overwrite ng managed system tools. Controlled PATH location ang gamitin. Check ffmpeg/ffprobe -version at codec availability pagkatapos ng sariling setup.</p><p>Source build needs dependencies, compiler, at matching configure options; licensing/features depend on build. Hindi universal sa macOS ang nproc. Gumamit ng package manager for managed uninstall; source uninstall target only if supported.</p><p>Official FFmpeg download/build guidance ang balikan. Small probe test muna bago heavy conversion para malinaw kung working ang setup.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="Bash"><code>sudo apt update
+sudo apt install ffmpeg</code></pre></div><h3>Fragment 2</h3><div><code>mv ~/Downloads/ffmpeg /usr/local/bin/</code></div><h3>Fragment 3</h3><div><code>mv ~/Downloads/ffprobe /usr/local/bin/</code></div><h3>Fragment 4</h3><div><code>sudo apt install git build-essential</code></div><h3>Fragment 5</h3><div><code>git clone https://github.com/FFmpeg/FFmpeg.git</code></div><h3>Fragment 6</h3><div><code>cd FFmpeg
 ./configure
-make -j$(nproc)</code></li>
-        <li>Install to <code>/usr/local/bin</code>:<br/>
-        <code>sudo make install</code></li>
-      </ol>
-      <p>Now <code>ffmpeg</code> &amp; <code>ffprobe</code> are in your <code>$PATH</code>.</p>
-    </div>
-
-    <div class="card">
-      <h2>6️⃣ Uninstall Commands ❌</h2>
-      <ul>
-        <li>APT-install removal:<br/>
-        <code>sudo apt remove ffmpeg</code></li>
-        <li>Homebrew removal (macOS):<br/>
-        <code>brew uninstall ffmpeg</code></li>
-        <li>Source-built removal:<br/>
-        <code>cd FFmpeg
-sudo make uninstall</code></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>7️⃣ Need More Help? 📖</h2>
-      <p>FFmpeg’s official build guide:<br/>
-      <a href="https://github.com/FFmpeg/FFmpeg/blob/master/doc/INSTALL.md">INSTALL.md on GitHub</a><br/>
-      Follow OS-specific sections for extra codecs (e.g. H264).</p>
-    </div>
-
-  </div>
-</body>
+make -j$(nproc)</code></div><h3>Fragment 7</h3><div><code>cd FFmpeg
+sudo make uninstall</code></div></section><section class="tl-card"><h2>Official reference</h2><p><a href="https://ffmpeg.org/download.html">Buksan ang kaugnay na official documentation</a> para sa exact platform/version details.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

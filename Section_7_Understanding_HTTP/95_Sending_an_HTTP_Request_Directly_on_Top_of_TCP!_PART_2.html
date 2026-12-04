@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Raw HTTP over TCP with <code>net</code> – Study Notes</title>
+  <title>Raw body: length at delimiters must agree</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; }
     .card {
@@ -19,67 +19,12 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <!-- Card 1 -->
-  <div class="card">
-    <h2><span class="emoji">🔍</span>Recap</h2>
-    <p>Previously, we copied only the HTTP start-line and headers in hex—no body.  
-    Now we’ll grab the body too and send the full raw HTTP message over TCP.</p>
-  </div>
-
-  <!-- Card 2 -->
-  <div class="card">
-    <h2><span class="emoji">📦</span>Copying the Body</h2>
-    <ol>
-      <li>In Wireshark find the HTTP packet containing the JSON body.</li>
-      <li>Select the bytes from the opening “{” to the closing “}”.</li>
-      <li>Right-click → <strong>Copy → Bytes → As Hex Stream</strong>.</li>
-      <li>Paste into your code as a second <code>Buffer.from(..., 'hex')</code>.</li>
-    </ol>
-  </div>
-
-  <!-- Card 3 -->
-  <div class="card">
-    <h2><span class="emoji">🔧</span>Building the Full Request</h2>
-    <p>Concatenate header-buffer and body-buffer before sending:</p>
-    <pre><code>
-const head = Buffer.from('...hex for start-line & headers...', 'hex');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Raw body framing · Taglish lesson</p><h1>Raw body: length at delimiters must agree</h1><p>JSON closing brace is not HTTP end marker. Framing muna bago JSON interpretation.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Ellipsis hex strings are placeholders. Construct real UTF-8 payload at calculate byte length, hindi JS string.length for non-ASCII. Add compatible start line at headers. Reject ambiguous/conflicting Content-Length at Transfer-Encoding.</p><p>Blank CRLF line separates HTTP/1.x headers/body. Requests can span several TCP packets; hindi guaranteed two packets ang full exchange. Reassembled capture helps distinguish chunks from messages.</p><p>Keep-alive makes length especially important dahil may next message. Use Node HTTP parser sa actual app; raw construction is for controlled understanding. Test emoji at exact byte count.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>
+const head = Buffer.from('...hex for start-line &amp; headers...', 'hex');
 const body = Buffer.from('...hex for JSON body...',   'hex');
 const req  = Buffer.concat([head, body]);
 socket.write(req);
-    </code></pre>
-  </div>
-
-  <!-- Card 4 -->
-  <div class="card">
-    <h2><span class="emoji">🕵️‍♂️</span>Server Behavior</h2>
-    <ul>
-      <li>Server waits until it has received the declared <code>Content-Length</code> bytes before it fires its request-end event.</li>
-      <li>Only then does it parse JSON, log data, and send back an HTTP response.</li>
-    </ul>
-  </div>
-
-  <!-- Card 5 -->
-  <div class="card">
-    <h2><span class="emoji">📡</span>Wireshark Verification</h2>
-    <ol>
-      <li>Capture Loopback traffic while running your TCP client.</li>
-      <li>Confirm two HTTP packets: one with full request (start-line, headers, body) and one with response.</li>
-      <li>Inspect delimiters (<code>\r\n\r\n</code>) separating head/headers from body.</li>
-    </ol>
-  </div>
-
-  <!-- Card 6 -->
-  <div class="card">
-    <h2><span class="emoji">✏️</span>What You Learned</h2>
-    <ul>
-      <li>HTTP is just text+CRLF delimiters sent over a TCP stream.</li>
-      <li>You can craft raw HTTP by concatenating byte-buffers of hex data.</li>
-      <li>Node’s <code>http</code> module automates parsing; <code>net</code> shows the raw bytes.</li>
-    </ul>
-  </div>
-
-</body>
+    </code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

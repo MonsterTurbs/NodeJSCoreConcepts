@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>HTTP Basics – Study Notes</title>
+  <title>Request at response: dalawang messages</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -34,47 +34,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🌐</span>Client–Server Model</h2>
-    <p>
-      • <strong>Client</strong>: device (browser, phone, etc.) that <em>requests</em> resources.<br>
-      • <strong>Server</strong>: computer that <em>serves</em> resources back.<br>
-      • They communicate over the network using TCP (HTTP/1.1 &amp; 2) or UDP (HTTP/3).
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔗</span>Establishing Connection</h2>
-    <p>
-      1. Client ↔️ Server must open a TCP connection (three-way handshake)<br>
-      2. Over that connection, HTTP messages flow back and forth<br>
-      3. HTTP/3 uses UDP + QUIC instead of TCP
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">✉️</span>What’s a Message?</h2>
-    <p>
-      • A single HTTP exchange—from start of headers to end of body—called a <strong>message</strong>.<br>
-      • Can span multiple TCP segments (chunks).
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📨</span>Request vs. Response</h2>
-    <p>
-      • <strong>Request</strong>: message sent <em>from</em> client <em>to</em> server.<br>
-      • <strong>Response</strong>: message sent <em>from</em> server <em>to</em> client.<br>
-      • Server can only send a response <em>after</em> receiving a request.
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">💡</span>HTTP Message Structure</h2>
-    <pre><code>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · HTTP messages · Taglish lesson</p><h1>Request at response: dalawang messages</h1><p>Hindi packet o data event ang equivalent ng buong HTTP message. Parser ang sumusunod sa framing.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>HTTP/1.1 request line has method/target/version; response line version/status with optional reason phrase. HTTP/2/3 represent these differently. Blank line ends HTTP/1.x headers.</p><p>Body boundary depends on method/status at Content-Length, chunked coding, o connection-close rules where applicable. Hindi universal generic end marker. Isang TCP segment can hold part o multiple protocol units.</p><p>HEAD responses at 204/304 have no body under their rules. Informational responses may precede final. Upgrades/CONNECT tunnels need special handling. Useful munang ihiwalay ang transport chunks sa logical message.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>
 ── Request ────────────────────────────────────
 [Start]      Method + URL        →  e.g. GET /path
              Headers            →  metadata (Content-Type, Host…)
@@ -86,8 +48,5 @@
              Headers            →  metadata (Content-Type, Length…)
              [Body, optional]   →  resource data
              [End Marker]       →  signals end of body
-    </code></pre>
-  </div>
-
-</body>
+    </code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

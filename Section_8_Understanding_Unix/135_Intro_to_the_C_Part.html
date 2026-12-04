@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📚 C-Part Pathways &amp; Setup Notes</title>
+  <title>Optional C route: tools muna, hindi pressure</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -58,73 +58,10 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📚 C-Part Pathways &amp; Setup</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>🤔 Why Learn C?</h2>
-      <ul>
-        <li>🔹 Unix &amp; Linux are written in C</li>
-        <li>🔹 Core developer tools (Node.js, databases) use C</li>
-        <li>🔹 Deepen OS &amp; memory understanding</li>
-        <li>🔹 Boost your skills as a software engineer</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>🚦 Four Learning Paths</h2>
-      <ol>
-        <li>✅ Comfortable with C → jump to “C port” lecture</li>
-        <li>🔄 Need C refresh → watch learning-C videos</li>
-        <li>❌ Skip C code, but install compiler → download C &amp; Node solutions</li>
-        <li>🚫 No C at all → skip C &amp; compiler steps, use Node version</li>
-      </ol>
-      <p><em>Tip: If under 1 year JS experience, skip C to avoid confusion.</em></p>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>🛠 Installing on macOS</h2>
-      <p>Most Macs already include GCC &amp; make. If missing:</p>
-      <pre><code>xcode-select --install</code></pre>
-      <p>Runs Apple’s Command-Line Tools installer (includes <code>gcc</code> &amp; <code>make</code>).</p>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>🐧 Installing on Ubuntu/Linux</h2>
-      <p>Update &amp; install build tools:</p>
-      <pre><code>sudo apt update
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · C path · Taglish lesson</p><h1>Optional C route: tools muna, hindi pressure</h1><p>Kung gusto mong silipin ang C, may path dito. Kung Node muna ang gusto, puwede ang alternative formatter.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Sa macOS, Command Line Tools may expose Clang through a gcc-compatible command, hindi necessarily GNU GCC. Ubuntu build-essential is distro-specific. Check compiler --version at compile a tiny program para alam ang actual toolchain.</p><p>Hindi required ang broad apt upgrade/autoremove para lang matuto ng isang C sample. Review package operations sa sariling environment. Setup notes lang ito, walang installation na ginagawa ng lesson page.</p><p>Check kung available talaga ang supplied resources; hindi ibig sabihin na downloaded/built na dahil binanggit sa notes. Small successful compile muna, saka next step.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="Command line"><code>xcode-select --install</code></pre></div><h3>Fragment 2</h3><div><pre data-language="Bash"><code>sudo apt update
 sudo apt upgrade
 sudo apt autoremove -y
-sudo apt install build-essential</code></pre>
-      <p><em>Or install minimal:</em></p>
-      <pre><code>sudo apt install gcc make</code></pre>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>✅ Verify Installation</h2>
-      <ul>
-        <li><code>gcc</code> → “no input files” (not “command not found”)</li>
-        <li><code>make</code> → “No targets specified”</li>
-      </ul>
-      <p>If errors appear, fix before proceeding.</p>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2>🔗 Next Steps</h2>
-      <ul>
-        <li>If coding in C → start “Building Massive Communication app (C port)”</li>
-        <li>If skipping C → jump to “Only watch if you skipped C part” and use Node code</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+sudo apt install build-essential</code></pre></div><h3>Fragment 3</h3><div><pre data-language="Bash"><code>sudo apt install gcc make</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

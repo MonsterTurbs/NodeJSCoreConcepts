@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>🌀 Deep Dive: Node.js Event Loop</title>
+  <title>Event loop deep dive: queues at phases</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -55,96 +55,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🌀 Deep Dive: Node.js Event Loop</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2><span class="emoji">🎬</span>Three Startup Stages</h2>
-      <ul>
-        <li><strong>Stage 1: Run to End</strong> – PC counter executes your script top→bottom, scheduling async tasks.</li>
-        <li><strong>Stage 2: “Next Tick” & Microtasks</strong> – process.nextTick() & resolved-Promise callbacks run before the loop.</li>
-        <li><strong>Stage 3: Event Loop Phases</strong> – Timers, I/O callbacks, check (setImmediate), etc., repeat until no work left.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2><span class="emoji">🔄</span>How Async Scheduling Works</h2>
-      <ul>
-        <li>Calling <code>fs.writeFile</code> or <code>setTimeout</code> pushes work to libuv (C++ threads).</li>
-        <li>Main thread immediately continues—the I/O or timer runs in the background.</li>
-        <li>When done, libuv enqueues your callback into the proper event-loop queue.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2><span class="emoji">⏱️</span>Next Tick & Microtasks</h2>
-      <ul>
-        <li><code>process.nextTick()</code> and <code>Promise.resolve()</code> handlers go into a separate queue.</li>
-        <li>They run <em>before</em> any event-loop phase callbacks.</li>
-        <li>Use for immediate, high-priority callbacks.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2><span class="emoji">⏳</span>Event Loop Phases</h2>
-      <ul>
-        <li><strong>Timers:</strong> <code>setTimeout</code>, <code>setInterval</code></li>
-        <li><strong>I/O Callbacks:</strong> Completed I/O (e.g. file ops)</li>
-        <li><strong>Check:</strong> <code>setImmediate()</code></li>
-        <li><strong>Close:</strong> <code>'close'</code> events</li>
-        <li>Between each phase, Next Tick/Microtasks queue is drained.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2><span class="emoji">📊</span>Example 1: Order of Ops</h2>
-      <ul>
-        <li>Stage 1 prints <code>start</code> → <code>end</code>.</li>
-        <li>Stage 2 runs <code>nextTick</code> callbacks → <code>Promise</code> callbacks.</li>
-        <li>Stage 3 triggers <code>setTimeout(...,0)</code> → <code>setImmediate()</code>.</li>
-        <li>Result: <code>start, end, nextTick, Promise, timeout, immediate</code> (timeout/immediate order may swap).</li>
-      </ul>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2><span class="emoji">🧪</span>Example 2: Nested Phases</h2>
-      <ul>
-        <li>A → B → C → D log order arises from mixing phases:</li>
-        <li>  • A,B,C scheduled in <code>setTimeout</code> (Timers phase)</li>
-        <li>  • B’s callback schedules <code>setImmediate(D)</code> and <code>nextTick</code></li>
-        <li>  • <code>nextTick</code> runs before C, so B logs before C</li>
-        <li>  • Finally C, then Check phase runs D</li>
-      </ul>
-    </div>
-
-    <!-- Card 7 -->
-    <div class="card">
-      <h2><span class="emoji">🛠️</span>Testing & Variability</h2>
-      <ul>
-        <li>Multi-threaded I/O timing can reorder callbacks—test many runs.</li>
-        <li>Use scripts to spawn & verify outputs repeatedly.</li>
-        <li>Unexpected orders can appear rarely—ensure logic is robust.</li>
-      </ul>
-    </div>
-
-    <!-- Card 8 -->
-    <div class="card">
-      <h2><span class="emoji">🔍</span>Learning Tips</h2>
-      <ul>
-        <li>Visualize the three stages & queues on paper.</li>
-        <li>Write small C examples to emulate async & event loop loops.</li>
-        <li>Experiment with code samples to see stages in action.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Event loop deep dive · Taglish lesson</p><h1>Event loop deep dive: queues at phases</h1><p>Dahan-dahan: synchronous code muna, saka queued callbacks ayon sa scheduling rules. Hindi lahat ng async work ay bagong thread.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Saan napupunta ang work?</h2><p>Top-level JS runs to completion. I/O completion, timers, setImmediate, at close callbacks are processed through loop phases. Timer ay scheduling mechanism; hindi ito isang libuv thread na natutulog para sa bawat setTimeout.</p><p>process.nextTick queue at Promise microtasks are distinct. In usual CommonJS top-level examples, nextTick drains before Promise callbacks; ESM execution context at nested scheduling can differ. Huwag gawing universal one-line ordering formula.</p></section><section class="tl-card"><h2>Order na may context</h2><p>setTimeout(0) means minimum threshold, hindi exact immediate execution. Sa ordinary top-level code, timeout versus setImmediate order may vary. Sa I/O callback context, setImmediate has defined placement before newly scheduled timer callback in the typical comparison.</p><p>Recent Node/libuv versions changed timer phase behavior, kaya record runtime version. Recursive nextTick/microtasks can starve I/O. Kung kailangan talagang mauna ang task B sa A, explicit promise/await/sequence ang gamitin, hindi lucky timing.</p></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>start, end, nextTick, Promise, timeout, immediate</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

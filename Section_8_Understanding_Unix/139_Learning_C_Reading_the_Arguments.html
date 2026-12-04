@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📥 Reading Command-Line Arguments in C</title>
+  <title>C argv: check bago index</title>
   <style>
     body {
       margin: 0;
@@ -60,89 +60,17 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📥 Reading Command-Line Arguments in C</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>✨ What Are Arguments?</h2>
-      <ul>
-        <li>When you run <code>./app arg1 arg2</code>, those words after the program name are <strong>arguments</strong>. 🎯</li>
-        <li>C programs receive them in <code>main()</code> automatically from the shell.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>🖋️ main Signature</h2>
-      <pre><code>int main(int argc, char *argv[]) {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · C argv · Taglish lesson</p><h1>C argv: check bago index</h1><p>Strings ang arguments na natatanggap ng program. Nauna nang nag-process ng quoting at expansion ang shell.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Check argc bago argv[1] o later entries. argv[argc] is null. Under permitted conditions, argc may be zero; huwag garantiyang laging may argv[0] o exact executable path. Usually invocation name iyon kapag available.</p><p>Quotes preserve spaces, habang globbing/expansion can alter argument count. Ordinary strings lang ang -f at --help hanggat hindi ini-interpret ng parser. Numeric input needs checked conversion gaya ng strtol with range/end checks.</p><p>Separate compiler diagnostics at program output. Ang $ prompt marker ay hindi command character na kailangan isama. Subukan ang missing arg at quoted filename para maging familiar.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="C"><code>int main(int argc, char *argv[]) {
     // ...
     return 0;
-}</code></pre>
-      <ul>
-        <li><code>argc</code> = argument count (number of tokens passed).</li>
-        <li><code>argv</code> = argument vector (array of strings).</li>
-      </ul>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>🔢 argc (Count)</h2>
-      <ul>
-        <li>Type <code>int</code>, holds how many items were passed.</li>
-        <li>Always at least <code>1</code> (the program name itself). 🎒</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>📝 argv (Strings)</h2>
-      <ul>
-        <li>An array of C-strings (<code>char*</code>), one per argument.</li>
-        <li><code>argv[0]</code> = program name, <code>argv[1]</code> = first user argument, etc.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>🔄 Looping Through Them</h2>
-      <pre><code>for(int i = 0; i < argc; i++) {
+}</code></pre></div><h3>Fragment 2</h3><div><pre data-language="C"><code>for(int i = 0; i &lt; argc; i++) {
   printf("arg %d: %s\n", i, argv[i]);
-}</code></pre>
-      <ul>
-        <li>Prints each argument in order.</li>
-        <li>Uses <code>%d</code> for the index, <code>%s</code> for the string. 💬</li>
-      </ul>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2>🚀 Example Run</h2>
-      <pre><code>$ gcc -o show args.c
+}</code></pre></div><h3>Fragment 3</h3><div><pre data-language="Terminal output"><code>$ gcc -o show args.c
 $ ./show apple banana 123
 arg 0: ./show
 arg 1: apple
 arg 2: banana
-arg 3: 123</code></pre>
-      <ul>
-        <li>Arguments are split by spaces in the shell.</li>
-        <li>Dashes (<code>-f</code>, <code>--help</code>) are just more strings, handled the same way.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7 -->
-    <div class="card">
-      <h2>👍 Key Takeaways</h2>
-      <ul>
-        <li>✨ <code>argc</code> = count, <code>argv</code> = array of C-strings.</li>
-        <li>🔍 <code>argv[0]</code> is always your program’s name.</li>
-        <li>📚 Loop from <code>0…argc-1</code> to access all arguments.</li>
-        <li>🛡️ Always check <code>argc</code> before using <code>argv[i]</code> to avoid out-of-bounds errors.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+arg 3: 123</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

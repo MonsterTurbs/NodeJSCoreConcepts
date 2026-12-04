@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>💻 Setup Unix on Windows – Beginner Notes</title>
+  <title>WSL setup: Linux tools habang nasa Windows</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -51,83 +51,13 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>💻 Setting Up Unix on Windows</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2><span class="emoji">⚙️</span>Install WSL (Ubuntu)</h2>
-      <p>Run in PowerShell as admin:</p>
-      <pre>wsl --install</pre>
-      <p>Reboot when prompted, then choose a UNIX username and password.</p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🐧</span>Launch Ubuntu Terminal</h2>
-      <ul>
-        <li>Open Windows Terminal, click “+” and pick “Ubuntu”.</li>
-        <li>Make Ubuntu your default profile in Settings → Profiles → Default.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🗂️</span>Access Windows Files</h2>
-      <p>Your Windows C: drive is at <code>/mnt/c/</code>. To jump to Desktop:</p>
-      <pre>cd /mnt/c/Users/YourName/Desktop</pre>
-      <p><em>Tip:</em> Add a shortcut in <code>~/.bashrc</code> so you can <code>des</code> to go there.</p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🌐</span>Install Node.js via NVM</h2>
-      <ol>
-        <li>Download NVM:  
-          <pre>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash  
-source ~/.nvm/nvm.sh</pre>
-        </li>
-        <li>Install Node v20:  
-          <pre>nvm install 20</pre>
-        </li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🔧</span>Developer Essentials</h2>
-      <ul>
-        <li>Global nodemon: <code>npm install -g nodemon</code></li>
-        <li>Build tools &amp; C compiler:  
-          <pre>sudo apt update  
-sudo apt install build-essential</pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🚀</span>Test Your Setup</h2>
-      <p>Run a simple Node server on WSL and access on Windows:</p>
-      <pre>node app.js  # listens on localhost:4080</pre>
-      <p>Visit <code>http://localhost:4080</code> in Windows browser.</p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">📂</span>Persist Last Directory</h2>
-      <p>Add to <code>~/.bashrc</code> to remember your last folder across tabs:</p>
-      <pre>
-# restore last working directory
-function __save_cwd { pwd > ~/.last_cwd; }
-function __restore_cwd { [ -f ~/.last_cwd ] && cd "$(cat ~/.last_cwd)"; }
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · WSL setup · Taglish lesson</p><h1>WSL setup: Linux tools habang nasa Windows</h1><p>Kung Windows ang gamit, WSL can provide a Linux distribution. Setup guide ito; walang installation na nangyayari dahil lang binasa ang page.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Sundin ang official Microsoft WSL instructions para sa supported build at restart requirements. Separate Linux user ang Ubuntu account. Typical /mnt/c path exposes Windows files; palitan ang sample username at quote ang may spaces. Maaaring mas angkop ang Linux-home location sa ilang project workloads.</p><p>Historical ang nvm/Node versions sa source commands. Piliin ang supported runtime at current official installer instructions. Debian/Ubuntu-specific ang apt; review ang package changes bago broad upgrades o removal.</p><p>May bug ang last-directory PROMPT_COMMAND snippet: variable expansion ang $__restore_cwd sa halip na function call, at save muna bago restore. Huwag itong ituring na working recipe. Simple explicit cd o terminal starting-directory setting muna; puwedeng mag-race ang shared last-directory file across tabs. WSL networking/localhost behavior depends on configuration.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="PowerShell">wsl --install</pre></div><h3>Fragment 2</h3><div><pre data-language="Bash">cd /mnt/c/Users/YourName/Desktop</pre></div><h3>Fragment 3</h3><div><pre data-language="Bash">curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash  
+source ~/.nvm/nvm.sh</pre></div><h3>Fragment 4</h3><div><pre data-language="Bash">nvm install 20</pre></div><h3>Fragment 5</h3><div><pre data-language="Bash">sudo apt update  
+sudo apt install build-essential</pre></div><h3>Fragment 6</h3><div><pre data-language="Command line">node app.js  # listens on localhost:4080</pre></div><h3>Fragment 7</h3><div><pre data-language="Bash"># restore last working directory
+function __save_cwd { pwd &gt; ~/.last_cwd; }
+function __restore_cwd { [ -f ~/.last_cwd ] &amp;&amp; cd "$(cat ~/.last_cwd)"; }
 PROMPT_COMMAND="__save_cwd; $__restore_cwd"
-      </pre>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">📊</span>Monitor Processes</h2>
-      <ul>
-        <li><code>top</code> — live system monitor</li>
-        <li><code>ps -aux</code> — snapshot of running processes</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+      </pre></div></section><section class="tl-card"><h2>Official reference</h2><p><a href="https://learn.microsoft.com/en-us/windows/wsl/install">Buksan ang kaugnay na official documentation</a> para sa exact platform/version details.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

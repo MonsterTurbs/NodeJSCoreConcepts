@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📝 Beginner Notes: Bash &amp; Zsh Startup</title>
+  <title>Startup files: login ba, interactive ba?</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -56,72 +56,12 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🐚 Bash &amp; Zsh: What Happens on Startup?</h1>
-  <div class="container">
-
-    <!-- 1 -->
-    <div class="card">
-      <h2><span class="emoji">🔀</span>Shell Types</h2>
-      <ul>
-        <li><strong>Login</strong> shell: you “log in” (SSH, console).</li>
-        <li><strong>Non-login</strong> shell: e.g. new terminal tab.</li>
-        <li><strong>Interactive</strong> shell: you type commands live.</li>
-        <li><strong>Non-interactive</strong> shell: runs a script file, no prompt.</li>
-      </ul>
-    </div>
-
-    <!-- 2 -->
-    <div class="card">
-      <h2><span class="emoji">📁</span>Bash Startup Files</h2>
-      <p>On a new <strong>login interactive</strong> bash shell, files run in order:</p>
-      <pre><code>/etc/profile
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Startup files · Taglish lesson</p><h1>Startup files: login ba, interactive ba?</h1><p>Dalawang magkaibang tanong iyon. Alamin muna ang shell invocation para hindi hulaan kung anong config ang babasahin.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Interactive login Bash reads /etc/profile, then first readable sa ~/.bash_profile, ~/.bash_login, ~/.profile. Hindi automatic kasunod ang ~/.bashrc; kailangang i-source ng configuration. Interactive non-login Bash commonly reads ~/.bashrc; may ibang rules ang non-interactive mode gaya ng BASH_ENV.</p><p>Sa zsh, may zshenv, login zprofile, interactive zshrc, at login zlogin, with system/user variants. Simplified lang ang source list; match sa installed shell docs. Hindi lahat ng bagong tab ay non-login.</p><p>Back up config, keep startup fast, at iwas recursive sourcing. Ang mkd helper should cd only after successful mkdir. Re-source can repeat side effects; hindi harmless reset.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="Text"><code>/etc/profile
 ~/.bash_profile  (or ~/.bash_login or  ~/.profile)
-then ~/.bashrc</code></pre>
-      <p>On a new <strong>non-login interactive</strong> bash shell, only:</p>
-      <pre><code>~/.bashrc</code></pre>
-    </div>
-
-    <!-- 3 -->
-    <div class="card">
-      <h2><span class="emoji">⚙️</span>Zsh Startup Files</h2>
-      <p>On a new <strong>login interactive</strong> zsh shell:</p>
-      <pre><code>~/.zprofile
-~/.zshrc</code></pre>
-      <p>On a new <strong>non-login interactive</strong> zsh shell:</p>
-      <pre><code>~/.zshrc</code></pre>
-    </div>
-
-    <!-- 4 -->
-    <div class="card">
-      <h2><span class="emoji">🛠️</span>Why Two Files?</h2>
-      <ul>
-        <li><code>profile</code>/<code>zprofile</code>: global &amp; login setup (PATH, env-vars).</li>
-        <li><code>rc</code>/<code>zshrc</code>: interactive configs (aliases, prompt, functions).</li>
-        <li>Separating them speeds up non-login shells by skipping heavy login steps.</li>
-      </ul>
-    </div>
-
-    <!-- 5 -->
-    <div class="card">
-      <h2><span class="emoji">✨</span>Make It Yours!</h2>
-      <ul>
-        <li>Edit your <code>~/.bashrc</code> or <code>~/.zshrc</code>—add:<br/>
-          • Aliases  <code>alias ll='ls -l'</code><br/>
-          • Functions<br/>
-          • Prompt customization<br/>
-          • Environment variables
-        </li>
-        <li>Reload with <code>source ~/.bashrc</code> (or simply <code>. ~/.bashrc</code>).</li>
-        <li>Backup your config—save hours every month!</li>
-      </ul>
-    </div>
-
-    <!-- 6 -->
-    <div class="card">
-      <h2><span class="emoji">📋</span>Quick Examples</h2>
-      <pre><code># alias in bashrc
+then ~/.bashrc</code></pre></div><h3>Fragment 2</h3><div><pre data-language="Text"><code>~/.bashrc</code></pre></div><h3>Fragment 3</h3><div><pre data-language="Text"><code>~/.zprofile
+~/.zshrc</code></pre></div><h3>Fragment 4</h3><div><pre data-language="Text"><code>~/.zshrc</code></pre></div><h3>Fragment 5</h3><div><pre data-language="Bash"><code># alias in bashrc
 alias d='cd ~/Desktop'
 
 # function in bashrc
@@ -135,9 +75,5 @@ alias bc='source ~/.bashrc'
 
 # prompt (bash)
 PS1="\u:\W\$ "
-</code></pre>
-    </div>
-
-  </div>
-</body>
+</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

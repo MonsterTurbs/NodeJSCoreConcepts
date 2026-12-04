@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EventEmitter – Beginner-Friendly Study Notes</title>
+  <title>EventEmitter: may nangyari, may makikinig 📣</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -68,189 +68,28 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📣 Understanding EventEmitter in Node.js – Study Notes</h1>
-  <div class="container">
-
-    <!-- Card 1: Introduction -->
-    <div class="card">
-      <h2>👋 Introduction</h2>
-      <ul>
-        <li><span class="emoji">✨</span>Node.js provides a built-in object called <code>EventEmitter</code>.</li>
-        <li><span class="emoji">❓</span>We’ll learn what it is, why it’s used, and how to work with it in simple terms.</li>
-        <li><span class="emoji">🚀</span>No heavy C++ or libuv details—just plain JavaScript to manage events.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Including EventEmitter -->
-    <div class="card">
-      <h2>📦 Including <code>EventEmitter</code></h2>
-      <ul>
-        <li><span class="emoji">📝</span>To use it, simply write:
-          <pre><code>const EventEmitter = require('events');</code></pre>
-        </li>
-        <li><span class="emoji">🧩</span>This gives access to the <code>EventEmitter</code> class and its methods.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Basic Class Inheritance -->
-    <div class="card">
-      <h2>🏗️ Extending <code>EventEmitter</code></h2>
-      <ul>
-        <li><span class="emoji">🔧</span>Use ES6 <code>class</code> syntax to create your own emitter:
-          <pre><code>class MyEmitter extends EventEmitter {}</code></pre>
-        </li>
-        <li><span class="emoji">✨</span>Now <code>MyEmitter</code> has all event methods like <code>.on()</code> and <code>.emit()</code>.</li>
-        <li><span class="emoji">💡</span>Equivalent to older prototype-based inheritance, but cleaner with <code>class</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Creating and Using an Instance -->
-    <div class="card">
-      <h2>🆕 Creating an Emitter Instance</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>Instantiate your emitter:
-          <pre><code>const myEmitter = new MyEmitter();</code></pre>
-        </li>
-        <li><span class="emoji">🎯</span>You can now register event listeners and emit events on <code>myEmitter</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Adding Listeners with <code>.on()</code> -->
-    <div class="card">
-      <h2>👂 Listening for Events (<code>.on()</code>)</h2>
-      <ul>
-        <li><span class="emoji">🖐️</span>Register a listener for an event named “foo”:
-          <pre><code>myEmitter.on('foo', () => {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · EventEmitter · Taglish lesson</p><h1>EventEmitter: may nangyari, may makikinig 📣</h1><p>Isipin ang isang maliit na announcement system. May event name, may listeners, at may emit na nagsasabing “nangyari na ito!” JavaScript functions lang muna ang focus natin, kaya puwedeng sundan nang paisa-isa.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>🧰 Ihanda ang emitter</h2><pre><code>const EventEmitter = require('events');</code></pre><pre><code>class MyEmitter extends EventEmitter {}</code></pre><pre><code>const myEmitter = new MyEmitter();</code></pre><p>EventEmitter ang class; MyEmitter ang sariling subclass; myEmitter ang actual instance. Puwede ring direktang gumawa ng EventEmitter kung wala kang kailangang custom class. Sa modern Node, puwede ang explicit built-in import path na <code>node:events</code>. CommonJS ang require examples dito.</p></section><section class="tl-card"><h2>👂 Register muna, saka announce</h2><pre><code>myEmitter.on('foo', () =&gt; {
   console.log('Event "foo" occurred!'); 
-});</code></pre>
-        </li>
-        <li><span class="emoji">🔄</span>Each time you <code>emit('foo')</code>, the callback runs.</li>
-        <li><span class="emoji">🔢</span>You can add multiple listeners on the same event; they’re invoked in order.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Emitting Events with <code>.emit()</code> -->
-    <div class="card">
-      <h2>📣 Triggering Events (<code>.emit()</code>)</h2>
-      <ul>
-        <li><span class="emoji">🚀</span>Fire or “emit” the event:
-          <pre><code>myEmitter.emit('foo');</code></pre>
-        </li>
-        <li><span class="emoji">📋</span>If listeners exist for “foo,” they run immediately (synchronously).</li>
-        <li><span class="emoji">➕</span>You can also pass arguments:
-          <pre><code>myEmitter.emit('foo', 'hello', 123);</code></pre>
-        </li>
-        <li><span class="emoji">📢</span>Listeners receive those arguments in their callback:
-          <pre><code>myEmitter.on('foo', (msg, num) => {
+});</code></pre><pre><code>myEmitter.emit('foo');</code></pre><pre><code>myEmitter.emit('foo', 'hello', 123);</code></pre><pre><code>myEmitter.on('foo', (msg, num) =&gt; {
   console.log(msg, num); // logs: hello 123
-});</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 7: “Once” vs “On” -->
-    <div class="card">
-      <h2>⏱️ One-Time Listeners (<code>.once()</code>)</h2>
-      <ul>
-        <li><span class="emoji">1️⃣</span><code>.once()</code> acts like <code>.on()</code> but removes listener after first execution:</li>
-          <pre><code>myEmitter.once('bar', () => {
+});</code></pre><p>on registers the listener; emit triggers the listeners na registered na sa oras na iyon. Hindi nagre-replay ang ordinary event kapag nahuli kang mag-register. Kaya sa argument demo, ilagay muna ang msg/num listener bago ang emit na may hello at 123 para iyon ang makita mong output.</p><p>Synchronous at registration order ang normal invocation. Ibig sabihin, tatakbo muna ang listener bago bumalik ang emit. Hindi automatic asynchronous ang isang function dahil “event” ang tawag dito. Kapag mabigat ang synchronous work, mahihintay rin ang ibang JavaScript work.</p></section><section class="tl-card"><h2>1️⃣ Once at cleanup</h2><pre><code>myEmitter.once('bar', () =&gt; {
   console.log('This runs only once!');
 });
 myEmitter.emit('bar');
-myEmitter.emit('bar'); // second time does nothing</code></pre>
-        <li><span class="emoji">🔄</span>The listener is automatically deleted after it runs once.</li>
-      </ul>
-    </div>
-
-    <!-- Card 8: Internal Structure of Listeners -->
-    <div class="card">
-      <h2>🔍 How Listeners Are Stored</h2>
-      <ul>
-        <li><span class="emoji">📦</span>Under the hood, <code>EventEmitter</code> keeps a map (object) of event names to arrays of listeners.</li>
-        <li><span class="emoji">🔗</span>Example representation:
-          <pre><code>{
-  foo: [listener1, listener2],
-  bar: [listenerA]
-}</code></pre>
-        </li>
-        <li><span class="emoji">➡️</span>When you call <code>.on('foo', fn)</code>, it pushes <code>fn</code> into the <code>foo</code> array.</li>
-        <li><span class="emoji">🔁</span>When you call <code>.emit('foo')</code>, it loops through that array and calls each function.</li>
-      </ul>
-    </div>
-
-    <!-- Card 9: Removing Listeners (<code>.removeListener()</code>) -->
-    <div class="card">
-      <h2>❌ Removing Listeners</h2>
-      <ul>
-        <li><span class="emoji">🧹</span>Use <code>.removeListener(eventName, listenerFn)</code> to delete a specific listener:</li>
-          <pre><code>function greet() {
+myEmitter.emit('bar'); // second time does nothing</code></pre><pre><code>function greet() {
   console.log('Hello!');
 }
 myEmitter.on('foo', greet);
-myEmitter.removeListener('foo', greet);</code></pre>
-        <li><span class="emoji">⚠️</span>If the listener is not found, nothing changes.</li>
-        <li><span class="emoji">🗑️</span>After removal, <code>.emit('foo')</code> will not invoke that listener.</li>
-      </ul>
-    </div>
-
-    <!-- Card 10: Listener Count & Limits -->
-    <div class="card">
-      <h2>🔢 Checking Listeners</h2>
-      <ul>
-        <li><span class="emoji">🧐</span><code>.listenerCount(eventName)</code> returns how many listeners an event has:
-          <pre><code>console.log(myEmitter.listenerCount('foo'));</code></pre>
-        </li>
-        <li><span class="emoji">⚙️</span>You can also set a maximum number of listeners to catch memory leaks:
-          <pre><code>myEmitter.setMaxListeners(10);</code></pre>
-        </li>
-        <li><span class="emoji">🚦</span>If you add more than 10 by default, Node warns you about a “possible memory leak.”</li>
-      </ul>
-    </div>
-
-    <!-- Card 11: Inheritance & Using Methods -->
-    <div class="card">
-      <h2>🌳 Inheriting in Older Syntax</h2>
-      <ul>
-        <li><span class="emoji">📜</span>Instead of <code>class</code>, older code might do:
-          <pre><code>function MyEmitter() {
+myEmitter.removeListener('foo', greet);</code></pre><pre><code>console.log(myEmitter.listenerCount('foo'));</code></pre><pre><code>myEmitter.setMaxListeners(10);</code></pre><p>once runs at most once per registration; tinatanggal ang wrapper bago tawagin ang listener sa built-in implementation para ligtas kahit may recursive emit. Sa removeListener, kailangan ang parehong function reference—bagong arrow function na kapareho ng itsura ay ibang object pa rin.</p><p>API signature: <code>.removeListener(eventName, listenerFn)</code>. off is also available as an alias. Kapag pareho mong niregister ang listener nang maraming beses, removeListener removes at most one matching registration per call. Alisin ang listeners kapag tapos na ang subscription.</p><p>Max listeners is a warning threshold, hindi hard limit o memory-leak prevention mechanism. Raising it doesn't fix a leaked subscription. Unahin ang lifecycle at listenerCount bago itaas ang threshold.</p></section><section class="tl-card"><h2>🧩 Mental model at older syntax</h2><pre><code>{
+  foo: [listener1, listener2],
+  bar: [listenerA]
+}</code></pre><pre><code>function MyEmitter() {
   EventEmitter.call(this);
 }
 MyEmitter.prototype = Object.create(EventEmitter.prototype);
-MyEmitter.prototype.constructor = MyEmitter;</code></pre>
-        </li>
-        <li><span class="emoji">🔄</span>Then instantiate with <code>new MyEmitter()</code>—works the same as ES6 class.</li>
-      </ul>
-    </div>
-
-    <!-- Card 12: Common Use Cases -->
-    <div class="card">
-      <h2>💡 Common Uses of <code>EventEmitter</code></h2>
-      <ul>
-        <li><span class="emoji">🌐</span><strong>HTTP Servers:</strong> <code>http.Server</code> inherits from <code>EventEmitter</code>. Use <code>server.on('request', ...)</code>.</li>
-        <li><span class="emoji">📂</span><strong>Filesystem:</strong> <code>fs</code> streams (e.g., <code>fs.createReadStream()</code>) emit events like “data” and “end.”</li>
-        <li><span class="emoji">🔧</span><strong>Custom Modules:</strong> Create your own modules that fire events (e.g., when a long task completes).</li>
-        <li><span class="emoji">⚙️</span><strong>Third-Party Packages:</strong> Many npm packages expose an <code>EventEmitter</code> API (e.g., <code>readline</code>, <code>stream</code>).</li>
-      </ul>
-    </div>
-
-    <!-- Card 13: Viewing Node’s Built-In Implementation -->
-    <div class="card">
-      <h2>🔍 Built-In Source Code</h2>
-      <ul>
-        <li><span class="emoji">🌐</span>View Node’s own <code>events.js</code> on GitHub: <a href="https://github.com/nodejs/node/blob/master/lib/events.js">nodejs/node/lib/events.js</a></li>
-        <li><span class="emoji">📂</span>It’s ~1000 lines of JavaScript—mostly extra error checks and edge-case handling.</li>
-        <li><span class="emoji">⚙️</span>Core methods (<code>on</code>, <code>emit</code>, <code>once</code>, etc.) do exactly what our custom example does—store listeners in arrays and invoke them.</li>
-      </ul>
-    </div>
-
-    <!-- Card 14: Custom Implementation Example -->
-    <div class="card">
-      <h2>🛠️ Custom EventEmitter (Simplified)</h2>
-      <ul>
-        <li><span class="emoji">✍️</span>Example code (simplified) to build your own emitter:
-          <pre><code>class SimpleEmitter {
+MyEmitter.prototype.constructor = MyEmitter;</code></pre><p>Event-name-to-listener collection ang useful mental model; hindi public contract ang exact internal object structure o source line count. Older prototype example at class example are alternatives—huwag magdeclare ng parehong MyEmitter name sa isang file nang walang separation.</p><p>HTTP servers, sockets, at streams expose events. May own semantics ang request/data/end/error nila; hindi lahat ng event means tapos na ang underlying task.</p></section><section class="tl-card"><h2>🧪 Simplified emitter: alamin ang limitations</h2><pre><code>class SimpleEmitter {
   constructor() {
     this.events = {}; 
   }
@@ -267,7 +106,7 @@ MyEmitter.prototype.constructor = MyEmitter;</code></pre>
     }
   }
   once(eventName, listener) {
-    const wrapped = (...args) => {
+    const wrapped = (...args) =&gt; {
       listener(...args);
       this.removeListener(eventName, wrapped);
     };
@@ -275,27 +114,7 @@ MyEmitter.prototype.constructor = MyEmitter;</code></pre>
   }
   removeListener(eventName, listener) {
     const arr = this.events[eventName] || [];
-    this.events[eventName] = arr.filter(fn => fn !== listener);
+    this.events[eventName] = arr.filter(fn =&gt; fn !== listener);
   }
-}</code></pre>
-        </li>
-        <li><span class="emoji">🔧</span>Create instances with <code>new SimpleEmitter()</code>—works like <code>EventEmitter</code>.</li>
-        <li><span class="emoji">🌱</span>Good exercise to reinforce how events, listeners, and arrays tie together!</li>
-      </ul>
-    </div>
-
-    <!-- Card 15: Summary & Best Practices -->
-    <div class="card">
-      <h2>📚 Summary & Best Practices</h2>
-      <ul>
-        <li><span class="emoji">🔑</span><strong>EventEmitter Pattern:</strong> Register listeners with <code>.on()</code> or <code>.once()</code>, trigger with <code>.emit()</code>.</li>
-        <li><span class="emoji">🧹</span>Always remove listeners you no longer need (<code>.removeListener()</code>) to avoid memory leaks.</li>
-        <li><span class="emoji">⚠️</span>Be cautious: Emitting events synchronously means listeners run immediately—don’t block heavy work inside listeners.</li>
-        <li><span class="emoji">💡</span>Use <code>.listenerCount()</code> and <code>.setMaxListeners()</code> to keep track of events and prevent warnings.</li>
-        <li><span class="emoji">🚀</span>Built-in Node modules (like <code>http</code>, <code>stream</code>, <code>readline</code>) leverage EventEmitter—understanding it helps use these APIs effectively.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+}</code></pre><p>Learning sketch ito, hindi drop-in replacement ng built-in. Its once removes after invoking, kaya recursive emit o thrown exception can run it again or skip cleanup. Object keys can also collide with inherited names. Kulang din ang Node error semantics, listener context, return values, at mutation handling.</p><p>Sa robust exercise, gumamit ng Map at alisin ang once wrapper bago invocation. Para sa actual Node code, built-in EventEmitter muna.</p></section><section class="tl-card"><h2>🛟 Error handling at maliit na practice</h2><p>Special ang error event: kapag walang regular error listener, puwedeng mag-throw at mag-exit ang process. Mag-register ng angkop na error handling; don't emit errors just as ordinary status messages. Async listener rejections need deliberate handling—emit doesn't generally await every returned Promise.</p><p>Practice: gumawa ng ready event na may filename, dalawang on listeners, at isang once listener. Predict the output order bago mag-emit nang dalawang beses. Reference: <a href="https://nodejs.org/api/events.html">official Node EventEmitter documentation</a>. Puwedeng mag-pause rito; isang clear output trace is already useful progress. ☕</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

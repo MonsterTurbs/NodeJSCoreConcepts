@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📤 File Upload Route – Beginner-Friendly Notes</title>
+  <title>HTTP upload: request end ay hindi saved file</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -49,76 +49,10 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📤 File Upload Route – Beginner-Friendly Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>📂 Create Storage Folder</h2>
-      <ul>
-        <li><span class="emoji">🗄️</span>Make a new directory in your project, e.g. <code>storage/</code>.</li>
-        <li><span class="emoji">📁</span>Uploaded files will be saved here.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🚀 Define Upload Route</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>In <code>server.js</code>, add:
-          <pre>if (req.method==='PUT' && req.url==='/uploads') { … }</pre>
-        </li>
-        <li><span class="emoji">✏️</span>Use <code>PUT</code> since upload is idempotent (same file gets overwritten).</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚙️ Open & Stream to File</h2>
-      <ul>
-        <li><span class="emoji">📂</span>Create (or overwrite) target file:
-          <pre>
-const fh = await fs.open('./storage/uploaded-file.jpg','w');
-          </pre>
-        </li>
-        <li><span class="emoji">📈</span>Make a writable stream:
-          <pre>const ws = fh.createWriteStream();</pre>
-        </li>
-        <li><span class="emoji">🚰</span>Pipe incoming request body into file:
-          <pre>req.pipe(ws);</pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>✅ Finish & Respond</h2>
-      <ul>
-        <li><span class="emoji">🏁</span>Wait for upload to complete:
-          <pre>req.on('end', ()=>{ … });</pre>
-        </li>
-        <li><span class="emoji">📤</span>Send JSON success message:
-          <pre>
-res.setHeader('Content-Type','application/json');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · HTTP upload route · Taglish lesson</p><h1>HTTP upload: request end ay hindi saved file</h1><p>Readable request at writable storage have separate completion. Coordinate bago mag-report ng success.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Source PUT overwrites one shared file; concurrent users can race. Method label alone does not make business action idempotent. req end can happen while writer still processing; await destination at expected size/content, then chosen durability policy.</p><p>Define owner/auth, byte/concurrency/disk limits, unique server path, timeout, at abort cleanup. Binary body is not multipart. Temp file plus validated publish avoids presenting partial output as complete.</p><p>pipeline failure can destroy request/socket, kaya deliberate ang HTTP error response strategy. Test known binary zeros, oversize, at interrupted upload. Tiny fixture proves more than giant happy-path file.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>if (req.method==='PUT' &amp;&amp; req.url==='/uploads') { … }</pre></div><h3>Fragment 2</h3><div><pre>const fh = await fs.open('./storage/uploaded-file.jpg','w');
+          </pre></div><h3>Fragment 3</h3><div><pre>const ws = fh.createWriteStream();</pre></div><h3>Fragment 4</h3><div><pre>req.pipe(ws);</pre></div><h3>Fragment 5</h3><div><pre>req.on('end', ()=&gt;{ … });</pre></div><h3>Fragment 6</h3><div><pre>res.setHeader('Content-Type','application/json');
 res.end(JSON.stringify({ message: 'File uploaded!' }));
-          </pre>
-        </li>
-        <li><span class="emoji">🚦</span>Test with Postman:
-          • Method: PUT  
-          • URL: <code>http://localhost:9000/uploads</code>  
-          • Body → “binary” → choose a file  
-          → get <code>{"message":"File uploaded!"}</code>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>💡 Why Streams?</h2>
-      <ul>
-        <li><span class="emoji">⚡</span>Efficiently handles large files.</li>
-        <li><span class="emoji">🧠</span>Only small chunks held in memory at once.</li>
-        <li><span class="emoji">🔄</span>Better performance vs. buffering entire file.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+          </pre></div><h3>Fragment 7</h3><div><code>http://localhost:9000/uploads</code></div><h3>Fragment 8</h3><div><code>{"message":"File uploaded!"}</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>HTTPS from Scratch 🔐</title>
+  <title>HTTPS orientation: HTTP sa loob ng TLS</title>
   <style>
     body {
       background-color: #eef2f5;
@@ -35,16 +35,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🌐</span>HTTPS from Scratch</h2>
-    <p>Learn how HTTPS works under the hood: TLS handshakes, certificates, encryption layers, and making secure web connections from zero.</p>
-    <p><span class="emoji">📅</span>Planned release: <strong>May–July</strong> (Part 2 of the module).</p>
-    <p><span class="emoji">🔄</span>Lecture title and schedule may adjust before the final launch.</p>
-    <p><span class="emoji">🔒</span>Get set to demystify secure browsing and build HTTPS yourself!</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · HTTPS orientation · Taglish lesson</p><h1>HTTPS orientation: HTTP sa loob ng TLS</h1><p>Hindi natin kailangang gumawa ng sariling TLS crypto para maintindihan ang secure connection.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Unahin ang context</h2><p><strong>Status ng source:</strong> preview/announcement lang ang original page, wala pang buong lecture. Ang orientation sa ibaba ay dagdag na study note; hindi ito transcript ng unreleased video. Walang confirmed release date sa local source, kaya hindi natin ituturing na bagong schedule ang lumang May–July announcement.</p></section><section class="tl-card"><h2>Maikling Taglish orientation</h2><p>Use Node https/tls APIs with suitable certificate at private key. Client validates trust chain at hostname; encrypted traffic without authenticating the peer can still reach an impostor.</p><p>Local development certificates need intentional local trust. Huwag gawing solution ang disabling rejectUnauthorized. Keep private keys out of repositories/logs at review TLS termination boundaries kung may reverse proxy.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

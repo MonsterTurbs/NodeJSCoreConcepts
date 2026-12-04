@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>🔧 Extending Our Worker Pool</title>
+  <title>Dagdag task sa pool: factorial naman</title>
   <style>
     body { background: #f0f2f5; font-family: Arial, sans-serif; margin: 20px; }
     .card { background: #fff; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 20px; padding: 20px; max-width: 700px; }
@@ -15,56 +15,25 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🧩 Add a New Task to the Thread Pool</h1>
-  <div class="card">
-    <h2>➕ Create a Factorial Task</h2>
-    <ul>
-      <li>Write <code>calculateFactorial(n)</code> function:  
-        <pre><code>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Dagdag task sa pool · Taglish lesson</p><h1>Dagdag task sa pool: factorial naman</h1><p>May reusable dispatcher na tayo; bagong operation ang idadagdag. Gawin nating explicit ang task contract.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Task type at validation</h2><p>Export ang factorial implementation at i-register sa worker task switch. Bawat message may id, allowed type, at validated payload. Unknown type should return controlled error, hindi silent undefined result.</p><p>Ang ordinary Number factorial ay mabilis mawalan ng exact integer precision at maaari ring maging Infinity. Kung exact large values ang kailangan, bounded BigInt implementation at explicit serialization ang piliin. Reject negatives, fractions, at unreasonable n bago mag-compute.</p></section><section class="tl-card"><h2>Parehong lifecycle</h2><p>Prime at factorial tasks should follow the same success/error envelope at settlement rules. Sukatin kung may unfairness kapag long prime jobs at short factorial jobs sa iisang queue; puwedeng separate queues o scheduling policy kung kailangan.</p><p>Sa test, isama ang 0!, invalid input, unknown type, at worker failure. Dagdag case lang ang syntax, pero dagdag responsibility ang bagong capability.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre data-language="JS"><code>
 function calculateFactorial(n) {
   let result = 1n;
-  for (let i = 2n; i <= n; i++) result *= i;
+  for (let i = 2n; i &lt;= n; i++) result *= i;
   return result;
 }
 module.exports = calculateFactorial;
-        </code></pre>
-      </li>
-      <li>Export from <code>factorial.js</code> and require in your pool controller:</li>
-      <li>In your worker‐pool switch:</li>
-      <pre><code>
+        </code></pre><h3>Example 2</h3><pre data-language="JS"><code>
 case 'factorial':
   const fact = calculateFactorial(options.n);
   parentPort.postMessage(fact);
   break;
-      </code></pre>
-    </ul>
-
-    <h2>🔄 Submit Factorial Jobs</h2>
-    <ul>
-      <li>When scheduling, choose task type by condition, e.g.:</li>
-      <pre><code>
+      </code></pre><h3>Example 3</h3><pre data-language="JS"><code>
 if (i % 5 === 0) {
   pool.submit({ type: 'factorial', n: BigInt(i) });
 } else {
   pool.submit({ type: 'primes', count: i, start: BigInt(2) });
 }
-      </code></pre>
-      <li>Worker threads handle both tasks seamlessly in parallel 🏃‍♂️🏃‍♀️</li>
-    </ul>
-
-    <h2>✅ Quick Test</h2>
-    <ul>
-      <li>Run <code>node app.js</code> and monitor CPU—you’ll see mix of prime & factorial jobs.  
-      <li>Add <code>console.log</code> inside each case to confirm results 🤓</li>
-    </ul>
-
-    <h2>💡 Key Takeaway</h2>
-    <ul>
-      <li>Extending your pool with new operations is as easy as adding a new case ✔️</li>
-      <li>Workers stay reusable; main thread simply dispatches tasks, keeping it free 🔧</li>
-    </ul>
-  </div>
-</body>
+      </code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

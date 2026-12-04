@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>File Uploader – Backpressure Study Notes</title>
+  <title>Uploader backpressure: magkabilang side</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -27,37 +27,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">⚠️</span>The Problem</h2>
-    <ul>
-      <li>Uploading a huge (5 GB+) file at once → Node’s memory spikes to GBs 😱</li>
-      <li>We opened the file handle &amp; wrote chunks without flow control → internal buffers overflow</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🎯</span>Backpressure Concept</h2>
-    <ul>
-      <li>When <code>stream.write()</code> returns <code>false</code>, its internal buffer is full</li>
-      <li>Action:
-        <ul>
-          <li>Pause reading from source stream</li>
-          <li>Wait for <code>'drain'</code> event</li>
-          <li>On <code>'drain'</code>, resume reading &amp; writing</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🛠️</span>Implementing on Server</h2>
-    <ul>
-      <li>Keep one file handle &amp; write stream per upload</li>
-      <li>In <code>socket.on('data', chunk)</code>:
-        <pre><code>if (!fileHandle) {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Upload flow control · Taglish lesson</p><h1>Uploader backpressure: magkabilang side</h1><p>Client file→socket at server socket→file parehong kailangang bounded. Isang ignored queue sapat para lumaki ang memory.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>False means accepted, pause before next. Source opens output inside async data callback, kaya puwedeng concurrent multiple opens. Initialize once, pause during setup, at handle disconnect/errors while waiting. Do not open/close every chunk.</p><p>pause stops future events, hindi running callback. Drain-only wait can hang on close/error. pipeline can simplify, pero reply/half-close semantics need design para hindi masira socket bago acknowledgement.</p><p>Slow test destination at small threshold can show pressure with modest file. Check exact bytes, queue bounds, at failure path. Source 5 GB/tens-of-MB figures are not requirements o guarantees.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>if (!fileHandle) {
   fileHandle = await fs.open(...);
   fileStream = fileHandle.createWriteStream();
 }
@@ -67,45 +39,11 @@ if (!ok) {
   fileStream.once('drain', () =&gt; {
     socket.resume();            // resume after buffer empties
   });
-}</code></pre>
-      </li>
-      <li>On <code>socket.on('end')</code>, close file + reset handles</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🚀</span>Implementing on Client</h2>
-    <ul>
-      <li>Keep one read stream from file</li>
-      <li>In <code>fileStream.on('data', chunk)</code>:
-        <pre><code>const ok = socket.write(chunk);
+}</code></pre></div><h3>Fragment 2</h3><div><pre><code>const ok = socket.write(chunk);
 if (!ok) {
   fileStream.pause();          // stop reading file
   socket.once('drain', () =&gt; {
     fileStream.resume();       // resume when socket ready
   });
-}</code></pre>
-      </li>
-      <li>On <code>fileStream.on('end')</code>, <code>socket.end()</code> to finish upload</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📊</span>Testing &amp; Monitoring</h2>
-    <ul>
-      <li>Generate a 5 GB test file (e.g. modify <code>write-many.js</code> count to 500 million)</li>
-      <li>Move it into <code>uploader/</code> and run server/client</li>
-      <li>Watch memory in Activity Monitor/Task Manager → should stay low (~tens MB)</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🎁</span>Next Exercises</h2>
-    <ul>
-      <li>📂 Make filename dynamic: accept <code>node client.js &lt;path/to/file&gt;</code></li>
-      <li>📈 Show upload progress (%) in client console</li>
-    </ul>
-  </div>
-
-</body>
+}</code></pre></div><h3>Fragment 3</h3><div><code>fileStream.on('data', chunk)</code></div><h3>Fragment 4</h3><div><code>node client.js &lt;path/to/file&gt;</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

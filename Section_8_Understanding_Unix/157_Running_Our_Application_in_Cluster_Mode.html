@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🎓 Video App: Cluster Mode – Study Notes</title>
+  <title>Clustered video app: sino ang queue owner?</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f0f4f8; color:#333; }
     h1 { text-align:center; margin-bottom:1em; }
@@ -36,69 +36,27 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🎓 Video App: Cluster Mode</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>1️⃣ Why Cluster? ⚙️</h2>
-      <p>Use all CPU cores by running multiple Node workers. Ensures high throughput for uploads, downloads, and light APIs.</p>
-    </div>
-
-    <div class="card">
-      <h2>2️⃣ cluster.js Setup 📂</h2>
-      <pre><code>const cluster = require('cluster');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Clustered video app · Taglish lesson</p><h1>Clustered video app: sino ang queue owner?</h1><p>Workers can serve requests habang designated coordinator ang namamahala sa heavy jobs. Scope matters kapag maraming hosts.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Validate IPC payload at await durable acceptance before promising it. process.send exists only with suitable IPC; single-process mode needs explicit fallback. Always-restart handler needs shutdown guard at backoff.</p><p>Per-host primary is not globally unique coordinator. Worker heaps at JSON-file reload/save are not safe shared transactions. Multi-host queue needs transactional claims/leases at durable storage.</p><p>Cluster does not make FFmpeg cheap. Bound total child concurrency at drain jobs/requests during deploy. Test missing IPC at duplicate submission before scaling out.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const cluster = require('cluster');
 if (cluster.isPrimary) {
   const cores = require('os').availableParallelism();
   for (let i=0; i&lt;cores; i++) cluster.fork();
 } else {
   require('./index');
-}</code></pre>
-    </div>
-
-    <div class="card">
-      <h2>3️⃣ Primary vs Worker 🤝</h2>
-      <ul>
-        <li><strong>Primary</strong>: forks workers, holds the <code>JobQueue</code>, coordinates heavy tasks.</li>
-        <li><strong>Worker</strong>: runs Express/API (<code>index.js</code>), sends “resize” requests to primary via <code>process.send()</code>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>4️⃣ Message Passing ✉️</h2>
-      <pre><code>// In worker (Video.js controller)
+}</code></pre></div><h3>Fragment 2</h3><div><pre><code>// In worker (Video.js controller)
 process.send({
   type:'new_resize',
   data:{ videoId, width, height }
 });
 
 // In primary (cluster.js)
-cluster.on('message', (worker,msg)=> {
+cluster.on('message', (worker,msg)=&gt; {
   if (msg.type==='new_resize') {
     jobs.enqueue({type:'resize',...msg.data});
   }
-});</code></pre>
-    </div>
-
-    <div class="card">
-      <h2>5️⃣ Handle Worker Exit 🔄</h2>
-      <pre><code>cluster.on('exit', (worker, code, signal)=> {
+});</code></pre></div><h3>Fragment 3</h3><div><pre><code>cluster.on('exit', (worker, code, signal)=&gt; {
   console.log(`Worker ${worker.process.pid} died (${code||signal}), restarting`);
   cluster.fork();
-});</code></pre>
-    </div>
-
-    <div class="card">
-      <h2>6️⃣ Single-Process Fallback 🔀</h2>
-      <p>Allow “node index.js” too—no <code>process.send</code> errors—by initializing <code>JobQueue</code> only when <code>cluster.isPrimary</code>.</p>
-    </div>
-
-    <div class="card">
-      <h2>7️⃣ Scaling Beyond One Machine 🌐</h2>
-      <p>Deploy on multiple servers: each can run cluster mode. All resizing still central in primary per server; combine via load-balancer for global scale.</p>
-    </div>
-
-  </div>
-</body>
+});</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

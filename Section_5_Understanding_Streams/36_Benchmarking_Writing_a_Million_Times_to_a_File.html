@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>📝 Beginner-Friendly Study Notes – Writing Large Files & Intro to Streams</title>
+  <title>Benchmark: sukatin ang natapos na trabaho</title>
   <style>
     /* Base styles */
     body {
@@ -69,93 +69,23 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Beginner-Friendly Study Notes: Writing Large Files & Intro to Streams</h1>
-
-  <div class="container">
-
-    <!-- Card 1: Writing to a File Many Times -->
-    <div class="card">
-      <h2>🖊️ Challenge: Write a Million Lines</h2>
-      <ul>
-        <li><span class="emoji">🎯</span>Create a file (e.g., <code>test.txt</code>) and write something to it one million times.</li>
-        <li><span class="emoji">🔧</span>Use <code>fs.promises</code> to open the file in write mode:<br>
-          <pre><code>const fs = require('fs/promises');
-(async () => {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · File writing benchmark · Taglish lesson</p><h1>Benchmark: sukatin ang natapos na trabaho</h1><p>Parehong output at completion criteria dapat bago magkumpara ng APIs. Hindi timer lang ang basehan.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Open w truncates destination; disposable file at maliit na count muna. Every await serializes writes, kaya may overhead. Low-level write can be partial; close handle in finally at catch async rejection. Ordinary completion often means accepted by OS, hindi durable disk storage; separate ang fsync requirement.</p><p>Sync blocks calling JS thread, hindi lahat ng OS processes. Uncoordinated callback concurrency can overwhelm queue/order. CPU percentages have different scales across tools. Source timing is observation, hindi fixed API property.</p><p>Record Node version, byte content/count, storage, duration, peak memory, at cache/background conditions. Huwag gawing blocking ang busy request path dahil lang isang isolated sync loop ang mas mabilis. Next, amortized stream writes at bounded flow ang susubukan.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const fs = require('fs/promises');
+(async () =&gt; {
   console.time('writeMany');
   const fileHandle = await fs.open('test.txt', 'w');
-  for (let i = 0; i < 1_000_000; i++) {
+  for (let i = 0; i &lt; 1_000_000; i++) {
     await fileHandle.write(`${i}\n`);
   }
   await fileHandle.close();
   console.timeEnd('writeMany');
-})();</code></pre>
-        </li>
-        <li><span class="emoji">⏱️</span>This uses <code>console.time</code> / <code>console.timeEnd</code> to measure how many seconds it takes.</li>
-        <li><span class="emoji">📊</span>On a modern laptop, this often takes around 8 seconds, but results vary by CPU speed, disk, and background processes.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Measuring CPU & Memory -->
-    <div class="card">
-      <h2>📈 Observing Resource Usage</h2>
-      <ul>
-        <li><span class="emoji">💻</span>Open your system monitor (Activity Monitor on macOS, Task Manager on Windows, or <code>top</code> on Linux) while running the script.</li>
-        <li><span class="emoji">⚡</span>During execution, CPU usage hits ~100% on one core (Node.js is single-threaded). If you see “100%,” it means one core at full load on an 8-core machine.</li>
-        <li><span class="emoji">💾</span>Memory hovers around 50 MB—mostly the overhead of Node.js plus buffers as you write. Keep an eye on “Memory” in Activity Monitor (or “RES” column in <code>top</code>).</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Callback vs. Promise vs. Sync Versions -->
-    <div class="card">
-      <h2>⚙️ Callback & Sync Variations</h2>
-      <ul>
-        <li><span class="emoji">🅿️</span><strong>Promise version</strong> (as shown above) is easy to read but can be slower because each <code>await</code> waits for disk I/O before continuing.</li>
-        <li><span class="emoji">🔄</span><strong>Synchronous version</strong> (<code>fs.writeSync</code>) runs in ~1.6 s because it blocks the event loop until each write finishes, avoiding callbacks/promises overhead:</li>
-          <pre><code>const fs = require('fs');
+})();</code></pre></div><h3>Fragment 2</h3><div><pre><code>const fs = require('fs');
 console.time('writeManySync');
 const fd = fs.openSync('test.txt', 'w');
-for (let i = 0; i < 1_000_000; i++) {
+for (let i = 0; i &lt; 1_000_000; i++) {
   fs.writeSync(fd, Buffer.from(`${i}\n`));
 }
 fs.closeSync(fd);
-console.timeEnd('writeManySync');</code></pre>
-        <li><span class="emoji">⚠️</span>While faster, sync I/O blocks the entire Node process—no other code runs simultaneously.</li>
-        <li><span class="emoji">🎯</span><strong>Callback version</strong> with <code>fs.open</code> and <code>fs.write</code> can interleave many pending writes. It may finish quickly but can reorder lines and use hundreds of megabytes of memory, risking crashes if you queue too many callbacks.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Importance of Buffers -->
-    <div class="card">
-      <h2>🔢 Buffers: Core of File I/O & Streams</h2>
-      <ul>
-        <li><span class="emoji">📦</span>Buffers store raw bytes in memory. Every time you call <code>writeSync(fd, Buffer.from(...))</code>, you create a buffer representing that string as bytes (UTF-8 by default).</li>
-        <li><span class="emoji">🧠</span>Understanding buffers is crucial for streams—streams read or write data in buffer chunks rather than loading entire files at once.</li>
-        <li><span class="emoji">🔍</span>If you don’t know buffers yet, pause here and learn about them before moving on to streams.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Transition to Streams -->
-    <div class="card">
-      <h2>🔄 Why Move to Streams?</h2>
-      <ul>
-        <li><span class="emoji">🚀</span>Writing 1 million lines with sync I/O blocked Node for ~1.6 s. For larger files (or continuous data), blocking would freeze your app.</li>
-        <li><span class="emoji">🌡️</span>Callback version risked high memory (≥ 700 MB) and out‐of‐memory errors when queuing too many writes.</li>
-        <li><span class="emoji">⚡</span>Streams let you process data in manageable chunks, controlling backpressure so memory stays low and Node remains responsive.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Next Steps with Streams -->
-    <div class="card">
-      <h2>➡️ Next Up: Using Streams for File I/O</h2>
-      <ul>
-        <li><span class="emoji">📖</span>In the next lesson, we’ll use <code>fs.createReadStream</code> and <code>fs.createWriteStream</code> to read/write files in chunks.</li>
-        <li><span class="emoji">🔍</span>We’ll compare performance: handling data chunk-by-chunk vs. blocking or queuing millions of writes.</li>
-        <li><span class="emoji">🎉</span>By the end, you’ll see why streams are the preferred way to handle large or continuous data in Node.js.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+console.timeEnd('writeManySync');</code></pre></div><h3>Fragment 3</h3><div><code>writeSync(fd, Buffer.from(...))</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

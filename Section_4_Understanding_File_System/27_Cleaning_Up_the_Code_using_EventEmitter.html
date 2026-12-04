@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>📝 Beginner-Friendly Study Notes – Cleaning & Events in Node.js</title>
+  <title>Refactor: detection hiwalay sa reaction</title>
   <style>
     /* Base styles */
     body {
@@ -69,108 +69,13 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Beginner-Friendly Study Notes: Cleaning & Event Emitters in Node.js</h1>
-
-  <div class="container">
-
-    <!-- Card 1: Why Clean Up Code? -->
-    <div class="card">
-      <h2>🚿 Why Clean Up Your Code?</h2>
-      <ul>
-        <li><span class="emoji">🧹</span>When code gets too long or messy, it’s hard to read and understand.</li>
-        <li><span class="emoji">⚡️</span>By removing extra lines or grouping related parts, we make it easier to spot problems.</li>
-        <li><span class="emoji">📚</span>Simple, well-commented code helps everyone (including you) learn faster!</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Removing Unnecessary Lines -->
-    <div class="card">
-      <h2>✂️ Step 1: Remove Unneeded Code</h2>
-      <ul>
-        <li><span class="emoji">❌</span>Look for code lines that do the same thing more than once (like repeated buffer setups).</li>
-        <li><span class="emoji">📝</span>Delete or comment out those extra lines so only one “correct” version remains.</li>
-        <li><span class="emoji">✅</span>Now the code focuses on one clear way to allocate a buffer and read data.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Adding Clear Comments -->
-    <div class="card">
-      <h2>💬 Step 2: Write Helpful Comments</h2>
-      <ul>
-        <li><span class="emoji">🖊️</span>Above each block of code, add a short explanation so a beginner can follow along.</li>
-        <li><span class="emoji">🔎</span>For example:
-          <ul>
-            <li><code>// Get file size and allocate a buffer of that size</code></li>
-            <li><code>// Buffer offset: where to start writing in memory (always 0)</code></li>
-            <li><code>// Read from start of file (position 0) to get full contents</code></li>
-          </ul>
-        </li>
-        <li><span class="emoji">👍</span>Comments tell you “why” each step exists, not just “what” it does.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Introducing Event Emitters -->
-    <div class="card">
-      <h2>🎉 Step 3: Use Event Emitters</h2>
-      <ul>
-        <li><span class="emoji">🔌</span>In Node.js, some objects can “emit” events—like sending a message when something happens.</li>
-        <li><span class="emoji">📋</span>Our <strong>FileHandle</strong> object inherits from the EventEmitter class, so we can listen for custom events.</li>
-        <li><span class="emoji">👂</span>We create a listener with:
-          <pre><code>commandFileHandler.on('change', async () => {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · File event refactor · Taglish lesson</p><h1>Refactor: detection hiwalay sa reaction</h1><p>Mas maikli ay hindi laging mas malinaw. Target natin ang visible responsibilities at reliable sequencing.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>FileHandle extends EventEmitter, pero custom change event here is manually emitted, hindi automatic fs notification. Register listeners once during setup, hindi bawat save. Async listener runs hanggang first await, at emit does not generally await its Promise.</p><p>Consecutive emits can overlap reads/mutations. Use serialized queue o directly awaited helper. Catch detached listener failures; surrounding watcher catch may not see them. Persistent handle can point to old file after editor replacement; design reopen/lifetime explicitly.</p><p>Keep bytesRead bounds at finally cleanup. Source always-0 offset comments apply only sa chosen example. Sketch watcher → queue → read → parse → operation; kung mas clear ang named async function, okay lang iyon kaysa dagdag emitter layer.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>commandFileHandler.on('change', async () =&gt; {
   // code to run when “change” event fires
-});</code></pre>
-        </li>
-      </ul>
-    </div>
+});</code></pre></div><h3>Fragment 2</h3><div><pre><code>commandFileHandler.emit('change');</code></pre></div><h3>Fragment 3</h3><div><pre><code>const fs = require('fs/promises');
 
-    <!-- Card 5: Emitting Your Own Event -->
-    <div class="card">
-      <h2>📣 Step 4: Emit the “change” Event</h2>
-      <ul>
-        <li><span class="emoji">🚀</span>Wherever you detect the file has changed (inside your watcher), call:
-          <pre><code>commandFileHandler.emit('change');</code></pre>
-        </li>
-        <li><span class="emoji">🔄</span>That sends a signal so the listener (from Step 3) runs its function.</li>
-        <li><span class="emoji">🎯</span>This splits your code into two parts:
-          <ul>
-            <li>Part 1: Detect and emit “change” (watcher logic).</li>
-            <li>Part 2: Handle “change” (read file, decode data).</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Organizing Code into Two Sections -->
-    <div class="card">
-      <h2>🔗 Step 5: Separate Responsibilities</h2>
-      <ul>
-        <li><span class="emoji">📂</span><strong>Watcher Section:</strong>
-          <ul>
-            <li>Starts <code>fs.watch()</code> on <code>command.txt</code>.</li>
-            <li>When a “change” event is detected, it runs <code>emit('change')</code>.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">📖</span><strong>Handler Section:</strong>
-          <ul>
-            <li>Listens for the “change” event with <code>on('change', …)</code>.</li>
-            <li>Opens the file, reads contents, decodes bytes to text, then closes the file.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">✔️</span>This makes code easier to understand: one part “senses” changes, the other part “reacts.”</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Example of Cleaner Code -->
-    <div class="card">
-      <h2>🛠️ Step 6: Putting It All Together</h2>
-      <ul>
-        <li><span class="emoji">📝</span>Here’s an outline of the cleaned-up code inside <code>app.js</code>:
-
-<pre><code>const fs = require('fs/promises');
-
-(async () => {
+(async () =&gt; {
   // 1) Watch 'command.txt' for changes
   const watcher = fs.watch('command.txt');
 
@@ -178,7 +83,7 @@
   const commandFileHandler = await fs.open('command.txt', 'r');
 
   // 3) Listen for our custom "change" event
-  commandFileHandler.on('change', async () => {
+  commandFileHandler.on('change', async () =&gt; {
     // Step A: Get file stats and size
     const stats = await commandFileHandler.stat();
     const fileSize = stats.size; // e.g., 11 bytes
@@ -204,32 +109,5 @@
       commandFileHandler.emit('change');
     }
   }
-})();</code></pre>
-        </li>
-        <li><span class="emoji">🎉</span>Notice how comments explain each group of steps, and the “emit”/“on” logic keeps things tidy.</li>
-      </ul>
-    </div>
-
-    <!-- Card 8: Why This Is Helpful -->
-    <div class="card">
-      <h2>✨ Step 7: Benefits of This Approach</h2>
-      <ul>
-        <li><span class="emoji">📚</span><strong>Readability:</strong> Each section has a clear purpose—watching vs. handling.</li>
-        <li><span class="emoji">🛠️</span><strong>Reusability:</strong> If you want to handle “change” differently later, just update the listener, not the watcher.</li>
-        <li><span class="emoji">🔍</span><strong>Maintainability:</strong> Removing duplicate code and grouping related bits makes debugging easier.</li>
-      </ul>
-    </div>
-
-    <!-- Card 9: Next Steps -->
-    <div class="card">
-      <h2>🚀 Next Steps</h2>
-      <ul>
-        <li><span class="emoji">🗒️</span>Learn how to parse the <code>contentText</code> (e.g., “create file test.txt”) into commands and arguments.</li>
-        <li><span class="emoji">💡</span>Implement more file operations: creating, renaming, or deleting files based on parsed commands.</li>
-        <li><span class="emoji">🎉</span>Practice by modifying <code>command.txt</code> and verifying your app decodes and acts on commands correctly.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+})();</code></pre></div><h3>Fragment 4</h3><div><code>// Get file size and allocate a buffer of that size</code></div><h3>Fragment 5</h3><div><code>// Buffer offset: where to start writing in memory (always 0)</code></div><h3>Fragment 6</h3><div><code>// Read from start of file (position 0) to get full contents</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

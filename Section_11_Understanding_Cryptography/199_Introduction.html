@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>🔐 Introduction to Cryptography</title>
+  <title>Cryptography: privacy, integrity, at identity</title>
   <style>
     body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 20px; color: #333; }
     h1 { text-align: center; color: #2c3e50; }
@@ -20,84 +20,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔐 Cryptography for Beginners</h1>
-  <main>
-    <section class="card">
-      <h2><span class="emoji">📖</span>What is Cryptography?</h2>
-      <p>Cryptography turns plain data (text, files) into secret code using a key—only someone with the key can read it.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🛡️</span>Why Do We Need It?</h2>
-      <ul>
-        <li><strong>Confidentiality:</strong> Only the right people see the data.</li>
-        <li><strong>Integrity:</strong> Detect if data was changed by someone else.</li>
-        <li><strong>Authentication:</strong> Verify who sent the data.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🌐</span>Everyday Impact</h2>
-      <ul>
-        <li>Private messaging, secure online banking, and phone passcodes.</li>
-        <li>Disk and file encryption, HTTPS, SSH, VPNs.</li>
-        <li>Even cryptocurrencies rely on cryptography for security.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">⚙️</span>Key Node.js Modules</h2>
-      <ul>
-        <li><code>crypto</code>: Core encryption, hashing, and more.</li>
-        <li><code>tls</code>: Secure connections built on <code>crypto</code>.</li>
-        <li><code>https</code>: HTTPS servers, built on <code>tls</code>.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔗</span>Under the Hood: OpenSSL</h2>
-      <p>Node.js uses OpenSSL (written in C) for all cryptographic operations—making it both powerful and reliable.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🧠</span>Three Subfields</h2>
-      <ul>
-        <li><strong>Symmetric:</strong> Same secret key for encrypt/decrypt.</li>
-        <li><strong>Keyless (Hashing):</strong> No key; one-way algorithms.</li>
-        <li><strong>Asymmetric:</strong> Public/private key pairs, secure key exchange.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">📋</span>Cheat Sheet & Concepts</h2>
-      <p>Download the course cheat sheet to revisit terms, conversions (1 byte = 8 bits, 1 hex = 4 bits), and definitions anytime.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🛠️</span>Tools & Prerequisites</h2>
-      <ul>
-        <li>Buffers & binary data (Node.js).</li>
-        <li>File system & streams basics.</li>
-        <li>Networking: DNS, TCP, HTTP/HTTPS.</li>
-        <li>Discrete math: bit math, probability.</li>
-        <li>Optional: Hex viewers (Hex Fiend, HxD) for exploring bytes.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">⚠️</span>Legal & Security Notes</h2>
-      <ul>
-        <li>Check local laws—some regions regulate or ban strong encryption.</li>
-        <li>Encryption is strong, but overall security can still be attacked (e.g., zero-click spyware).</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🚀</span>Next Steps</h2>
-      <p>Ready to dive deeper? Let’s explore hands-on encryption, hashing, and secure systems in the next lessons!</p>
-    </section>
-  </main>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Cryptography · Taglish lesson</p><h1>Cryptography: privacy, integrity, at identity</h1><p>Welcome! Hindi kailangang kabisaduhin agad ang math. Unahin natin kung anong proteksiyon ang kailangan ng data.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Tatlong tanong</h2><p>Confidentiality: sino ang makakabasa? Integrity: may nabago ba? Authentication: may sapat bang ebidensya kung kanino galing o kanino tayo nakakonekta? Encryption alone does not automatically answer all three.</p><p>Symmetric encryption uses a shared secret; public-key cryptography uses key pairs; cryptographic hashes map data to a fixed-size digest. Hashing is not reversible encryption. Makikita ang mga ito sa HTTPS, SSH, disk encryption, messaging, at signatures.</p></section><section class="tl-card"><h2>Node tools at foundations</h2><p>node:crypto exposes cryptographic primitives, node:tls ang secure transport layer, at node:https ang HTTP over TLS. Maraming Node crypto operations use OpenSSL; behavior/availability depends on build, provider, at version. Hindi ibig sabihin na lahat ng crypto sa lahat ng Node APIs ay iisang implementation path.</p><p>Balikan ang Buffer, bytes, streams, at networking. One byte is eight bits; isang hex digit represents four bits. Security also depends sa key handling, endpoints, permissions, at updates. Kung legal restrictions ang tanong, kailangan ng jurisdiction-specific current guidance, hindi general course note.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

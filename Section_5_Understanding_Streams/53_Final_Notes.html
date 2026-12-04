@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>📝 Study Notes – Streams Summary & Object Mode</title>
+  <title>Object mode: records ang chunks</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -61,46 +61,10 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: Streams Recap & Object Mode</h1>
-  <div class="container">
-
-    <!-- Card 1: Streams Recap -->
-    <div class="card">
-      <h2>🔄 Streams Quick Recap</h2>
-      <ul>
-        <li><span class="emoji">📥</span>Streams let you process data piece by piece, not all at once.</li>
-        <li><span class="emoji">📤</span>Types: <strong>Readable</strong>, <strong>Writable</strong>, <strong>Duplex</strong>, <strong>Transform</strong>.</li>
-        <li><span class="emoji">⚙️</span>Key methods: <code>_read()</code>, <code>_write()</code>, <code>_transform()</code>, <code>_construct()</code>, <code>_destroy()</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Object Mode Intro -->
-    <div class="card">
-      <h2>📦 What Is Object Mode?</h2>
-      <ul>
-        <li><span class="emoji">🔧</span>Object mode streams move JavaScript objects instead of binary buffers.</li>
-        <li><span class="emoji">📊</span>Useful for large datasets like big JSON arrays or database records.</li>
-        <li><span class="emoji">⚠️</span>Standard streams handle <code>Buffer</code> data; object mode handles any JS value.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Enabling Object Mode -->
-    <div class="card">
-      <h2>🔛 Enabling Object Mode</h2>
-      <ul>
-        <li><span class="emoji">⚙️</span>When creating a stream, set <code>objectMode: true</code> in options:</li>
-        <pre><code>new Readable({ objectMode: true, ... })
-new Transform({ objectMode: true, ... })</code></pre>
-        <li><span class="emoji">📈</span>HighWaterMark changes: default is <code>16</code> objects (not bytes).</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Implementing Object Mode -->
-    <div class="card">
-      <h2>🛠️ Example: Stream of Objects</h2>
-      <pre><code>const { Readable } = require('stream');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Object mode recap · Taglish lesson</p><h1>Object mode: records ang chunks</h1><p>Puwedeng JavaScript objects ang stream data. Iba na ang queue units, pero may memory responsibility pa rin.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>First source object is placeholder notation, hindi runnable literal. null is EOF at cannot be ordinary data item. Common default highWaterMark is 16 objects, pero inspect class/config/version.</p><p>Isang item can contain giant data; object count is not byte cap. Source items array is already retained in memory kahit streaming ang iteration. Object reader cannot pipe arbitrary objects directly into byte file writer; add suitable serializer.</p><p>Duplex/Transform can set readableObjectMode at writableObjectMode separately. Consumer uses public APIs; implementer overrides documented hooks, hindi directly calls internals. Review accepted-but-false, EOF versus finish, record carry, at pipeline cleanup bago networking.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>new Readable({ objectMode: true, ... })
+new Transform({ objectMode: true, ... })</code></pre></div><h3>Fragment 2</h3><div><pre><code>const { Readable } = require('stream');
 
 class ObjectStream extends Readable {
   constructor(items) {
@@ -110,7 +74,7 @@ class ObjectStream extends Readable {
   }
 
   _read() {
-    if (this.index < this.items.length) {
+    if (this.index &lt; this.items.length) {
       this.push(this.items[this.index++]);
     } else {
       this.push(null);
@@ -121,22 +85,7 @@ class ObjectStream extends Readable {
 // Usage:
 const objs = [ {id:1}, {id:2}, {id:3} ];
 const objStream = new ObjectStream(objs);
-objStream.on('data', obj => console.log(obj));
-objStream.on('end', () => console.log('Done!'));
-</code></pre>
-    </div>
-
-    <!-- Card 5: Key Points & Tips -->
-    <div class="card">
-      <h2>📌 Key Points & Tips</h2>
-      <ul>
-        <li><span class="emoji">✔️</span>Object mode streams behave just like normal streams but handle JS values.</li>
-        <li><span class="emoji">🔄</span>You can pipe object streams into <code>Transform</code> streams that modify objects.</li>
-        <li><span class="emoji">🚀</span>Great for processing database rows, API responses, or any large lists.</li>
-        <li><span class="emoji">📚</span>Always check event names: <code>'data'</code>, <code>'end'</code>, <code>'error'</code>.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+objStream.on('data', obj =&gt; console.log(obj));
+objStream.on('end', () =&gt; console.log('Done!'));
+</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

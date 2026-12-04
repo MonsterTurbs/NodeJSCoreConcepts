@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🧵 Study Notes: Introduction to Threads &amp; Multithreading</title>
+  <title>Silipin ang threads sa operating system</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f7fafc; color:#2d3748; }
     h1 { text-align:center; color:#2c5282; margin-bottom:1em; }
@@ -28,82 +28,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🧵 Threads &amp; Multithreading (Beginner)</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🎯 Why Multithreading?</h2>
-      <ul>
-        <li>Boost performance by using all CPU cores 🚀</li>
-        <li>Do heavy tasks (like prime calculations) without blocking your app 🔧</li>
-        <li>Manage background jobs separately (e.g. logging) 📝</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔄 Processes &amp; Threads</h2>
-      <ul>
-        <li><strong>Process:</strong> A running program with its own memory space.</li>
-        <li><strong>Thread:</strong> A “worker” inside a process sharing memory.</li>
-        <li>Every process starts with 1 main thread; you can spawn more 🧵</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🛌 Process States</h2>
-      <ul>
-        <li><strong>Ready:</strong> Waiting in line for CPU time ⏳</li>
-        <li><strong>Running:</strong> Actively using the CPU 🔥</li>
-        <li><strong>Sleep:</strong> Blocked waiting for I/O or timer 🌙</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>✅ Concurrency vs. Parallelism</h2>
-      <ul>
-        <li>🔄 <strong>Concurrency</strong>: Many tasks make progress by quick switching.</li>
-        <li>🔀 <strong>Parallelism</strong>: Multiple tasks run at the exact same time on different cores.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>💡 How Threads Work</h2>
-      <ul>
-        <li>Each thread has its own Program Counter (PC) pointing to the next instruction.</li>
-        <li>OS scheduler gives each thread a time slice (quantum) on a core, then switches.</li>
-        <li>Threads can sleep/block for I/O, then return to Ready when event completes.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>👷 Creating Threads (Why vs. Child Processes)</h2>
-      <ul>
-        <li>Threads are lighter &amp; faster to spawn than full processes 🏃‍♂️</li>
-        <li>Share memory easily—no heavy IPC setup required 🔗</li>
-        <li>Ideal for dividing CPU‐heavy tasks across cores ⚙️</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📊 Core Example</h2>
-      <ul>
-        <li>On a 4-core CPU with 7 threads:</li>
-        <li>All threads share cores equally → each uses ~57% of one core</li>
-        <li>Only 4 threads run in true parallel at any moment ⚡</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🧠 Key Takeaways</h2>
-      <ul>
-        <li>Threads = units of execution inside a process.</li>
-        <li>OS time-slices threads for concurrency on any CPU.</li>
-        <li>Parallelism needs multiple cores + multiple threads.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Silipin ang threads sa operating system · Taglish lesson</p><h1>Silipin ang threads sa operating system</h1><p>Gawin nating nakikita ang theory. Mag-observe muna ng maliit na Node process bago magdagdag ng workers.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Process view at thread view</h2><p>Sa Linux, makatutulong ang top thread mode o ps na may thread columns; sa Windows, process details at suitable thread inspector; sa macOS, Activity Monitor at thread inspection tools. Magkakaiba ang menus at permissions, kaya tingnan ang help ng tool na nasa machine mo.</p><p>Itala ang PID, bilang ng threads, CPU, at memory bago at pagkatapos gumawa ng Worker. May runtime threads na bago ka pa gumawa ng sarili mong workers; normal iyon. Thread count ay hindi bilang ng sabay na tumatakbong JS callbacks sa main loop.</p></section><section class="tl-card"><h2>Basahin ang resulta nang kalmado</h2><p>Ready/running/waiting states at CPU graphs ay snapshots o sampled measurements. Hindi porket zero ang isang sample ay wala nang ginagawa ang process. Iugnay ang observation sa oras na nagsimula at natapos ang task.</p><p>Four-core/seven-thread example ay simplified fair-sharing model, hindi fixed 57% allocation. Huwag gumamit ng walang katapusang loops para lang mapuno ang graph; bounded workload at maayos na shutdown sapat na.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

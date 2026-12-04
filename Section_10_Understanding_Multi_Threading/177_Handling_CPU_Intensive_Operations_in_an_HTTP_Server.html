@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🖥️ CPU-Intensive HTTP &amp; Worker Threads</title>
+  <title>HTTP server + Workers: responsive kahit may prime job</title>
   <style>
     body { background:#eef2f5; font-family:Arial, sans-serif; margin:0; padding:20px; color:#333; }
     .container { max-width:800px; margin:auto; }
@@ -17,79 +17,18 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <div class="container">
-    <h1>🖥️ CPU-Intensive HTTP &amp; Worker Threads</h1>
-
-    <div class="card">
-      <h2>1. Setup Heavy Server 🚧</h2>
-      <ul>
-        <li>Download and unzip the “Heavy Server” starter code.</li>
-        <li>Run <code>npm install</code> and <code>npm start</code> to launch on <code>http://localhost:8090</code>.</li>
-        <li>Routes: login/logout/profile + <code>/api/primes?start=&lt;n&gt;&amp;count=&lt;k&gt;</code>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>2. Blocking Main Thread ⚠️</h2>
-      <ul>
-        <li>Prime generator runs in the main thread:</li>
-        <pre><code>const primes = generatePrimes(count, start);
-// … send response</code></pre>
-        <li>With large inputs (e.g. <code>count=400,start=1e12</code>), it can take 10+ seconds.</li>
-        <li>During that time, all other HTTP requests (home, profile…) are frozen.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>3. Cluster ≠ Fix 🛑</h2>
-      <ul>
-        <li>Spinning multiple Node instances (cluster) distributes load, but cloning the block still happens.</li>
-        <li>Under heavy simultaneous requests, each instance still blocks separately.</li>
-        <li>Cluster helps scale, but doesn’t un-block the main thread.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>4. Worker Threads Solution 🧵</h2>
-      <ul>
-        <li>Move heavy work into a separate file (e.g. <code>lib/calc.js</code>).</li>
-        <li>In your route handler:</li>
-        <pre><code>const { Worker } = require('worker_threads');
-app.get('/api/primes', (req,res)=>{
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · HTTP server + Workers · Taglish lesson</p><h1>HTTP server + Workers: responsive kahit may prime job</h1><p>Ihiwalay natin ang pag-asikaso ng request sa mabigat na pag-compute. May hangganan pa rin ang capacity ng machine.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>I-wire ang starter project</h2><p>Kung available ang Heavy Server resource, i-check ang scripts bago npm install/start at gamitin ang nakasaad na local port. May login/logout/profile routes at prime endpoint; tiyaking tugma ang actual query names sa client.</p><p>Ilipat ang compute sa calc.js. Ipadala lamang ang validated bounded inputs, tapos ibalik ang matched result. Ang source worker-per-request ay demonstration; production queue/pool ang mas kontrolado.</p></section><section class="tl-card"><h2>Hindi puro happy path</h2><p>Huwag mag-double-send kapag may timeout at saka late message. I-handle ang worker error, exit without result, client disconnect, at cancellation. Await worker.terminate() kung kailangang tiyaking tapos na. Reject excess jobs nang malinaw kaysa ubusin ang memory.</p><p>Subukan ang sabay na heavy request at light route, pero local at maliit muna. Hindi garantisadong 300% CPU o instant profile response: may quotas, serialization, at main-thread work pa rin. I-record ang actual response timings.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre><code>const primes = generatePrimes(count, start);
+// … send response</code></pre><h3>Example 2</h3><pre><code>const { Worker } = require('worker_threads');
+app.get('/api/primes', (req,res)=&gt;{
   const worker = new Worker('./lib/calc.js', {
     workerData: { start, count }
   });
   worker.on('message', primes =&gt; res.json({ primes }));
-});</code></pre>
-        <li>In <code>lib/calc.js</code>:</li>
-        <pre><code>const { parentPort, workerData } = require('worker_threads');
+});</code></pre><h3>Example 3</h3><pre><code>const { parentPort, workerData } = require('worker_threads');
 const generatePrimes = require('./primeGenerator');
 const { start, count } = workerData;
 const primes = generatePrimes(count, start);
-parentPort.postMessage(primes);</code></pre>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>5. Non-Blocking in Action 🌐</h2>
-      <ul>
-        <li>Each <code>/api/primes</code> request spawns one thread—main thread stays free.</li>
-        <li>Concurrent heavy requests run in parallel but don’t block simple routes.</li>
-        <li>Test: open 3 tabs, each generating primes → CPU ≈300%, profile/home remain responsive.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>6. Tips &amp; Best Practices 💡</h2>
-      <ul>
-        <li>🚦 <strong>Thread Pool:</strong> Pre-spawn fixed threads and send tasks instead of constant spawn/terminate.</li>
-        <li>⏱️ <strong>Request Timeout:</strong> Use <code>worker.terminate()</code> after timeout to avoid runaway tasks.</li>
-        <li>🔐 <strong>Rate-Limit:</strong> Protect heavy endpoints so one user can’t exhaust threads.</li>
-        <li>📊 <strong>Monitor:</strong> Watch CPU &amp; thread counts in real-time to avoid overload.</li>
-      </ul>
-    </div>
-  </div>
-</body>
+parentPort.postMessage(primes);</code></pre></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>/api/primes?start=&lt;n&gt;&amp;count=&lt;k&gt;</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📺 Get Videos Route – Study Notes</title>
+  <title>Video list: verified owner at safe projection</title>
   <style>
     body {
       margin: 0; padding: 20px;
@@ -54,71 +54,12 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📂 Get Videos Route – Study Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>1️⃣ Purpose</h2>
-      <p>Allow a logged-in user to get the list of all their uploaded videos.</p>
-      <p>Endpoint: <code>GET /api/videos</code> 📋</p>
-    </div>
-
-    <div class="card">
-      <h2>2️⃣ Read &amp; Refresh DB</h2>
-      <ul>
-        <li>Use our file-backed DB module to load latest data:</li>
-        <li><code>db.update()</code> reads JSON files into memory</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>3️⃣ Filter by User 🔍</h2>
-      <p>Only return videos owned by <code>req.userId</code>:</p>
-      <pre><code>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Video list · Taglish lesson</p><h1>Video list: verified owner at safe projection</h1><p>Trusted middleware ang pinanggagalingan ng user identity. Hindi query parameter na puwedeng pumili ng ibang user.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Refresh data under consistent storage strategy, filter ownership, at return intended fields only. Add bounded pagination/sorting for big collections. Personal list responses need suitable private cache policy.</p><p>Align source endpoint variants sa actual frontend/backend contract. Empty list is success; unreadable/corrupt DB is error, hindi kunwaring empty. Concurrent updates need deliberate handling.</p><p>Disposable fixtures ang gamitin sa tests; hindi routine test step ang pag-clear ng real storage o database. Subukan ang two users para makita kung walang cross-owner exposure.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>
 const all = db.videos;
-const mine = all.filter(v => v.userId === req.userId);
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>4️⃣ Send Response 📤</h2>
-      <p>Return the filtered list:</p>
-      <pre><code>
+const mine = all.filter(v =&gt; v.userId === req.userId);
+      </code></pre></div><h3>Fragment 2</h3><div><pre><code>
 res.status(200).json(mine);
-      </code></pre>
-      <p>Status <code>200 OK</code> on success.</p>
-    </div>
-
-    <div class="card">
-      <h2>5️⃣ Error Handling 🚨</h2>
-      <ul>
-        <li>If something goes wrong, call <code>handleError</code>.</li>
-        <li>Example: catch I/O or logic errors and send <code>500 Internal Server Error</code>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>6️⃣ Test It 🧪</h2>
-      <ol>
-        <li>Clear storage &amp; DB data; restart server.</li>
-        <li>Upload a video → thumbnail &amp; DB entry created.</li>
-        <li>GET <code>/api/videos</code> → see array of your videos.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>7️⃣ Next Steps ▶️</h2>
-      <p>Implement <code>GET /api/videos/:id/assets?type=…</code> to download:</p>
-      <ul>
-        <li><code>type=original</code> → raw video</li>
-        <li><code>type=thumbnail</code> → JPEG thumb</li>
-        <li><code>type=audio</code> → extracted AAC</li>
-        <li><code>type=resize</code> → resized version</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+      </code></pre></div><h3>Fragment 3</h3><div><code>GET /api/videos/:id/assets?type=…</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

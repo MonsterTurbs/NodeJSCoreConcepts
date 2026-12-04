@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>🏁 Race Conditions: Beginner-Friendly Notes</title>
+  <title>Race condition: bakit kulang ang increments?</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -40,54 +40,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🏁 Understanding Race Conditions</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>⚡ What Is a Race Condition?</h2>
-      <ul>
-        <li><span class="emoji">🏃‍♂️</span>Occurs when multiple threads/processes read &amp; write the <strong>same data</strong> at once.</li>
-        <li><span class="emoji">❓</span>Final result depends on <em>who writes last</em>—“the winner” of the race.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔍 Example Scenario</h2>
-      <ul>
-        <li><span class="emoji">🔢</span>Start with a shared number = 0.</li>
-        <li><span class="emoji">➕</span>Two threads each do: read, add 1, write back, 500 times.</li>
-        <li><span class="emoji">⚠️</span>Instead of ending at 1000, you get <em>less</em> because reads overlap.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🎯 Critical Section</h2>
-      <ul>
-        <li><span class="emoji">🔐</span>The code block that <strong>reads then writes</strong> shared data is called the <em>critical section</em>.</li>
-        <li><span class="emoji">🚧</span>Must prevent two threads entering it simultaneously.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🐢 Why It Happens</h2>
-      <ul>
-        <li><span class="emoji">⏸️</span>Thread A reads value, gets paused before writing.</li>
-        <li><span class="emoji">🏃</span>Thread B reads the same old value, writes its update.</li>
-        <li><span class="emoji">🔄</span>Thread A resumes and overwrites B’s update—lost increment.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🛠️ Preventing Race Conditions</h2>
-      <ul>
-        <li><span class="emoji">🔒</span><strong>Locks / Mutexes:</strong> Only one thread may enter critical section at a time.</li>
-        <li><span class="emoji">⚙️</span><strong>Atomic Operations:</strong> Read‐modify‐write done as one uninterruptible step.</li>
-        <li><span class="emoji">📋</span>Next lectures: see how <em>Mutex</em> &amp; <em>Atomics</em> work in JavaScript.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Race condition · Taglish lesson</p><h1>Race condition: bakit kulang ang increments?</h1><p>Dalawang gumagawa, parehong lumang value ang nabasa. May update na natabunan kahit mukhang tama ang bawat linya.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Read, add, write ay tatlong hakbang</h2><p>Kapag parehong nagbasa ng 0 sina A at B, pareho silang magsusulat ng 1. Dalawang intended increments, isang visible increment. Sa 500 iterations bawat worker, expected serial total ay 1000 pero unsynchronized result is timing-dependent; maaari ring magkataong tama sa isang run.</p><p>Critical section ang magkakaugnay na operation na kailangang protektahan. Hindi limited sa literal same-instant writes ang races; overlapping interleavings at async callbacks can race sa application state kahit isang JS thread.</p></section><section class="tl-card"><h2>Ayusin ang buong operation</h2><p>Para sa simple shared counter, Atomics.add sa suitable shared integer view ang atomic read-modify-write. Para sa multi-field invariant, kailangan ng explicit coordination o ownership design; hindi sapat ang gawing atomic lang bawat hiwalay na field.</p><p>Repeated stress test helps expose bugs, pero passing runs are not proof of race freedom. Isulat ang valid interleavings at expected invariant.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

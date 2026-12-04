@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Breaking SHA-256 & Common Hash Attacks 🔒</title>
+  <title>SHA-256 attacks: iba ang collision sa preimage</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -39,73 +39,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">💥</span>Avalanche Effect</h2>
-    <p>Even changing one bit in your input totally scrambles the SHA-256 hash. You can’t tweak the message to predictably nudge the hash—brute force is the only way. 🔀</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">⛏️</span>Brute-Forcing Example</h2>
-    <p>A script loops a counter into your data, hashes it, and checks for a pattern (e.g. leading zeros). Finding 2 hex zeros (~8 zero bits) takes ~2⁸ ≈ 256 tries on average; 6 hex zeros (~24 bits) ~2²⁴ (~16 million) tries. 🎲</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">💰</span>Bitcoin Mining Analogy</h2>
-    <p>Miners adjust a “nonce” to find a SHA-256 hash under a target (lots of leading zeros). It’s pure brute force—no shortcuts thanks to avalanche effect. 🖥️🔒</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔑</span>Preimage &amp; 2nd-Preimage Attacks</h2>
-    <p>
-      • <strong>Preimage:</strong> Given a hash, find any input → ~2²⁵⁶ tries (impossible)<br>
-      • <strong>2nd-Preimage:</strong> Given one input &amp; its hash, find another input with same hash → also ~2²⁵⁶ tries in SHA-256 ✅
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🎁</span>Collision &amp; Birthday Attack</h2>
-    <p>
-      • Collision = two different inputs hashing equal.<br>
-      • Birthday paradox reduces effort: ~2¹²⁸ work for SHA-256, still infeasible today. 🎂
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📦</span>Pigeonhole Principle</h2>
-    <p>
-      More possible inputs than 256-bit outputs → infinite collisions guaranteed. Yet none known found in SHA-256 after decades! 🕵️‍♂️
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🌈</span>Rainbow Tables</h2>
-    <p>
-      Precomputed tables map common passwords ↔ their hashes. Speeds lookup vs brute force—use long, unique salts to defeat them! 🔐
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">⏱️</span>Password Length vs Crack Time</h2>
-    <p>
-      • Tiny inputs (32 bits) → 2³² tries → milliseconds<br>
-      • 100 bits (≈12 chars) → 2¹⁰⁰ tries → millions of years  
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🚫</span>Don’t Plain-Hash Passwords</h2>
-    <p>Use salted, slow hashing (PBKDF2, bcrypt, Argon2)—never raw SHA-256 on passwords! 🛡️</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">⚛️</span>Quantum Threat</h2>
-    <p>
-      Grover’s algorithm cuts effort to ~2¹²⁸ for collision search—still huge but shows SHA-256 isn’t quantum-proof. SHA-512 or post-quantum hashes may be needed later. 🌐
-    </p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · SHA-256 attacks · Taglish lesson</p><h1>SHA-256 attacks: iba ang collision sa preimage</h1><p>May magkakaibang tanong sa “break the hash.” Linawin ang target bago pag-usapan ang work factor.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Generic search intuition</h2><p>Para sa ideal 256-bit hash, generic preimage search is around 2^256 work; collision search has birthday-scale roughly 2^128. Hindi ibig sabihing feasible ang alinman sa ordinary setup. Maraming possible inputs versus finite outputs means collisions must exist.</p><p>Finding k prescribed leading zero bits costs around 2^k trials on average. Two hex zeros represent eight bits; six hex zeros represent 24. Bitcoin target checking has more exact protocol details than basta string-prefix test.</p></section><section class="tl-card"><h2>Passwords at quantum corrections</h2><p>Human password length is not equal to entropy. Twelve predictable characters are not automatically 100 random bits; cracking time depends on distribution, hardware, at KDF. Salt prevents precomputed cross-user reuse but does not stop guessing a weak password.</p><p>Grover square-root scaling applies to unstructured preimage search, not the source claim na 2^128 quantum collision search. Quantum collision models differ. Hindi reliable universal estimate ang “32-bit inputs in milliseconds.” For passwords, use tuned slow memory-hard KDF where appropriate at rate-limited verification.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

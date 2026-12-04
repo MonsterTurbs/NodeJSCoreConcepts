@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>🔒 Deep Dive: AES Symmetric Encryption</title>
+  <title>AES: fixed blocks, maraming mixing rounds</title>
   <style>
     body { font-family: Arial, sans-serif; background: #f5f7fa; margin: 0; padding: 20px; color: #333; }
     h1 { text-align: center; color: #2d3e50; }
@@ -20,69 +20,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔒 AES Encryption Explained</h1>
-  <main>
-    <section class="card">
-      <h2><span class="emoji">✨</span>What is AES?</h2>
-      <p>AES (Advanced Encryption Standard) is the most common symmetric cipher—used everywhere from HTTPS to messaging apps.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🌐</span>Everyday Uses</h2>
-      <ul>
-        <li>End-to-end chat encryption (WhatsApp, iMessage).</li>
-        <li>HTTPS web traffic (banks, websites).</li>
-        <li>Disk encryption (FileVault, BitLocker).</li>
-        <li>VPNs, SSH, password managers, IoT devices.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">📦</span>Block & Key Sizes</h2>
-      <ul>
-        <li>Operates on 128-bit blocks (16 bytes).</li>
-        <li>Key lengths: 128, 192, or 256 bits.</li>
-        <li>Number of rounds: 10 (128-bit key), 12 (192), or 14 (256).</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔄</span>Core Steps per Block</h2>
-      <ol>
-        <li><strong>AddRoundKey:</strong> XOR block with round-specific key.</li>
-        <li><strong>SubBytes:</strong> Replace each byte via a lookup table.</li>
-        <li><strong>ShiftRows:</strong> Rotate each row of the 4×4 byte matrix.</li>
-        <li><strong>MixColumns:</strong> Mix bytes in each column (skip on last round).</li>
-        <li><strong>Repeat:</strong> Perform steps 2–4 for each round, then final AddRoundKey.</li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔑</span>Round Keys (Key Schedule)</h2>
-      <p>The original key is expanded into multiple 128-bit round keys—one for each encryption round.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">⚠️</span>ECB Mode Warning</h2>
-      <p>ECB simply concatenates encrypted blocks—identical plaintext blocks yield identical ciphertext. This reveals patterns, so use other modes (CBC, GCM) for real security.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔧</span>Node.js Example</h2>
-      <p>Use <code>crypto.createCipheriv('aes-128-ecb', key, null)</code> and <code>cipher.update()</code>/<code>cipher.final()</code> to encrypt bytes in JavaScript.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔍</span>Learn More</h2>
-      <p>Check the NIST AES specification (2001) for the full math details—SubBytes S-box, row shifts, column mixing, and key expansion algorithms.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🚀</span>Up Next</h2>
-      <p>In the next lesson, we’ll explore AES modes like CBC and GCM to make encryption safe and practical for streams of data.</p>
-    </section>
-  </main>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · AES · Taglish lesson</p><h1>AES: fixed blocks, maraming mixing rounds</h1><p>Hindi kailangan i-memorize ang S-box ngayon. Sundan muna kung paano nagiging ibang representation ang bawat block.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Block at round sizes</h2><p>AES always has a 128-bit block, kahit 128, 192, o 256 bits ang key. Respectively 10, 12, at 14 rounds ang encryption. Ang key schedule creates round keys; hindi independent random key ang bawat isa.</p><p>Initial AddRoundKey muna. Sa middle rounds, SubBytes, ShiftRows, MixColumns, at AddRoundKey; sa final round, walang MixColumns. Ang byte substitutions at finite-field mixing have exact specified rules, hindi arbitrary shuffle.</p></section><section class="tl-card"><h2>Cipher versus mode</h2><p>AES is a block cipher; mode ang nagsasabi kung paano magprotekta ng messages na maraming blocks. ECB exposes equal-block patterns, kaya ang aes-128-ecb/null-IV sample ay educational block demonstration lang.</p><p>Real applications also need nonce/IV discipline, authentication, at key management. Protocols/products can support multiple ciphers, kaya hindi lahat ng encrypted messaging o disk product ay always AES sa bawat operation. Use established crypto APIs, hindi sariling AES implementation sa production.</p></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>crypto.createCipheriv('aes-128-ecb', key, null)</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

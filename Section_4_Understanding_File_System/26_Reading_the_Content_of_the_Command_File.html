@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>📝 Beginner-Friendly Study Notes – Reading Files in Node.js</title>
+  <title>Open, read, close: handle lifecycle</title>
   <style>
     /* Base styles */
     body {
@@ -69,125 +69,11 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Beginner-Friendly Study Notes: Reading Files in Node.js</h1>
-
-  <div class="container">
-
-    <!-- Card 1: Goal of This Section -->
-    <div class="card">
-      <h2>🎯 Goal: Read File Contents When It Changes</h2>
-      <ul>
-        <li><span class="emoji">📖</span>When <code>command.txt</code> is modified, we want to read its contents so our app can know which command to run.</li>
-        <li><span class="emoji">🔍</span>This card explains how to “open” a file, “read” from it, and ensure we only allocate exactly as much memory as needed.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Opening a File -->
-    <div class="card">
-      <h2>📂 Step 1: Open the File to Get a File Descriptor</h2>
-      <ul>
-        <li><span class="emoji">🔢</span>In most programming languages (Node.js, Python, C++), you “open” a file first, then read or write from it.</li>
-        <li><span class="emoji">🆔</span>When you open a file, the system gives you a special number called a <strong>file descriptor</strong>—think of it like an ID for that open file.</li>
-        <li><span class="emoji">📂</span>In <code>app.js</code>, inside our <code>if (eventType === 'change')</code> block, write:
-          <pre><code>const fileHandle = await fs.open('command.txt', 'r');</code></pre>
-        </li>
-        <li><span class="emoji">💡</span>The `'r'` flag means “read-only.” We plan just to read commands, not write or append.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Why Close the File? -->
-    <div class="card">
-      <h2>🔒 Step 2: Remember to Close the File</h2>
-      <ul>
-        <li><span class="emoji">⚠️</span>Every time you open a file, you must <strong>close</strong> it when done—otherwise your program can leak resources (memory).</li>
-        <li><span class="emoji">✏️</span>Right after you finish reading, add:
-          <pre><code>await fileHandle.close();</code></pre>
-        </li>
-        <li><span class="emoji">🧹</span>Closing frees up that file descriptor so Node.js doesn’t keep it “in use” forever.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Inspecting the FileHandle Object -->
-    <div class="card">
-      <h2>🧐 Step 3: Look at the FileHandle Properties</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>If you log <code>fileHandle</code> to the console, you’ll see an object with:
-          <ul>
-            <li><code>fd</code>: the numeric file descriptor (ID).</li>
-            <li>Methods like <code>read()</code>, <code>stat()</code>, and <code>close()</code>.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">📚</span>This <strong>FileHandle</strong> class is part of Node.js’s <code>fs/promises</code> API. It lets us perform actions (read, write, stat) using promises.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Checking File Size -->
-    <div class="card">
-      <h2>📏 Step 4: Get the File Size Before Reading</h2>
-      <ul>
-        <li><span class="emoji">📊</span>Instead of guessing how big a buffer to allocate, we first ask the file’s size.</li>
-        <li><span class="emoji">📝</span>Use:
-          <pre><code>const stats = await fileHandle.stat();
-const fileSize = stats.size; // e.g., 11 bytes</code></pre>
-        </li>
-        <li><span class="emoji">🔢</span><code>stats.size</code> tells us exactly how many bytes are in <code>command.txt</code> right now.</li>
-        <li><span class="emoji">💡</span>Allocating a buffer that is too big wastes memory. Too small, and we miss data. Getting <code>stats.size</code> ensures it’s “just right.”</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Allocating the Buffer -->
-    <div class="card">
-      <h2>🧱 Step 5: Allocate a “Just-Right” Buffer</h2>
-      <ul>
-        <li><span class="emoji">📦</span>Buffers in Node.js are like arrays of raw bytes. To create one, use:
-          <pre><code>const buffer = Buffer.alloc(fileSize);</code></pre>
-        </li>
-        <li><span class="emoji">🔢</span>If <code>fileSize</code> is 11, this buffer is exactly 11 bytes long.</li>
-        <li><span class="emoji">👍</span>Now we won’t waste extra memory or lose data—our buffer is “just right.”</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Reading From the File into the Buffer -->
-    <div class="card">
-      <h2>📥 Step 6: Read File Contents Into the Buffer</h2>
-      <ul>
-        <li><span class="emoji">⚙️</span>To read, call:
-          <pre><code>const { bytesRead, buffer: dataBuffer } =
-  await fileHandle.read(buffer, 0, fileSize, 0);</code></pre>
-        </li>
-        <li><span class="emoji">🔍</span>Arguments explained:
-          <ul>
-            <li><code>buffer</code>: which buffer to fill.</li>
-            <li><code>0</code> (offset): where in <code>buffer</code> to start storing bytes (start at index 0).</li>
-            <li><code>fileSize</code> (length): number of bytes to read (the whole file).</li>
-            <li><code>0</code> (position): read starting at the beginning of the file.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">📦</span><code>bytesRead</code> tells how many bytes were actually read (should match <code>fileSize</code>).</li>
-        <li><span class="emoji">🖋️</span><code>dataBuffer</code> now contains the raw bytes; we can convert it to a string:
-          <pre><code>const contentText = dataBuffer.toString('utf8');</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 8: Understanding Duplicate Reads -->
-    <div class="card">
-      <h2>⚠️ Step 7: Why Some Reads Return Zero Bytes</h2>
-      <ul>
-        <li><span class="emoji">🔄</span>If you call <code>read()</code> a second time without changing <code>position</code>, Node starts from where it left off (end of file).</li>
-        <li><span class="emoji">❓</span>Reading again returns <code>bytesRead = 0</code> because there’s nothing new past the end.</li>
-        <li><span class="emoji">💡</span>By always specifying <code>position = 0</code>, we force each read to start from the file’s beginning—so we get all bytes every time.</li>
-      </ul>
-    </div>
-
-    <!-- Card 9: Putting It All Together -->
-    <div class="card">
-      <h2>🔗 Step 8: Complete Code Example</h2>
-      <ul>
-        <li><span class="emoji">📝</span>Inside your <code>if (eventType === 'change')</code> block, you can write:
-          <pre><code>(async () => {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · FileHandle reads · Taglish lesson</p><h1>Open, read, close: handle lifecycle</h1><p>FileHandle is an object with fd at methods. May responsibility ang code mula open hanggang close.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Put close in finally para hindi leak kapag stat/read/decode fails. stats.size is snapshot; file may grow/shrink afterward. Bound command size bago allocation. Buffer offset is destination location; file position is input location.</p><p>bytesRead may be less than requested. Decode valid subarray only o loop until intended bytes/EOF. Explicit numeric position 0 repeats from start; null/omitted position uses at advances current offset.</p><p>Source IIFE needs await/catch sa watcher para hindi overlap ang reads. Match actual event variable name at check errors. For small bounded file, readFile utf8 may be simpler. Neither method provides automatic transaction snapshot of concurrent edits.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const fileHandle = await fs.open('command.txt', 'r');</code></pre></div><h3>Fragment 2</h3><div><pre><code>await fileHandle.close();</code></pre></div><h3>Fragment 3</h3><div><pre><code>const stats = await fileHandle.stat();
+const fileSize = stats.size; // e.g., 11 bytes</code></pre></div><h3>Fragment 4</h3><div><pre><code>const buffer = Buffer.alloc(fileSize);</code></pre></div><h3>Fragment 5</h3><div><pre><code>const { bytesRead, buffer: dataBuffer } =
+  await fileHandle.read(buffer, 0, fileSize, 0);</code></pre></div><h3>Fragment 6</h3><div><pre><code>const contentText = dataBuffer.toString('utf8');</code></pre></div><h3>Fragment 7</h3><div><pre><code>(async () =&gt; {
   // 1) Open file in “read” mode
   const fileHandle = await fs.open('command.txt', 'r');
 
@@ -208,49 +94,5 @@ const fileSize = stats.size; // e.g., 11 bytes</code></pre>
 
   // 6) Close the file to free resources
   await fileHandle.close();
-})();</code></pre>
-        </li>
-        <li><span class="emoji">🎉</span>Every time you save <code>command.txt</code>, this code:
-          <ul>
-            <li>Opens it,</li>
-            <li>Checks its size,</li>
-            <li>Reads exactly that many bytes,</li>
-            <li>Prints the text you typed,</li>
-            <li>Closes the file.</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 10: Why This Matters -->
-    <div class="card">
-      <h2>💡 Why Allocate Exact Buffer Size?</h2>
-      <ul>
-        <li><span class="emoji">⚖️</span><strong>Efficiency:</strong> A buffer that’s too big wastes memory; too small loses data.</li>
-        <li><span class="emoji">🚫</span><strong>Avoid leaks:</strong> Always close file handles to free up that numeric descriptor for other operations.</li>
-        <li><span class="emoji">🔄</span><strong>Consistent reads:</strong> Forcing <code>position = 0</code> ensures you always read the full contents, even if someone saved without changing text.</li>
-      </ul>
-    </div>
-
-    <!-- Card 11: Recap & Next Steps -->
-    <div class="card">
-      <h2>📋 Recap & Next Steps</h2>
-      <ul>
-        <li><span class="emoji">✅</span>We learned how to:
-          <ul>
-            <li>Open a file with <code>fs.open()</code>,</li>
-            <li>Get its size with <code>fileHandle.stat()</code>,</li>
-            <li>Allocate a buffer exactly that size with <code>Buffer.alloc()</code>,</li>
-            <li>Read data into the buffer with <code>fileHandle.read()</code>,</li>
-            <li>Convert bytes to text using <code>toString('utf8')</code>,</li>
-            <li>And close the file using <code>fileHandle.close()</code>.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🔜</span>Next, you’ll learn how to parse the command string (e.g., “create file test.txt”) and actually perform actions (create, rename, delete).</li>
-        <li><span class="emoji">🚀</span>Keep practicing by typing different text in <code>command.txt</code> and verifying your app logs exactly what you typed each time it changes.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+})();</code></pre></div><h3>Fragment 8</h3><div><code>if (eventType === 'change')</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

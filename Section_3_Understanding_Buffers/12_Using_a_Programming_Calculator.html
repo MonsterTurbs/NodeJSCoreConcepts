@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>🔢 Programmer Calculator &amp; Number Conversions – Beginner Notes</title>
+  <title>Calculator practice: palit notation, parehong number 🧮</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -68,141 +68,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔢 Using the Programmer Calculator – Beginner-Friendly Notes</h1>
-  <div class="container">
-
-    <!-- Card 1: Opening the Programmer Calculator -->
-    <div class="card">
-      <h2>🖥️ Opening the Programmer Calculator</h2>
-      <ul>
-        <li><span class="emoji">👉</span>On macOS, open the built-in <strong>Calculator</strong> app.</li>
-        <li><span class="emoji">🪟</span>On Windows/Linux, open your default calculator (no extras needed).</li>
-        <li><span class="emoji">🔧</span>In the Calculator’s <strong>View</strong> menu, switch to <strong>Programmer</strong> mode.</li>
-        <li><span class="emoji">📏</span>Programmer mode lets you enter numbers in <strong>binary, octal, decimal,</strong> or <strong>hexadecimal</strong>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Calculator Interface Overview -->
-    <div class="card">
-      <h2>🔍 Calculator Interface Overview</h2>
-      <ul>
-        <li><span class="emoji">✨</span><strong>Base Toggle:</strong> At the top, choose which base to enter or display:
-          <ul>
-            <li><strong>Bin</strong> (Base 2) → 0 or 1 only</li>
-            <li><strong>Oct</strong> (Base 8) → digits 0–7</li>
-            <li><strong>Dec</strong> (Base 10) → digits 0–9</li>
-            <li><strong>Hex</strong> (Base 16) → digits 0–9 and A–F</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🖥️</span>When you select <code>Hex</code>, you’ll see <code>0x</code> appear—this is just a <em>hexadecimal indicator</em>.</li>
-        <li><span class="emoji">💡</span>At the bottom, the calculator shows the equivalent <strong>binary</strong> bits for whatever you’ve entered above.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Octal (Base 8) Quick Look -->
-    <div class="card">
-      <h2>8️⃣ Octal (Base 8) Quick Look</h2>
-      <ul>
-        <li><span class="emoji">🔢</span>Octal uses digits <code>0–7</code> only (no 8 or 9, no letters).</li>
-        <li><span class="emoji">🏷️</span>Each octal digit represents exactly <strong>3 binary bits</strong>.
-          <ul>
-            <li>Example: <code>7₈ → 111₂</code> (3 bits all set to 1)</li>
-            <li>Example: <code>5₈ → 101₂</code> (bit pattern 101)</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🌐</span>Nowadays, octal is mostly seen in Unix file permissions (e.g., <code>0755</code>). It’s not commonly used elsewhere.</li>
-        <li><span class="emoji">📊</span>If you switch to “Oct” in the programmer calculator, only 0–7 buttons remain available.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Hexadecimal (Base 16) in Action -->
-    <div class="card">
-      <h2>🔷 Hexadecimal (Base 16) in Action</h2>
-      <ul>
-        <li><span class="emoji">🔢</span>Hex uses digits <code>0–9</code> and letters <code>A–F</code> (<code>A=10</code> … <code>F=15</code>).</li>
-        <li><span class="emoji">🏷️</span>Each hex digit represents exactly <strong>4 binary bits</strong>.
-          <ul>
-            <li><code>A₁₆ = 1010₂</code></li>
-            <li><code>F₁₆ = 1111₂</code></li>
-            <li><code>3₁₆ = 0011₂</code></li>
-          </ul>
-        </li>
-        <li><span class="emoji">💻</span>If you select “Hex” in the calculator, you’ll see <code>0x</code> and buttons <code>0–9, A–F</code> light up.</li>
-        <li><span class="emoji">🔄</span>As you type a hex number, the binary display updates automatically, 4 bits per digit.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Converting Decimal ↔ Hexadecimal -->
-    <div class="card">
-      <h2>🔄 Converting Decimal ↔ Hexadecimal</h2>
-      <ul>
-        <li><span class="emoji">🧮</span>Type a decimal (Dec) number (e.g. <code>500</code>), then click “Hex.” You’ll see <code>0x1F4</code> (hex for 500).</li>
-        <li><span class="emoji">🔍</span>To go back: type <code>1F4</code> in Hex, then click “Dec.” You’ll get <code>500</code> again.</li>
-        <li><span class="emoji">💡</span>These represent the same numeric value—only the notation changes (decimal vs. hex).</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Viewing Binary Bits -->
-    <div class="card">
-      <h2>💾 Viewing Binary Bits</h2>
-      <ul>
-        <li><span class="emoji">🔢</span>Whatever you enter (Dec, Oct, or Hex), the calculator shows its full binary form at the bottom.</li>
-        <li><span class="emoji">✨</span>Example: Enter <code>0x27</code> (hex). The bottom row shows <code>0010 0111₂</code> (8-bit view).</li>
-        <li><span class="emoji">⚙️</span>You can click any bit to flip it (0→1 or 1→0) and watch how the decimal/hex/octal values change.</li>
-        <li><span class="emoji">🔝</span>By default, the calculator reserves 64 bits for your number (bit positions 0 to 63 appear). In JavaScript you don’t set bit width, but in some languages (C/C++) you choose 16, 32, or 64 bits for integers.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Least &amp; Most Significant Bits -->
-    <div class="card">
-      <h2>📌 Least &amp; Most Significant Bits</h2>
-      <ul>
-        <li><span class="emoji">➡️</span>Rightmost bit = <strong>Least Significant Bit (LSB)</strong> (position 0). Flipping it changes the value by 1.</li>
-        <li><span class="emoji">⬅️</span>Leftmost (in that 64-bit view) = <strong>Most Significant Bit (MSB)</strong> (position 63). Flipping it changes the value by >2³¹—huge jump!</li>
-        <li><span class="emoji">🔍</span>Example:  
-          <ul>
-            <li>Decimal <code>57</code> → binary <code>… 0000 0011 1001₂</code>. Flipping bit 0 → becomes <code>58</code>.</li>
-            <li>Flipping bit 16 → jumps by 2¹⁶ = 65536 (massive change!).</li>
-            <li>Flipping bit 63 → changes by 2⁶³ (astronomical change!).</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 8: Practicing Conversions -->
-    <div class="card">
-      <h2>🎯 Practicing Conversions</h2>
-      <ul>
-        <li><span class="emoji">1️⃣</span>Type <code>777</code> in Decimal, then click “Hex” → you get <code>0x309</code>.</li>
-        <li><span class="emoji">2️⃣</span>Switch to “Oct” → showing <code>01411₈</code> (octal for 777₁₀).</li>
-        <li><span class="emoji">3️⃣</span>Switch to “Bin” → see <code>1100001001₂</code> (binary of 777).</li>
-        <li><span class="emoji">🎲</span>Try flipping a few bits in the binary display to see how decimal/hex/oct values update in real time.</li>
-      </ul>
-    </div>
-
-    <!-- Card 9: Why These Bases Matter -->
-    <div class="card">
-      <h2>❓ Why These Bases Matter</h2>
-      <ul>
-        <li><span class="emoji">💻</span><strong>Binary (Base 2)</strong> is how CPUs &amp; hardware store data (0s &amp; 1s). Every file, every network packet—just bits.</li>
-        <li><span class="emoji">📘</span><strong>Octal (Base 8)</strong> used to be popular for grouping bits in sets of 3. Today it mainly appears in Unix file permissions (e.g., <code>0644</code>).</li>
-        <li><span class="emoji">🔷</span><strong>Hex (Base 16)</strong> is the most human-friendly way to view raw binary. Each hex digit = 4 bits, so it condenses long bit-strings neatly.</li>
-        <li><span class="emoji">🚀</span>As a back-end engineer, you’ll inspect raw data (memory dumps, network protocols, encryption blocks) in hex often—so these skills are 🔑.</li>
-      </ul>
-    </div>
-
-    <!-- Card 10: Next Steps -->
-    <div class="card">
-      <h2>➡️ Next Steps</h2>
-      <ul>
-        <li><span class="emoji">📚</span>Use the programmer calculator any time you need to convert between binary, octal, decimal, and hex.</li>
-        <li><span class="emoji">🔧</span>Practice: enter random decimal numbers and switch to hex/binary to see their bit patterns.</li>
-        <li><span class="emoji">🧩</span>Next, we’ll learn about <strong>character encodings</strong> and then dive into <strong>Buffers</strong> in Node.js (working with raw bytes!).</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Programmer calculator · Taglish lesson</p><h1>Calculator practice: palit notation, parehong number 🧮</h1><p>Gamitin ang Programmer mode kung available sa calculator mo. Magkaiba ang menus sa bawat OS/app, kaya conversion behavior ang focus natin.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>🎛️ Piliin muna ang input base</h2><p>Bin uses 0–1; Oct uses 0–7; Dec uses 0–9; Hex uses 0–9/A–F. Enter 500 sa decimal, then switch to hex: 1F4. Convert back para ma-check. Hindi value change ang paglipat ng display base.</p><p>Octal digit represents three bits; hex digit four bits. Makikita ang octal sa Unix permissions, gaya ng 755, pero may ibang uses din. Sa JavaScript explicit octal literal is <code>0o755</code>.</p></section><section class="tl-card"><h2>🔘 Flip a bit, observe the change</h2><p>Hex 27 is binary 0010 0111. Sa unsigned interpretation, changing bit n changes the value by 2ⁿ, positive or negative depende kung 0→1 o 1→0.</p><p>Correction sa original: decimal 57 is 0011 1001. Flipping its rightmost bit from 1 to 0 makes <strong>56</strong>, hindi 58. Signed-width mode can interpret the highest bit differently.</p></section><section class="tl-card"><h2>✍️ Small practice set</h2><p>777 decimal → 309 hex → 1411 octal → 1100001001 binary. Subukan mo munang hulaan ang effect ng bit 0, saka i-click para i-check.</p><p>Bit width depends on calculator setting. JavaScript Number uses floating-point representation; ordinary bitwise operators coerce to 32-bit integers, while BigInt has other rules. Hindi interchangeable ang calculator's 64-bit integer display at lahat ng JavaScript arithmetic. ☕</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

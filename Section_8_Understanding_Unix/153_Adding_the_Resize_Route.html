@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📐 Video Resize – Study Notes</title>
+  <title>Resize route: dimensions muna bago scheduling</title>
   <style>
     body {
       margin: 0; padding: 20px;
@@ -48,57 +48,26 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📐 Video Resize – Study Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>1️⃣ Why Schedule? ⏳</h2>
-      <p>Resizing big videos can take minutes or hours and max out CPU. We’ll schedule one job at a time in next step.</p>
-    </div>
-
-    <div class="card">
-      <h2>2️⃣ API Route</h2>
-      <p><strong>POST</strong> <code>/api/video/resize</code></p>
-      <p>Payload JSON: <code>{ videoId, width, height }</code> 📐</p>
-    </div>
-
-    <div class="card">
-      <h2>3️⃣ Read &amp; Validate</h2>
-      <pre><code>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Resize route · Taglish lesson</p><h1>Resize route: dimensions muna bago scheduling</h1><p>Accepted ngayon, completed later. Dapat malinaw ang response at job states sa user.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Number conversion alone accepts problematic values. Require positive bounded integers, suitable aspect/codec constraints, owner permission, at CPU/memory budget. Kahit no shell, unvalidated FFmpeg option values can change behavior.</p><p>Use stable job id at queued/running/succeeded/failed states. 202 can describe accepted async work. Huwag mag-send ulit ng HTTP error after original response kapag later job failure; status API o stored state ang update.</p><p>Coordinate output publication at metadata, including cancellation at partial results. Try invalid/fractional/nonfinite/too-large dimensions before actual heavy video.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>
 // get data
 const { videoId, width: wStr, height: hStr } = req.body;
 const width  = Number(wStr), height = Number(hStr);
 db.update();
-const video = db.videos.find(v => v.videoId===videoId);
+const video = db.videos.find(v =&gt; v.videoId===videoId);
 if (!video) return handleError(404,'Video not found');
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>4️⃣ Mark “Processing” 🔄</h2>
-      <pre><code>
+      </code></pre></div><h3>Fragment 2</h3><div><pre><code>
 // add entry: "WIDTHxHEIGHT": { processing:true }
 video.resizes[`${width}x${height}`] = { processing: true };
 const resp = { status:'success', message:'Video is being processed' };
 res.status(200).json(resp);
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>5️⃣ Paths 📂</h2>
-      <pre><code>
+      </code></pre></div><h3>Fragment 3</h3><div><pre><code>
 // original file
 const inPath  = `storage/${videoId}/original.${video.extension}`;
 // new resized file
 const outPath = `storage/${videoId}/${width}x${height}.${video.extension}`;
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>6️⃣ Spawn FFmpeg 🐚</h2>
-      <pre><code>
+      </code></pre></div><h3>Fragment 4</h3><div><pre><code>
 await f.resize(inPath, outPath, width, height);
 // in lib/f.js:
 spawn('ffmpeg', [
@@ -107,35 +76,14 @@ spawn('ffmpeg', [
   '-c:a','copy',
   outPath
 ])
-.on('close',code=> code===0?resolve():reject(...))
-.on('error',err=>reject(err));
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>7️⃣ Finish &amp; Save 💾</h2>
-      <pre><code>
+.on('close',code=&gt; code===0?resolve():reject(...))
+.on('error',err=&gt;reject(err));
+      </code></pre></div><h3>Fragment 5</h3><div><pre><code>
 // on success:
 video.resizes[`${width}x${height}`].processing = false;
 db.save();
 // on error:
 await util.deleteFile(outPath);
 return handleError(e);
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>✅ Recap</h2>
-      <ul>
-        <li>🔎 Read <code>videoId, width, height</code></li>
-        <li>⚙️ Mark job “processing” &amp; respond</li>
-        <li>🛠️ Run FFmpeg to resize</li>
-        <li>✔️ Update <code>processing=false</code> on finish</li>
-        <li>🧹 Clean up on error</li>
-      </ul>
-      <p>▶️ Next: schedule these resizes one at a time!</p>
-    </div>
-
-  </div>
-</body>
+      </code></pre></div><h3>Fragment 6</h3><div><code>{ videoId, width, height }</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

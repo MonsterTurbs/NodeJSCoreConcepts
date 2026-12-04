@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🧵 Worker Threads: isMainThread</title>
+  <title>isMainThread: isang file, dalawang roles</title>
   <style>
     body { background:#f0f4f8; font-family:Arial,sans-serif; margin:0; padding:20px; color:#333; }
     .container { max-width:700px; margin:auto; }
@@ -17,24 +17,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <div class="container">
-    <h1>🧵 Worker Threads: isMainThread</h1>
-    <div class="card">
-      <h2>What is <code>isMainThread</code>? 🤔</h2>
-      <ul>
-        <li><strong>Boolean flag</strong> in Node’s <code>worker_threads</code> module.</li>
-        <li>Tells you <em>where</em> your code is running:<br/>
-          • <code>true</code> = main thread (your app’s original thread)<br/>
-          • <code>false</code> = inside a worker (spawned thread)
-        </li>
-      </ul>
-
-      <h2>Why use it? 🚦</h2>
-      <ul>
-        <li>In one file, run different code paths for main vs. worker:</li>
-        <pre><code>const { isMainThread, Worker, parentPort } = require('worker_threads');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · isMainThread · Taglish lesson</p><h1>isMainThread: isang file, dalawang roles</h1><p>Simple boolean lang ito: nasa original thread ba tayo o nasa Worker? Malaking tulong para hindi dumami nang dumami ang spawn.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Malinaw na branch</h2><p>Sa main branch, gumawa at pamahalaan ng workers. Sa worker branch, kunin ang workerData o messages at gawin ang task. Kapag parehong file ang ginagamit, __filename ang CommonJS pattern; module URL ang kailangan sa ESM equivalent.</p><p>Kung walang guard at bawat worker ay gagawa ulit ng worker, puwedeng mabilis maubos ang resources. Hindi authentication boundary ang isMainThread; role check lang ito sa execution context.</p></section><section class="tl-card"><h2>Maliit na practice</h2><p>Mag-log ng role at threadId, magpadala ng maliit na input, at ibalik ang result. Siguraduhing isang result lang at walang open interval pagkatapos. Puwede ring separate worker file para mas malinaw ang responsibilities—piliin kung alin ang madaling basahin.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre><code>const { isMainThread, Worker, parentPort } = require('worker_threads');
 
 if (isMainThread) {
   // ↪️ spawn worker
@@ -42,17 +27,5 @@ if (isMainThread) {
 } else {
   // ↪️ worker work
   parentPort.postMessage('Hello from worker!');
-}</code></pre>
-        <li>Helps keep both main-and-worker logic in one place.</li>
-      </ul>
-
-      <h2>Beginner Tips 📝</h2>
-      <ul>
-        <li>Always check <code>isMainThread</code> before spawning—avoids infinite loops.</li>
-        <li>Use <code>__filename</code> so worker runs same file.</li>
-        <li>Clear code paths: main thread ⇄ worker thread sections.</li>
-      </ul>
-    </div>
-  </div>
-</body>
+}</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

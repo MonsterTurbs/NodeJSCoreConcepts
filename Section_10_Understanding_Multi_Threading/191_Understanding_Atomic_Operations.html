@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>⚙️ Atomic Operations: Beginner-Friendly Study Notes</title>
+  <title>Atomics: isang coordinated operation sa shared state</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -40,63 +40,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>⚙️ Atomic Operations: Beginner-Friendly Notes</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>🔒 What Are Atomics?</h2>
-      <ul>
-        <li><span class="emoji">⚛️</span>“Atomic” means <strong>indivisible</strong>—once started, cannot be interrupted.</li>
-        <li><span class="emoji">✅</span>Either completes fully or not at all.</li>
-        <li><span class="emoji">💻</span>Provided by CPU &amp; OS, wrapped by JavaScript’s <code>Atomics</code> object.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>🧱 Using Atomics in JS</h2>
-      <ul>
-        <li><span class="emoji">📦</span>Work on <strong>shared</strong> <em>typed arrays</em> (e.g. <code>Int32Array</code> on a <code>SharedArrayBuffer</code>).</li>
-        <li><span class="emoji">⚙️</span>Example: <code>Atomics.add(myArray, 0, 1)</code> adds 1 to element 0 <em>atomically</em>.</li>
-        <li><span class="emoji">🔗</span>Accessible in browser &amp; Node.js without extra libraries.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>🛠️ Common Atomic Methods</h2>
-      <ul>
-        <li><span class="emoji">➕</span><code>Atomics.add(typed, idx, val)</code></li>
-        <li><span class="emoji">💾</span><code>Atomics.store(typed, idx, val)</code></li>
-        <li><span class="emoji">📥</span><code>Atomics.load(typed, idx)</code></li>
-        <li><span class="emoji">➖</span><code>Atomics.sub(typed, idx, val)</code></li>
-        <li><span class="emoji">🔄</span><code>Atomics.compareExchange(typed, idx, old, new)</code></li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>⏸️ Wait &amp; Notify</h2>
-      <ul>
-        <li><span class="emoji">😴</span><code>Atomics.wait(typed, idx, value)</code> — thread sleeps until <code>typed[idx] !== value</code>.</li>
-        <li><span class="emoji">🔔</span><code>Atomics.notify(typed, idx, count)</code> — wakes up up to <code>count</code> sleepers.</li>
-        <li><span class="emoji">🔄</span>Use <em>wait/notify</em> to implement mutexes for critical sections.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>🚀 Why Use Atomics?</h2>
-      <ul>
-        <li><span class="emoji">⚡</span>Eliminate <strong>race conditions</strong> in shared-memory code.</li>
-        <li><span class="emoji">🔐</span>Ensure <em>mutual exclusion</em>—only one thread modifies critical data at once.</li>
-        <li><span class="emoji">📚</span>Built-in in modern JS (ES2017+), portable across browsers &amp; Node.js.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Atomics · Taglish lesson</p><h1>Atomics: isang coordinated operation sa shared state</h1><p>Atomic increment ang “dagdag isa” na hindi nahahati sa visible read-then-write race. Hindi ito magic lock para sa buong program.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Load, store, add, compareExchange</h2><p>Gumamit ng supported integer typed array sa shared storage. Atomics.add returns the old value habang ina-update ang slot; load/store ang coordinated access; compareExchange writes only kung match ang expected value. Hindi ordinary Float64Array ang gamit para sa atomic add.</p><p>Indivisible ang operation sa shared-memory model, hindi nangangahulugang hindi kailanman nai-interrupt ng OS ang calling thread. Hindi rin transaction ang ilang magkasunod na Atomics calls.</p></section><section class="tl-card"><h2>Wait at notify nang tama</h2><p>Atomics.wait supports specific signed integer views at maaaring bumalik na not-equal, ok, o timed-out. Hindi ito kusang gumigising sa bawat value change. Notify wakes waiters, at dapat loop na nire-recheck ang condition dahil maaaring ibang waiter ang nakauna.</p><p>Huwag i-block ang HTTP main thread. Release/acquire protocol at error handling pa rin ang kailangan para sa mutex. Mas madaling i-review ang maliit na shared counter kaysa agad kumplikadong shared queue.</p></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>Atomics.add(myArray, 0, 1)</code></p><p><code>Atomics.add(typed, idx, val)</code></p><p><code>Atomics.store(typed, idx, val)</code></p><p><code>Atomics.sub(typed, idx, val)</code></p><p><code>Atomics.compareExchange(typed, idx, old, new)</code></p><p><code>Atomics.wait(typed, idx, value)</code></p><p><code>Atomics.notify(typed, idx, count)</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

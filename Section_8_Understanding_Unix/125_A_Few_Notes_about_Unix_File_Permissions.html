@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📝 Beginner Notes: Unix File Permissions</title>
+  <title>Permissions: iba ang file at directory rules</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -56,68 +56,16 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔐 Unix File Permissions</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2><span class="emoji">📄</span>1. What Are Permissions?</h2>
-      <ul>
-        <li><strong>Read</strong> (<code>r</code>): Can view the file’s contents</li>
-        <li><strong>Write</strong> (<code>w</code>): Can modify or delete the file</li>
-        <li><strong>Execute</strong> (<code>x</code>): Can run the file as a program or script</li>
-      </ul>
-      <p>Each file has these permissions for three categories:</p>
-      <ol>
-        <li><strong>User</strong> (file owner)</li>
-        <li><strong>Group</strong> (owner’s group)</li>
-        <li><strong>Other</strong> (everyone else)</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🔍</span>2. Checking Permissions</h2>
-      <p>Use <code>ls -l</code> to list files with permissions:</p>
-      <pre><code>-rwxr--r--  1 alice staff  123 Feb 10  file.sh
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Permissions · Taglish lesson</p><h1>Permissions: iba ang file at directory rules</h1><p>May owner/group/others bits, pero context ang nagbibigay ng kahulugan sa read, write, at execute.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Sa regular file, r reads bytes, w changes contents, x permits direct execution subject sa format/interpreter at system policy. Sa directory, r lists names, x permits traversal/search, at w changes entries. Sticky bits, ACLs, at ibang policies can add restrictions.</p><p>Pag-delete ng file ay pangunahing tungkol sa parent directory permissions, hindi lang file write bit. ./script.sh is an explicit path; script.sh without slash searches PATH at maaaring command-not-found. bash script.sh uses the interpreter at kailangan pa rin ng suitable read/traversal access.</p><p>sudo runs an authorized command as another user under policy, hindi laging simpleng switch-to-root. Disposable examples at least-required changes muna para madaling maintindihan ang effects.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="Text"><code>-rwxr--r--  1 alice staff  123 Feb 10  file.sh
 │││││││││
 ││││││││└─ others: r-- (read only)
 │││││││└── group: r-- (read only)
 │││││└──── user: rwx (read, write, execute)
 │└───────── “-”: regular file (not a directory)
-└────────── d: directory</code></pre>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">⚙️</span>3. Changing Permissions</h2>
-      <p>Use <code>chmod</code> to adjust permissions. Examples:</p>
-      <ul>
-        <li><code>chmod u+x file.sh</code> — give owner execute rights</li>
-        <li><code>chmod u-rw file.sh</code> — remove owner’s read &amp; write</li>
-        <li><code>chmod ug+rw file.txt</code> — add read &amp; write for owner &amp; group</li>
-      </ul>
-      <p><strong>Syntax:</strong> <code>chmod [who][+-=][rwx] <em>filename</em></code></p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">👤</span>4. Ownership</h2>
-      <p>Every file has an <strong>owner</strong> and a <strong>group</strong>.</p>
-      <p>Check owner &amp; group with <code>ls -l</code>, columns after permissions:</p>
-      <pre><code>-rwxr--r--  1 alice staff      123 Feb 10  file.sh
-│        └─ owner  └─ group</code></pre>
-      <p>See your username with <code>whoami</code>. Switch to root (superuser) with <code>sudo</code>.</p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🚀</span>5. Executing Files</h2>
-      <p>A file must be <code>x</code> (executable) to run directly:</p>
-      <pre><code>./script.sh      # works if 'script.sh' has u+x
-script.sh         # permission denied if no 'x'</code></pre>
-      <p>Or invoke with a shell:</p>
-      <pre><code>bash script.sh
-zsh script.sh</code></pre>
-    </div>
-
-  </div>
-</body>
+└────────── d: directory</code></pre></div><h3>Fragment 2</h3><div><pre data-language="Text"><code>-rwxr--r--  1 alice staff      123 Feb 10  file.sh
+│        └─ owner  └─ group</code></pre></div><h3>Fragment 3</h3><div><pre data-language="Bash"><code>./script.sh      # works if 'script.sh' has u+x
+script.sh         # permission denied if no 'x'</code></pre></div><h3>Fragment 4</h3><div><pre data-language="Bash"><code>bash script.sh
+zsh script.sh</code></pre></div><h3>Fragment 5</h3><div><code>chmod [who][+-=][rwx] <em>filename</em></code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

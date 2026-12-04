@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>⏳ Event Loop & Main Thread</title>
+  <title>Event-loop utilization: gaano kaabala ang loop?</title>
   <style>
     body { background: #f9fafb; font-family: Arial, sans-serif; margin: 20px; }
     .card { background: #ffffff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; max-width: 600px; margin: auto; }
@@ -15,46 +15,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <div class="card">
-    <h1>⏳ Event Loop & Main Thread</h1>
-
-    <h2>🔄 What Is the Event Loop?</h2>
-    <ul>
-      <li>It’s the engine that runs Node.js JavaScript code.</li>
-      <li>Continuously checks task queues, runs callbacks, then repeats.</li>
-      <li>Keeps the main thread non-blocking for asynchronous I/O. ⚙️</li>
-    </ul>
-
-    <h2>🧵 Main Thread Duties</h2>
-    <ul>
-      <li>Executes your JavaScript, one instruction at a time.</li>
-      <li>Schedules and dispatches async callbacks (timers, I/O) via the event loop.</li>
-      <li>Runs non-blocking code quickly, then yields to next callback. 🚦</li>
-    </ul>
-
-    <h2>🛑 Blocking vs Non-Blocking</h2>
-    <ul>
-      <li><strong>Blocking code</strong> (e.g., <code>while(true)</code>) freezes the main thread.</li>
-      <li><strong>Non-blocking code</strong> (e.g., <code>setTimeout</code>, I/O) uses callbacks—event loop handles resume.</li>
-      <li>Always avoid heavy loops or sync I/O on main thread! 🚫</li>
-    </ul>
-
-    <h2>🔍 Visualizing Flow</h2>
-    <ul>
-      <li>🏃‍♂️ Main thread runs top-level code.</li>
-      <li>⏲️ Syncs timers, I/O requests → yields to sleep state.</li>
-      <li>⚡ On events (timer, network), moves callbacks to ready queue.</li>
-      <li>🔁 Dispatcher picks next callback → main thread resumes work.</li>
-    </ul>
-
-    <h2>💡 Tips for Beginners</h2>
-    <ul>
-      <li>Use non-blocking APIs (e.g., <code>fs.readFile</code> vs <code>fs.readFileSync</code>).</li>
-      <li>Break large tasks into smaller chunks or move to worker threads.</li>
-      <li>Monitor event loop lag with tools like <code>node:perf_hooks</code> or <code>clinic</code>. 📈</li>
-    </ul>
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Event-loop utilization · Taglish lesson</p><h1>Event-loop utilization: gaano kaabala ang loop?</h1><p>May sariling trabaho ang main thread kahit may workers: tanggap, validate, dispatch, at ibalik ang resulta.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>ELU at delay</h2><p>eventLoopUtilization mula node:perf_hooks ay ratio ng active at idle event-loop time sa measured interval. Hindi iyon katumbas ng CPU usage; may synchronous operations na puwedeng magpanatiling active kahit iba ang underlying wait. Gumamit ng interval deltas para meaningful ang comparison.</p><p>monitorEventLoopDelay naman ay histogram ng scheduling delay. Bantayan ang units bago mag-display. Isama ang p95/p99 response latency, throughput, queue length, at CPU para hindi isang metric lang ang batayan.</p></section><section class="tl-card"><h2>Panatilihing may pagkakataong bumalik</h2><p>Heavy loops, huge parsing, at synchronous I/O sa main ay puwedeng mag-delay ng ibang callbacks. Async API does not guarantee maliit ang callback work. Hatiin ang work o ilipat sa worker kung substantial.</p><p>Ang event loop ay hindi simpleng isang queue lang; may phases at microtasks. Sapat muna ang tanong: gaano katagal bago maibalik ng callback ang control?</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

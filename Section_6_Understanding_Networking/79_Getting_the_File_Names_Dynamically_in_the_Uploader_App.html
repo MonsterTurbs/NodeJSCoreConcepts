@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Dynamic Filename – Uploader App Study Notes</title>
+  <title>Dynamic filename: complete header bago parse</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -26,60 +26,19 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🎯</span>Goal</h2>
-    <p>Allow the client to specify any file path when running:</p>
-    <pre><code>node client.js path/to/myfile.txt</code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔢</span>Grab Command-Line Args</h2>
-    <ul>
-      <li>Use <code>process.argv</code> array:</li>
-      <pre><code>const args = process.argv;
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Upload metadata framing · Taglish lesson</p><h1>Dynamic filename: complete header bago parse</h1><p>Client CLI path at server storage path ay magkaibang decisions. Filename is untrusted display metadata.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Validate argv exists at quote spaces. basename follows local platform rules, hindi remote security boundary. Send header before payload but do not assume write boundaries survive TCP. Client raw data writes still need backpressure.</p><p>FILENAME: length is 9, divider ----- length 5. Source slices wrong offset at assumes divider in first chunk. Buffer bounded header until delimiter, then preserve binary remainder. Never decode whole file chunk as filename. Length-prefixed design can avoid delimiter ambiguity.</p><p>Use server-generated storage id at exclusive collision policy; reject controls/traversal as needed, restrict root at account for symlinks. Test splits inside prefix/divider at header+payload together. Same output for every partition.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>node client.js path/to/myfile.txt</code></pre></div><h3>Fragment 2</h3><div><pre><code>const args = process.argv;
 // args[0] = full Node path
 // args[1] = script path
 // args[2] = your file path
-const filePath = args[2];</code></pre>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📂</span>Extract Filename</h2>
-    <ul>
-      <li>Use Node’s <code>path.basename()</code>:</li>
-      <pre><code>const path = require('path');
+const filePath = args[2];</code></pre></div><h3>Fragment 3</h3><div><pre><code>const path = require('path');
 const fileName = path.basename(filePath);
-// e.g. 'myfile.txt'</code></pre>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📤</span>Client: Send Filename &amp; File</h2>
-    <ul>
-      <li>First write the header:</li>
-      <pre><code>socket.write(`FILENAME:${fileName}-----`);</code></pre>
-      <li>Then stream file data:</li>
-      <pre><code>fileStream.on('data', chunk =&gt; socket.write(chunk));</code></pre>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🖥️</span>Server: Parse Header</h2>
-    <ul>
-      <li>On first <code>'data'</code> event:</li>
-      <pre><code>const divider = '-----';
+// e.g. 'myfile.txt'</code></pre></div><h3>Fragment 4</h3><div><pre><code>socket.write(`FILENAME:${fileName}-----`);</code></pre></div><h3>Fragment 5</h3><div><pre><code>fileStream.on('data', chunk =&gt; socket.write(chunk));</code></pre></div><h3>Fragment 6</h3><div><pre><code>const divider = '-----';
 const idx = data.indexOf(divider);
 const fileName = data
   .subarray(divider.length, idx)
   .toString('utf8');
 // now open write stream: `storage/${fileName}`
-// then write data.subarray(idx + divider.length)</code></pre>
-    </ul>
-  </div>
-
-</body>
+// then write data.subarray(idx + divider.length)</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

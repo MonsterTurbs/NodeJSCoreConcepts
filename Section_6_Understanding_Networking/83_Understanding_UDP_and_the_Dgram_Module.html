@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>UDP Basics – Study Notes</title>
+  <title>UDP: datagram at local send result</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -28,24 +28,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">📨</span>What is UDP?</h2>
-    <p>UDP stands for <strong>User Datagram Protocol</strong>. It lives in the transport layer (Layer 4) alongside TCP.  
-    Unlike TCP, UDP is <em>connectionless</em>—it just <strong>sends packets</strong> without setting up or tearing down a session.</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🚫🔁</span>Connectionless &amp; Unreliable</h2>
-    <p>Because it doesn’t track connections or acknowledgements, packets may arrive <strong>out of order</strong> or be <strong>lost</strong>.  
-    You must add your own checks if you need guaranteed delivery or ordering.</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">⚙️</span>Using Node.js <code>dgram</code></h2>
-    <pre><code>const dgram = require('dgram');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · UDP sockets · Taglish lesson</p><h1>UDP: datagram at local send result</h1><p>dgram is EventEmitter-style socket API, hindi TCP Duplex stream. One received message corresponds to a datagram.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Wait receiver listening before test send; handle errors on both sockets at close after test. Send callback confirms local send result, hindi remote app receipt. App defines acknowledgement/retry/dedup if needed.</p><p>sendBufferSize controls OS queue, hindi legal datagram maximum. Protocol limits at path MTU differ; large datagram may fragment/fail. Usual IPv4 theoretical payload max 65507 with minimal header is not recommended Internet message size; IPv6 differs.</p><p>UDP is not automatically faster. Voice/games may tolerate loss, QUIC adds richer reliability/security. Small loopback datagram at confirmed receiver callback muna bago complexity.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const dgram = require('dgram');
     
 // Receiver
 const server = dgram.createSocket('udp4');
@@ -60,35 +45,10 @@ const message = Buffer.from('Hello, UDP!');
 client.send(message, 8000, '127.0.0.1', err =&gt; {
   if (err) console.error(err);
   client.close();
-});</code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">💨</span>When to Use UDP</h2>
-    <ul>
-      <li>Real‐time streaming (video, voice) where speed matters more than perfect accuracy.</li>
-      <li>Online gaming—small packet losses are acceptable.</li>
-      <li>Custom high-speed protocols (e.g. QUIC/WebRTC).</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📏</span>Packet Size &amp; Tuning</h2>
-    <p>Default UDP packets max out around <strong>64 KB</strong>.  
-    In Node you can increase the send buffer:</p>
-    <pre><code>
+});</code></pre></div><h3>Fragment 2</h3><div><pre><code>
 const sock = dgram.createSocket({
   type: 'udp4',
   sendBufferSize: 128 * 1024  // 128 KB
 });
-    </code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">⚖️</span>TCP vs. UDP</h2>
-    <p><strong>TCP</strong> ⇒ reliable, ordered, connection-oriented, larger headers.<br>
-    <strong>UDP</strong> ⇒ faster, simpler, connection-less, smaller headers.</p>
-  </div>
-
-</body>
+    </code></pre></div></section><section class="tl-card"><h2>Official reference</h2><p><a href="https://nodejs.org/api/dgram.html">Buksan ang kaugnay na official documentation</a> para sa exact platform/version details.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>📝 Study Notes – Basic Networking Concepts</title>
+  <title>Network layers: bawat isa may trabaho</title>
   <style>
     body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; color: #2d3748; }
     h1 { text-align: center; color: #2c5282; margin-bottom: 30px; }
@@ -19,95 +19,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: Basic Networking Concepts</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>🔍 Introduction to Networking</h2>
-      <ul>
-        <li><span class="emoji">💡</span>Networking lets computers share information without moving disks by hand.</li>
-        <li><span class="emoji">⏳</span>Before coding network apps, it helps to know how networks work.</li>
-        <li><span class="emoji">🌐</span>These ideas apply in any programming language.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>📼 Old-School File Sharing</h2>
-      <ul>
-        <li><span class="emoji">💾</span>You used floppy disks or USB sticks to move files between PCs.</li>
-        <li><span class="emoji">🚶‍♂️</span>Save to disk, walk to another computer, then load the file.</li>
-        <li><span class="emoji">✈️</span>To share far away, you might mail or fly the disk.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>🔌 Building a Simple Network</h2>
-      <ul>
-        <li><span class="emoji">📶</span>Ethernet cables carry bits (0s and 1s) between devices.</li>
-        <li><span class="emoji">🔀</span>A network switch forwards data to the correct computer.</li>
-        <li><span class="emoji">⚙️</span>Switches may require simple setup (like logging in to configure).</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>💳 Network Interface &amp; MAC Address</h2>
-      <ul>
-        <li><span class="emoji">🖥️</span>Each computer has a Network Interface Card (NIC) for cable or Wi-Fi.</li>
-        <li><span class="emoji">🔑</span>NIC has a unique MAC address (48-bit ID in hex).</li>
-        <li><span class="emoji">🔒</span>Switches use MAC addresses to know where to send packets.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>📦 Packets &amp; Frames</h2>
-      <ul>
-        <li><span class="emoji">✉️</span>Data is split into packets (called frames on Ethernet).</li>
-        <li><span class="emoji">📝</span>Each packet has:<br>• Source MAC<br>• Destination MAC<br>• Payload (the actual data)</li>
-        <li><span class="emoji">🔄</span>Switch reads destination MAC and sends packet to the right port.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2>🛣️ Routers &amp; IP Addresses</h2>
-      <ul>
-        <li><span class="emoji">📍</span>Routers connect multiple networks (e.g., building to building).</li>
-        <li><span class="emoji">🌍</span>They use IP addresses instead of MACs to route packets.</li>
-        <li><span class="emoji">🏷️</span>An IP address is like a street address: each device gets a unique one.</li>
-        <li><span class="emoji">🔀</span>Routers know which network a device’s IP belongs to and forward data.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7 -->
-    <div class="card">
-      <h2>☁️ Internet Backbone &amp; ISPs</h2>
-      <ul>
-        <li><span class="emoji">🛠️</span>ISPs (Internet Service Providers) give you access to the global network.</li>
-        <li><span class="emoji">🔌</span>You connect your home or phone via a modem/router supplied by your ISP.</li>
-        <li><span class="emoji">🌐</span>Undersea and land cables form the Internet backbone linking continents.</li>
-        <li><span class="emoji">📲</span>Whether wired, Wi-Fi, or mobile (4G/5G), you get a public IP to send/receive data.</li>
-      </ul>
-    </div>
-
-    <!-- Card 8 -->
-    <div class="card">
-      <h2>🧩 Networking Layers</h2>
-      <ul>
-        <li><span class="emoji">1️⃣</span><strong>Physical Layer:</strong> Moves raw bits (0s & 1s) over cables.</li>
-        <li><span class="emoji">2️⃣</span><strong>Data Link Layer:</strong> Packages bits into frames, uses MAC addresses.</li>
-        <li><span class="emoji">3️⃣</span><strong>Network Layer:</strong> Routes packets between networks, uses IP addresses.</li>
-        <li><span class="emoji">4️⃣</span><strong>Transport Layer:</strong> Ensures reliable delivery (TCP) or fast delivery (UDP).</li>
-        <li><span class="emoji">5️⃣</span><strong>Application Layer:</strong> Your apps use HTTP, FTP, SSH, etc., built on TCP/UDP.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Network layers · Taglish lesson</p><h1>Network layers: bawat isa may trabaho</h1><p>Kapag cannot-connect, hindi agad JavaScript bug. Layer-by-layer questions ang magiging guide natin.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Physical signals; link frames/MAC where applicable; network IP routing; transport TCP/UDP; application HTTP/SSH/custom formats. OSI separates more responsibilities, pero real implementations need not be perfect isolated boxes.</p><p>App bytes are carried by transport, then IP, then local link. Receiver interprets matching headers. TLS, tunnels, at proxies can add structure. TCP reliability is not encryption or completed database action.</p><p>Check listener address/port, route, firewall, connection, complete app message, at operation outcome ayon sa symptom. Hindi kailangang kabisaduhin lahat ng fields para maging systematic ang debugging.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

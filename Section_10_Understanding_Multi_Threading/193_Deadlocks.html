@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>⛔ Deadlocks: Beginner-Friendly Study Notes</title>
+  <title>Deadlock: lahat naghihintay, walang makausad</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -54,74 +54,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>⛔ Deadlocks: Beginner-Friendly Notes</h1>
-  <div class="container">
-
-    <!-- Card 1: What Is a Deadlock? -->
-    <div class="card">
-      <h2>❌ What Is a Deadlock?</h2>
-      <ul>
-        <li><span class="emoji">🔒</span>Multiple threads/processes wait forever for resources held by each other.</li>
-        <li><span class="emoji">⛓️</span>Result: permanent blocking, nothing can proceed.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Simple Example -->
-    <div class="card">
-      <h2>⚙️ Simple Code Example</h2>
-      <ul>
-        <li><span class="emoji">🛠️</span>Thread locks a mutex, then throws an error before unlocking.</li>
-        <li><span class="emoji">🤦‍♂️</span>Other thread waits for that mutex → gets stuck forever.</li>
-        <li><span class="emoji">🏴‍☠️</span>Fix: always unlock in a <code>finally</code> (or <code>try…catch…finally</code>) block.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Traffic Intersection Analogy -->
-    <div class="card">
-      <h2>🚗 Intersection Analogy</h2>
-      <ul>
-        <li><span class="emoji">🚦</span>Four cars at an all-way stop each wait for the next → none can move.</li>
-        <li><span class="emoji">🔄</span>One car must yield or proceed out-of-order to break the cycle.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Lock Ordering -->
-    <div class="card">
-      <h2>🔢 Preventing Deadlocks: Lock Ordering</h2>
-      <ul>
-        <li><span class="emoji">📋</span>Always acquire multiple locks in the <strong>same order</strong>:</li>
-        <li>
-          <code>lock(A); unlock(A); lock(B); unlock(B);</code><br>
-          <code>lock(B); unlock(B); lock(A); unlock(A);</code>
-        </li>
-        <li><span class="emoji">✅</span>No circular wait → no deadlock.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Resource Graph -->
-    <div class="card">
-      <h2>📊 Resource Graph</h2>
-      <ul>
-        <li><span class="emoji">📈</span>Plot thread progress vs. other thread:</li>
-        <li>
-          Paths entering the red “deadlock region” mean permanent block.<br>
-          Avoid those regions by design.
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Key Takeaways -->
-    <div class="card">
-      <h2>📝 Key Takeaways</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>Deadlocks are rare but critical—test thoroughly!</li>
-        <li><span class="emoji">📐</span>Design lock acquisitions carefully (consistent order).</li>
-        <li><span class="emoji">🔧</span>Always release locks even on errors.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Deadlock · Taglish lesson</p><h1>Deadlock: lahat naghihintay, walang makausad</h1><p>Parang dalawang may hawak na magkaibang susi, parehong naghihintay sa isa pa. I-design natin ang pagkuha at pagbabalik.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Saan nanggagaling?</h2><p>Circular wait happens kung A holds lock 1 while waiting for lock 2 at B holds lock 2 while waiting for lock 1. Maaari ring permanent stall kapag namatay ang lock owner o hindi nag-unlock dahil sa error.</p><p>Use try/finally for normal exceptions, pero hindi nito inaayos ang abrupt worker death. Iwasang nested locks kung puwedeng mas simple ang ownership o message passing.</p></section><section class="tl-card"><h2>Consistent order</h2><p>Kung parehong locks ang kailangan, lahat ng participants acquire lock A then lock B, tapos release B then A. Ang source sequence na lock/unlock A bago lock/unlock B ay walang simultaneous ownership at hindi sapat para protektahan ang invariant na nangangailangan ng dalawa.</p><p>Timeout can help detect/recover under a designed policy, pero hindi automatic safe ang basta i-clear ang lock ng ibang buhay pang worker. Draw wait-for relationships at test failure paths. Calm design beats hoping na hindi ito mangyari.</p></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>lock(A); unlock(A); lock(B); unlock(B);</code></p><p><code>lock(B); unlock(B); lock(A); unlock(A);</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>🔐 Mutual Exclusion: Beginner-Friendly Study Notes</title>
+  <title>Mutual exclusion: isa muna sa critical section</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -40,63 +40,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔐 Mutual Exclusion: Beginner-Friendly Notes</h1>
-  <div class="container">
-
-    <!-- Card 1: What Is Mutual Exclusion? -->
-    <div class="card">
-      <h2>🤝 What Is Mutual Exclusion?</h2>
-      <ul>
-        <li><span class="emoji">🔒</span>If one thread enters a <strong>critical section</strong> (shared code/resource), no other thread may enter it at the same time.</li>
-        <li><span class="emoji">⚠️</span>Prevents <strong>race conditions</strong> when multiple threads read/write the same data.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Spinlock Algorithm -->
-    <div class="card">
-      <h2>🔄 Spinlock</h2>
-      <ul>
-        <li><span class="emoji">⏳</span>Use a shared flag (<strong>lock</strong>) initialized to <code>0</code>.</li>
-        <li><span class="emoji">↪️</span>When entering critical section:
-          <pre><code>while (atomicCompareExchange(lock, 0, 1) === 1) { /* spin */ }</code></pre>
-        </li>
-        <li><span class="emoji">⏏️</span>On exit:
-          <pre><code>atomicStore(lock, 0);</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Spinlock Drawbacks -->
-    <div class="card">
-      <h2>⚡ Spinlock Drawbacks</h2>
-      <ul>
-        <li><span class="emoji">🔥</span><strong>100% CPU usage</strong> while spinning—wastes cycles.</li>
-        <li><span class="emoji">🚫</span>Not ideal when critical sections run longer or many threads wait.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Semaphore with Wait/Notify -->
-    <div class="card">
-      <h2>🛠️ Semaphore (Suspend/Resume)</h2>
-      <ul>
-        <li><span class="emoji">😴</span>Threads call <code>Atomics.wait(typedArray, idx, 1)</code> to sleep when locked.</li>
-        <li><span class="emoji">🔔</span>Lock release uses <code>Atomics.notify(typedArray, idx, 1)</code> to wake one waiter.</li>
-        <li><span class="emoji">💡</span>Combines atomic test+set with suspend/resume to save CPU.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: C vs JavaScript -->
-    <div class="card">
-      <h2>💻 C vs JavaScript</h2>
-      <ul>
-        <li><span class="emoji">📜</span>In C: use <code>pthread_mutex_lock</code> / <code>pthread_mutex_unlock</code> or <code>sem_wait</code> / <code>sem_post</code>.</li>
-        <li><span class="emoji">🔗</span>In JS: build locks on <code>SharedArrayBuffer</code> + <code>Atomics</code>.</li>
-        <li><span class="emoji">🤖</span>Concepts are universal—once you know one, you adapt to any language.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Mutual exclusion · Taglish lesson</p><h1>Mutual exclusion: isa muna sa critical section</h1><p>Kapag may invariant na binabago sa maraming hakbang, puwedeng lock ang magbigay ng exclusive turn. Dapat lahat ng participants sumusunod.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Spin versus sleep</h2><p>Spinlock repeatedly tries compareExchange hanggang makuha ang lock; maaari itong magsayang ng CPU habang abala pa ang owner. Ang source flag release ay dapat atomic at may agreed memory protocol. Huwag gumamit ng ordinary assignment para kunwari synchronized na.</p><p>Sa blocking mutex pattern, retry atomic acquire, wait while locked, at sa release ay atomic store plus notify. Re-check lagi sa loop. Binary mutex at general counting semaphore ay magkaugnay pero hindi iisang konsepto.</p></section><section class="tl-card"><h2>Release kahit may error</h2><p>Ilagay ang release sa finally pagkatapos ng successful acquire. Huwag mag-await habang hawak ang synchronous lock nang walang malinaw na design; huwag i-block ang main event loop. Worker crash can leave lock held, kaya may ownership/failure policy na kailangan.</p><p>Sa C, gamitin ang tamang pthread mutex o semaphore API ayon sa need. Huwag basta gumawa ng sariling production lock dahil lang maikli ang teaching sample.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre data-language="Pseudocode"><code>while (atomicCompareExchange(lock, 0, 1) === 1) { /* spin */ }</code></pre><h3>Example 2</h3><pre data-language="Pseudocode"><code>atomicStore(lock, 0);</code></pre></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>Atomics.wait(typedArray, idx, 1)</code></p><p><code>Atomics.notify(typedArray, idx, 1)</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

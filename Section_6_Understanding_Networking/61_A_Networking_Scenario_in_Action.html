@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>📝 Study Notes: Networking Concepts & TCP/UDP in Node.js</title>
+  <title>Localhost sa phone ay phone mismo</title>
   <style>
     body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; margin:0; padding:20px; color:#2d3748; }
     h1 { text-align:center; color:#2c5282; margin-bottom:30px; }
@@ -19,94 +19,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: Networking & TCP/UDP Basics</h1>
-  <div class="container">
-    <!-- previous cards here -->
-
-    <!-- TCP & UDP Detailed Cards -->
-    <div class="card">
-      <h2>🚦 Transport Layer: Why TCP Exists</h2>
-      <ul>
-        <li><span class="emoji">⚠️</span>Network layer may drop, duplicate, or corrupt packets.</li>
-        <li><span class="emoji">🔍</span>TCP (Transmission Control Protocol) ensures every bit sent arrives intact.</li>
-        <li><span class="emoji">🔁</span>Retransmits lost packets and orders them correctly using sequence &amp; ack numbers.</li>
-        <li><span class="emoji">🔒</span>Detects corruption via checksum; requests resend if mismatch.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📖 TCP Three-Way Handshake</h2>
-      <ul>
-        <li><span class="emoji">1️⃣ SYN:</span> Client sends SYN packet to server to start connection.</li>
-        <li><span class="emoji">2️⃣ SYN-ACK:</span> Server replies with SYN+ACK acknowledging receipt.</li>
-        <li><span class="emoji">3️⃣ ACK:</span> Client sends final ACK; connection established.</li>
-        <li><span class="emoji">🔗</span>After handshake, data can flow reliably both directions.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔧 Key TCP Header Fields</h2>
-      <ul>
-        <li><span class="emoji">📍 Source &amp; Destination Ports:</span> Identify sending &amp; receiving applications.</li>
-        <li><span class="emoji">🔢 Sequence &amp; Ack Numbers:</span> Track order and acknowledge packets.</li>
-        <li><span class="emoji">📏 Window Size:</span> Flow control; how many bytes can be in-flight.</li>
-        <li><span class="emoji">✅ Checksum:</span> Verifies header + data integrity.</li>
-        <li><span class="emoji">🏁 Flags:</span> Indicate control signals (SYN, ACK, FIN for closing).</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚡ UDP: Fast but Unreliable</h2>
-      <ul>
-        <li><span class="emoji">🏃‍♂️</span>UDP (User Datagram Protocol) sends datagrams without handshake.</li>
-        <li><span class="emoji">❌</span>No retransmission on loss; no ordering or flow control.</li>
-        <li><span class="emoji">✔️</span>Checksum only verifies data against corruption.</li>
-        <li><span class="emoji">🎥</span>Used for video/audio streaming, gaming, DNS queries where speed matters.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📝 UDP Header Fields</h2>
-      <ul>
-        <li><span class="emoji">📍 Source &amp; Dest Ports:</span> Identify apps.</li>
-        <li><span class="emoji">🔢 Length:</span> Length of header + data (16 bits).</li>
-        <li><span class="emoji">✅ Checksum:</span> Verifies header + data integrity (16 bits).</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔀 Choosing TCP vs. UDP</h2>
-      <ul>
-        <li><span class="emoji">🔒</span>Use TCP when data integrity and order matter (e.g., SSH, HTTP).</li>
-        <li><span class="emoji">⚡</span>Use UDP when low latency is key and occasional loss is acceptable (e.g., VoIP).</li>
-      </ul>
-    </div>
-
-      <!-- Card: Loopback vs External Interfaces -->
-    <div class="card">
-      <h2>🔄 Loopback vs External Interfaces</h2>
-      <ul>
-        <li><span class="emoji">🏷️</span><strong>Loopback (127.0.0.1):</strong> Traffic stays inside your device.</li>
-        <li><span class="emoji">🌐</span><strong>External IP:</strong> Assigned by router (e.g., 172.23.1.2) to connect other devices.</li>
-        <li><span class="emoji">🚫</span>If server binds only to loopback, other devices cannot reach it.</li>
-        <li><span class="emoji">✅</span>Bind server to external interface to allow LAN/other-device access.</li>
-      </ul>
-    </div>
-
-    <!-- Card: Accessing Node App from Another Device -->
-    <div class="card">
-      <h2>📱 Accessing from iPad/Phone</h2>
-      <ul>
-        <li><span class="emoji">🔗</span>Ensure your device and server are on the same network (same router).</li>
-        <li><span class="emoji">📶</span>Find server’s external IP (e.g., via ifconfig or router settings).</li>
-        <li><span class="emoji">🔢</span>Run Node.js server on that IP and port:<br>
-          <pre><code>server.listen(4080, '172.23.1.2', ...)</code></pre>
-        </li>
-        <li><span class="emoji">🌍</span>On iPad/phone browser, visit <code>http://172.23.1.2:4080</code> to reach your app.</li>
-      </ul>
-    </div>
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Loopback versus LAN · Taglish lesson</p><h1>Localhost sa phone ay phone mismo</h1><p>Para makita ng ibang device ang server, kailangan reachable interface at server machine address ang destination.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>127.0.0.1 is same-machine loopback. Source 172.23.1.2 is private LAN example, hindi necessarily public. Bind deliberate LAN/unspecified interface if needed, pero 0.0.0.0 is bind notation, hindi actual remote address na ita-type.</p><p>Same Wi-Fi helps pero firewall, routes, at client isolation can block. Browser http URL needs HTTP server; raw net logger is not a web app. Use matching client protocol. Source ellipsis is placeholder, not complete callback.</p><p>Public access behind NAT needs deliberate deployment/routing. Neither TCP nor UDP encrypts by itself. Local practice muna bago public exposure. Check one boundary at a time instead of random settings changes.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>server.listen(4080, '172.23.1.2', ...)</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

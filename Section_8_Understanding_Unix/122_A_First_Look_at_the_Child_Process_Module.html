@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>👶 Beginner Notes: child_process in Node.js</title>
+  <title>child_process: ibang program, malinaw na contract</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -50,43 +50,14 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Node.js child_process Basics</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2><span class="emoji">🚀</span>What Is <code>child_process</code>?</h2>
-      <p>
-        The <code>child_process</code> module lets your Node.js app run other programs on your computer.
-        You can <strong>spawn</strong> a new process or <strong>exec</strong> a shell command.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🌱</span><code>spawn</code> – Streamed Output</h2>
-      <p>
-        <code>spawn()</code> starts a program and gives you its output as a <strong>stream</strong>.
-        Great for big data or long-running tasks.
-      </p>
-      <pre>
-const { spawn } = require('child_process');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · child_process · Taglish lesson</p><h1>child_process: ibang program, malinaw na contract</h1><p>spawn at exec ang tulay palabas ng kasalukuyang JS process. Piliin ayon sa arguments at output na kailangan.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>spawn(executable, args) uses no shell by default. Hindi interpretable pipe/alias syntax ang ordinary argument array. exec invokes a shell at buffers callback output under maxBuffer, kahit may streams pa rin ang returned ChildProcess.</p><p>Para sa dynamic values, explicit executable/args through spawn o execFile ang mas malinaw kaysa shell-string interpolation. Kailangan pa rin ng input/option validation. Platform tools ang ls/tr sa sample; hindi sila built-in Node APIs.</p><p>Handle launch error, stdout/stderr consumption, nonzero close/exit, timeout, cancellation, at stdin closure. Kapag hindi binabasa ang child output, puwedeng mapuno ang pipe at tumigil ang child. Maliit na output muna para madaling sundan.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>const { spawn } = require('child_process');
 const ls = spawn('ls', ['-l']);
 
 ls.stdout.on('data', chunk =&gt; {
   console.log(chunk.toString());
-});</pre>
-      <p>📌 Streams let you handle data in small chunks without using lots of memory.</p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">⚡</span><code>exec</code> – Shell Commands</h2>
-      <p>
-        <code>exec()</code> runs a full shell command string and collects all its output before giving it to you.
-        Good for quick tasks or piping.
-      </p>
-      <pre>
-const { exec } = require('child_process');
+});</pre></div><h3>Fragment 2</h3><div><pre>const { exec } = require('child_process');
 
 exec(`echo "hello"| tr ' ' '\n'`, (err, stdout, stderr) =&gt; {
   if (err) {
@@ -95,39 +66,5 @@ exec(`echo "hello"| tr ' ' '\n'`, (err, stdout, stderr) =&gt; {
   }
   console.log('Output:', stdout);
   console.log('Errors:', stderr);
-});</pre>
-      <p>📌 Output comes back all at once in <code>stdout</code>, not as a stream.</p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">❓</span>spawn vs exec: When to Use?</h2>
-      <ul>
-        <li><strong>spawn</strong>: Use for large or continuous output (file transfers, logs).</li>
-        <li><strong>exec</strong>: Use for short commands or when you need shell features (pipes, &amp;&amp;).</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">🔍</span>Why <code>spawn</code> Didn’t Pipe?</h2>
-      <p>
-        <code>spawn</code> does <em>not</em> run your command through a shell by default.
-        So pipes (|) and shortcuts (ll) aren’t understood. They work in <code>exec</code> because it uses a shell.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2><span class="emoji">📚</span>Next Steps: Learn Unix Pipes</h2>
-      <p>
-        To master these Node.js features, you’ll need Unix skills:
-      </p>
-      <ul>
-        <li>📂 <strong>Pipes</strong> (<code>|</code>) to chain commands</li>
-        <li>🖥️ Standard streams: <code>stdin</code>, <code>stdout</code>, <code>stderr</code></li>
-        <li>🐚 Shell basics: commands like <code>ls</code>, <code>echo</code>, <code>tr</code></li>
-      </ul>
-      <p>We’ll cover these in the next videos!</p>
-    </div>
-
-  </div>
-</body>
+});</pre></div></section><section class="tl-card"><h2>Official reference</h2><p><a href="https://nodejs.org/api/child_process.html">Buksan ang kaugnay na official documentation</a> para sa exact platform/version details.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

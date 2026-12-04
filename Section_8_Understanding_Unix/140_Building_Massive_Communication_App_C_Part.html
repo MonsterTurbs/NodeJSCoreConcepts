@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🔗 Massive Communication App: C Part</title>
+  <title>C formatter: isang bounded record bawat turn</title>
   <style>
     body {
       margin: 0;
@@ -57,122 +57,19 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔗 Massive Communication App: C Part</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>🚀 Goal Overview</h2>
-      <ul>
-        <li>Build <code>number_formatter.c</code> to read numbers from stdin, format them, and write to a file.</li>
-        <li>Integrate with Node.js: <code>app.js</code> reads a source file and pipes its data into the C program.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>📥 Reading One Character</h2>
-      <p>Use <code>fgetc()</code> to grab one byte from stdin:</p>
-      <pre><code>int c = fgetc(stdin);</code></pre>
-      <ul>
-        <li>Returns the character (as an <code>int</code>!) or <code>EOF</code>.</li>
-        <li>Loop to keep reading:</li>
-      </ul>
-      <pre><code>while (c != EOF) {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · C formatter IPC · Taglish lesson</p><h1>C formatter: isang bounded record bawat turn</h1><p>Read, validate, format, write. Simple ang pipeline kapag explicit ang input contract at error handling.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Use int for fgetc at distinguish EOF from ferror. Ctrl+D terminal behavior depends on current input state; hindi ordinary EOF byte ang ipinapadala. fopen, writes, fflush, at fclose can fail. fflush is not guaranteed durable disk persistence.</p><p>Ten-byte allocation needs room for terminator at can overflow on longer tokens. Bound input o grow with checked arithmetic; handle final token at EOF, defined signs/whitespace, allocation failure, at owned-result cleanup. Realloc sketch must preserve original pointer on failure.</p><p>Source Node fragment needs fs import. Orchestrator should handle spawn, pipeline, exit/signal, at cleanup errors. Hindi guaranteed safe ang arbitrary input dahil lang maliit ang buffer. Tiny invalid/final-token fixtures muna.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="C"><code>int c = fgetc(stdin);</code></pre></div><h3>Fragment 2</h3><div><pre data-language="C"><code>while (c != EOF) {
   // process c
   c = fgetc(stdin);
-}</code></pre>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>⌨️ End-Of-File (EOF)</h2>
-      <ul>
-        <li><code>EOF</code> signals “no more data”.</li>
-        <li>In terminal press <strong>Ctrl +D</strong> to send EOF.</li>
-        <li>C auto-flushes open streams before exiting <code>main()</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>📝 Redirecting & Buffering</h2>
-      <p>Write output to a file:</p>
-      <pre><code>FILE *out = fopen("dest.txt", "w");
+}</code></pre></div><h3>Fragment 3</h3><div><pre data-language="C"><code>FILE *out = fopen("dest.txt", "w");
 fprintf(out, "%c", c);
 fflush(out);  // optional manual flush
-fclose(out);</code></pre>
-      <ul>
-        <li>Without <code>fflush()</code>, C buffers writes for efficiency.</li>
-        <li>Manually <code>fflush()</code> forces write-to-disk immediately.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>🔄 Node ↔ C Piping</h2>
-      <p><code>app.js</code>:</p>
-      <pre><code>const { spawn } = require('child_process');
+fclose(out);</code></pre></div><h3>Fragment 4</h3><div><pre data-language="JS"><code>const { spawn } = require('child_process');
 const rs = fs.createReadStream('source.txt');
 const fmt = spawn('./number_formatter', ['dest.txt', '$', ',']);
 rs.pipe(fmt.stdin);
-fmt.on('close', code => {
+fmt.on('close', code =&gt; {
   console.log('Done with code', code);
-});</code></pre>
-      <ul>
-        <li>Piping <code>rs.pipe(fmt.stdin)</code> streams data directly into the C process.</li>
-        <li>Low-memory & high-throughput: Node reads, C processes & writes.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2>🔢 Parsing Digits</h2>
-      <ul>
-        <li>Allocate buffer for one number: <code>char *num = malloc(10*sizeof(char));</code></li>
-        <li>On digit (<code>c!=' '</code>):<br/>
-          &nbsp;&nbsp;- <code>num[idx++] = c;</code> — accumulate<br/>
-        </li>
-        <li>On space &amp; <code>idx>0</code>:<br/>
-          &nbsp;&nbsp;- <code>num[idx]='\0';</code> — terminate C-string<br/>
-          &nbsp;&nbsp;- format and <code>fprintf(out, "%s\n", num);</code><br/>
-          &nbsp;&nbsp;- <code>free(num); num = malloc(...); idx=0;</code>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 7 -->
-    <div class="card">
-      <h2>💾 Memory Management</h2>
-      <ul>
-        <li><code>malloc()</code> allocates heap memory. <code>free()</code> must release it.</li>
-        <li>Leaking <code>malloc</code>ed memory → ever-growing RAM use &amp; crash.</li>
-        <li>C gives you power &amp; responsibility; Node’s V8 GC handles most JS allocations.</li>
-      </ul>
-    </div>
-
-    <!-- Card 8 -->
-    <div class="card">
-      <h2>🎨 Formatting Numbers</h2>
-      <ul>
-        <li>Call a helper: <code>char* out = format_number(num, '$', ',');</code></li>
-        <li>Function returns a new <code>malloc</code>ed string with commas &amp; prefix.</li>
-        <li>Remember to <code>free(out)</code> after <code>fprintf()</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 9 -->
-    <div class="card">
-      <h2>⚡ Performance &amp; Scaling</h2>
-      <ul>
-        <li>✓ Stream-based: handles gigabytes in constant memory.</li>
-        <li>✓ C process uses 100% CPU, Node.io ~5%; low-latency &amp; high-throughput.</li>
-        <li>✓ Works with huge files (10 GB+) without crashing.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+});</code></pre></div><h3>Fragment 5</h3><div><code>char *num = malloc(10*sizeof(char));</code></div><h3>Fragment 6</h3><div><code>fprintf(out, "%s\n", num);</code></div><h3>Fragment 7</h3><div><code>free(num); num = malloc(...); idx=0;</code></div><h3>Fragment 8</h3><div><code>char* out = format_number(num, '$', ',');</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

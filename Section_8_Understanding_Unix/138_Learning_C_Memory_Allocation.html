@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🧠 Memory Allocation in C - Study Notes</title>
+  <title>malloc: size, failure, at ownership</title>
   <style>
     body {
       margin: 0;
@@ -59,85 +59,16 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🧠 Memory Allocation in C</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>📦 Stack vs. Heap</h2>
-      <ul>
-        <li><strong>Stack:</strong> Auto‐managed, small (MBs), variables live only inside functions.</li>
-        <li><strong>Heap:</strong> Manually managed with <code>malloc()</code>/<code>free()</code>, large (GBs).</li>
-        <li>Use heap when you need big or dynamic memory at runtime. 🌱</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>🔗 malloc() &amp; free()</h2>
-      <ul>
-        <li>Reserve N bytes on the heap: <code>int *p = malloc(12);</code> (12 bytes → 3 ints if each is 4 bytes)</li>
-        <li>Always <code>free(p);</code> when done to avoid memory leaks. 🚰</li>
-        <li><code>malloc()</code> returns a pointer (address)—you index like an array:</li>
-      </ul>
-      <pre><code>for(int i=0; i<3; i++){
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · C allocation · Taglish lesson</p><h1>malloc: size, failure, at ownership</h1><p>May storage kang hinihingi; puwedeng mag-fail. Check muna bago gamitin, at malinaw kung sino ang mag-free.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Use count * sizeof *p with overflow checks. Hindi portable na laging sapat ang malloc(12) para sa three ints o malloc(4) para sa isang int. Check null, initialize before read, free once, at huwag use-after-free.</p><p>Automatic/dynamic storage duration is more precise kaysa blanket claims na lahat ng locals ay stack o laging GB ang heap. Pointer casts can violate alignment/effective-type rules. unsigned char can inspect object representation; endianness still varies.</p><p>C passes arguments by value, including pointer values. JavaScript also passes values, including copied object-reference values; hindi literal variable binding ang pass-by-reference. Dahan-dahan sa terminology para hindi malito sa behavior.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="C"><code>for(int i=0; i&lt;3; i++){
   p[i] = i*10;    // store in each 4-byte slot
 }
-for(int i=0; i<3; i++){
+for(int i=0; i&lt;3; i++){
   printf("%d\n", p[i]);
-}</code></pre>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>🧮 Bytes &amp; Binary</h2>
-      <ul>
-        <li>Every variable’s bits ≔ zeros &amp; ones. 1 byte = 8 bits. 🎯</li>
-        <li>See exact bit patterns at <a href="https://www.simonhearne.com/tools/types-convert" target="_blank">Simon’s types-convert</a>.</li>
-        <li>Example: storing <code>int a = 3500;</code> uses 4 bytes → specific 32-bit pattern.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>🔄 Typecasting Pointers</h2>
-      <ul>
-        <li>You can reinterpret the same bits as different types with casts:</li>
-      </ul>
-      <pre><code>int *pi = malloc(4);
+}</code></pre></div><h3>Fragment 2</h3><div><pre data-language="C"><code>int *pi = malloc(4);
 *pi = 500;
 char *pc = (char*)pi;
 printf("%c\n", pc[0]);   // reads first byte as a char
-</code></pre>
-      <ul>
-        <li>⭐ Treats pointer <code>pi</code> (an int*) as <code>char*</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>🌐 C vs. JavaScript</h2>
-      <ul>
-        <li><strong>C:</strong> Scalars (ints, floats) are bits; objects/arrays use heap &amp; pass pointer → fast.</li>
-        <li><strong>JS:</strong> Primitives (numbers) copied by value; objects/arrays passed by reference (under-the-hood pointers).</li>
-        <li>In C you control &amp; free heap; JS hides malloc/free inside engine. 🤖</li>
-      </ul>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2>✅ Key Points</h2>
-      <ul>
-        <li>🚀 Use <code>malloc(N)</code> for large/dynamic data → returns pointer.</li>
-        <li>🔒 Free heap with <code>free()</code> when done.</li>
-        <li>📐 Bits belong to stack (auto) or heap (manual) regions.</li>
-        <li>🔄 Cast pointers to reinterpret raw bytes as different types.</li>
-      </ul>
-      <p>🎉 You’ve got the basics of C memory allocation!</p>
-    </div>
-
-  </div>
-</body>
+</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

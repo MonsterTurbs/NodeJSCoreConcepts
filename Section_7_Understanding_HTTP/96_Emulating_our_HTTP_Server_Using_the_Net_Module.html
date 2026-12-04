@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Emulating HTTP over TCP with <code>net</code> – Study Notes</title>
+  <title>Raw server: HTTP-looking ay hindi sapat</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; }
     .card {
@@ -19,14 +19,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <!-- Card 1 -->
-  <div class="card">
-    <h2><span class="emoji">🛠️</span>Creating a TCP “Net” Server</h2>
-    <p>We use Node’s <code>net.createServer()</code> to build a simple TCP server that listens on a port.</p>
-    <pre><code>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Raw response demo · Taglish lesson</p><h1>Raw server: HTTP-looking ay hindi sapat</h1><p>Some visible response bytes do not prove correct complete HTTP. Kailangan malinaw ang body boundary.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Source raw request is schematic at may missing framing detail. TCP data events can split/combine messages. Bind loopback at add errors/timeouts. Plain HTTP/1.x transport is unencrypted; HTTPS uses TLS at other HTTP versions have different framing.</p><p>Source response omits length/chunking at socket.write leaves connection open. In this ordinary body-bearing setup, client may wait forever. Supply correct byte length o deliberate connection-close framing with appropriate semantics.</p><p>Status at headers alone do not fix ambiguity. Huwag gawing public hand-rolled parser ang sketch; node:http already handles protocol parsing. Small exact exchange muna.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>
 const net = require('net');
 const server = net.createServer(socket =&gt; {
   socket.on('data', data =&gt; {
@@ -34,66 +29,15 @@ const server = net.createServer(socket =&gt; {
   });
 });
 server.listen(8000);
-    </code></pre>
-  </div>
-
-  <!-- Card 2 -->
-  <div class="card">
-    <h2><span class="emoji">🔍</span>Reading Raw HTTP Requests</h2>
-    <p>When Postman (or any HTTP client) sends a request, our <code>socket.on('data')</code> logs the clear-text HTTP:</p>
-    <ul>
-      <li>Request line (e.g. <code>GET /path HTTP/1.1</code>)</li>
-      <li>Headers (<code>Host:</code>, <code>User-Agent:</code>, etc.)</li>
-      <li>Body (if any)</li>
-    </ul>
-  </div>
-
-  <!-- Card 3 -->
-  <div class="card">
-    <h2><span class="emoji">🕵️‍♂️</span>HTTP Is Clear-Text!</h2>
-    <p>All HTTP messages travel unencrypted over TCP. Anyone sniffing the network can read everything:</p>
-    <pre><code>
+    </code></pre></div><h3>Fragment 2</h3><div><pre><code>
 GET /login HTTP/1.1
 Host: localhost:8000
 Custom-Header: hello
 Content-Type: application/json
 
 {"user":"Jack","pass":"1234"}
-    </code></pre>
-    <p>→ Sensitive data (passwords, tokens) are exposed.</p>
-  </div>
-
-  <!-- Card 4 -->
-  <div class="card">
-    <h2><span class="emoji">📤</span>Sending a Raw HTTP Response</h2>
-    <p>We manually craft the raw response bytes and write them back on the same socket:</p>
-    <pre><code>
+    </code></pre></div><h3>Fragment 3</h3><div><pre><code>
 const response = Buffer.from('HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n{"msg":"Hi!"}', 'utf8');
 socket.write(response);
-    </code></pre>
-    <p>Postman then shows the JSON reply and status 200.</p>
-  </div>
-
-  <!-- Card 5 -->
-  <div class="card">
-    <h2><span class="emoji">⏳</span>Connection Keep-Alive vs Close</h2>
-    <ul>
-      <li>By default HTTP/1.1 uses persistent (keep-alive) connections.</li>
-      <li>You can close the TCP socket manually: <code>socket.end()</code>.</li>
-      <li>Or respect the <code>Connection: close</code> header and let client/server drop.</li>
-    </ul>
-  </div>
-
-  <!-- Card 6 -->
-  <div class="card">
-    <h2><span class="emoji">🔑</span>Key Takeaways</h2>
-    <ul>
-      <li>HTTP = text + CRLF delimiters over TCP.</li>
-      <li>All headers &amp; bodies are visible in plain text.</li>
-      <li>Use HTTPS/TLS to encrypt and protect sensitive data.</li>
-      <li>Node’s <code>http</code> module automates parsing; raw <code>net</code> shows how it really works under the hood.</li>
-    </ul>
-  </div>
-
-</body>
+    </code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

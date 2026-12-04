@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>🔢 ArrayBuffers & Typed Arrays: Study Notes</title>
+  <title>ArrayBuffer at views: lalagyan versus pagbasa</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -40,61 +40,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔢 ArrayBuffers & Typed Arrays</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>📦 Raw Binary: ArrayBuffer</h2>
-      <ul>
-        <li><span class="emoji">🧩</span><strong>ArrayBuffer</strong> is pure bytes—no interpretation.</li>
-        <li><span class="emoji">⚠️</span>Cannot read/write directly; must use a <em>view</em>.</li>
-        <li><span class="emoji">🆕</span>Allocate: <code>new ArrayBuffer(bytes)</code>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔭 Views: Typed Arrays</h2>
-      <ul>
-        <li><span class="emoji">🔢</span><strong>TypedArray</strong> (e.g. <code>Uint8Array</code>, <code>Int16Array</code>) view raw data.</li>
-        <li><span class="emoji">📏</span>Element size fixed: <code>Uint8Array</code> = 1 byte, <code>Int16Array</code> = 2 bytes, etc.</li>
-        <li><span class="emoji">👁️‍🗨️</span>Wrap buffer: <code>new Uint8Array(arrayBuffer)</code>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🧱 Node.js Buffer</h2>
-      <ul>
-        <li><span class="emoji">⚙️</span>Built on <code>Uint8Array</code>; adds methods (<code>slice</code>, <code>concat</code>).</li>
-        <li><span class="emoji">💨</span>Uses an 8 KB internal <em>pool</em> for fast allocations.</li>
-        <li><span class="emoji">⚗️</span>Allocate vs from:
-          <ul>
-            <li><code>Buffer.alloc(n)</code> → new memory.</li>
-            <li><code>Buffer.from(str)</code> → encodes string.</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔄 Endianness</h2>
-      <ul>
-        <li><span class="emoji">🔀</span><strong>Big-endian:</strong> most-significant byte first.</li>
-        <li><span class="emoji">↔️</span><strong>Little-endian:</strong> least-significant byte first.</li>
-        <li><span class="emoji">⚠️</span>Must match when sharing across systems/languages.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>💡 When to Use</h2>
-      <ul>
-        <li><span class="emoji">🎨</span>Ideal for binary data (images, network packets, shared memory).</li>
-        <li><span class="emoji">🔧</span>Use <code>Buffer</code> in Node.js for convenience.</li>
-        <li><span class="emoji">📚</span>Use TypedArrays in browser or when fixed element size needed.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · ArrayBuffer at views · Taglish lesson</p><h1>ArrayBuffer at views: lalagyan versus pagbasa</h1><p>Raw bytes ang storage; view ang nagsasabi kung paano ito titingnan. Parang parehong ruler, magkaibang unit ang markings.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Alin ang may data?</h2><p>ArrayBuffer ang ordinary backing store; SharedArrayBuffer ang shared store. Uint8Array, Int16Array, at iba pang typed views ang nag-i-interpret ng regions. Byte length at element length ay magkaibang units: Int16Array has two bytes per element.</p><p>Buffer extends Uint8Array at may Node conveniences. May maliit na allocation pool sa ilang Buffer APIs, pero hindi lahat ng allocation ay pooled at configurable ang pool size. Buffer.alloc initializes zero bytes; from(string) encodes text; from(buffer backing store) may share a region depending sa overload.</p></section><section class="tl-card"><h2>Offsets at byte order</h2><p>Mag-ingat sa byteOffset/byteLength kapag subview ang input; hindi laging buong backing store ang intended bytes. Typed arrays follow native byte order; DataView o explicit Buffer read/write methods ang gamitin para sa specified wire endianness.</p><p>Gumawa ng maliit na four-byte example at basahin bilang bytes at integers. Hindi ang bytes ang nagbabago kapag ibang view—interpretation ang nagbabago.</p></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>new Uint8Array(arrayBuffer)</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

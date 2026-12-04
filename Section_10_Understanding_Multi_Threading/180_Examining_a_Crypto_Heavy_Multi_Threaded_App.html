@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>🔐 Multithreaded Crypto Demo</title>
+  <title>Crypto-heavy demo: bawasan ang paulit-ulit na overhead</title>
   <style>
     body { background: #f0f4f8; font-family: Arial, sans-serif; margin: 0; padding: 20px; }
     .container { max-width: 700px; margin: auto; }
@@ -17,39 +17,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <div class="container">
-    <h1>🔐 Crypto & Worker Threads</h1>
-    <div class="card">
-      <h2>🚀 Demo Overview</h2>
-      <ul>
-        <li>We spawn N worker threads running <code>calc-crypto.js</code>.</li>
-        <li>Each thread generates random numbers using Node’s <code>crypto.randomFillSync()</code>, sums them, and reports back.</li>
-        <li>Main thread aggregates results and logs total time & sum.</li>
-      </ul>
-
-      <h2>❌ Performance Issue</h2>
-      <ul>
-        <li>More threads → slower! 🤯</li>
-        <li>Bottleneck: calling <code>crypto.randomFillSync()</code> millions of times blocks each worker.</li>
-      </ul>
-
-      <h2>🔧 Batch Solution</h2>
-      <ul>
-        <li>Allocate a buffer of size <code>BATCH_SIZE</code> bytes once.</li>
-        <li>Fill it with random data in one call (<code>crypto.randomFillSync(buf)</code>).</li>
-        <li>In each loop, read 16-bit slices from the buffer, and refill when exhausted.</li>
-        <li>Result: threads spend less time in the blocking crypto call → near-linear speedup! 🚄</li>
-      </ul>
-
-      <h2>💡 Key Takeaways</h2>
-      <ul>
-        <li>Not all blocking calls scale in threads—identify bottlenecks with testing.</li>
-        <li>Batch expensive operations when you must call them repeatedly.</li>
-        <li>With batching, adding more threads yields the expected performance gains.</li>
-      </ul>
-    </div>
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Crypto-heavy demo · Taglish lesson</p><h1>Crypto-heavy demo: bawasan ang paulit-ulit na overhead</h1><p>Minsan mas maraming threads pero mas mabagal. Hindi failure ang measurement na iyon—clue siya kung saan ang tunay na gastos.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Batch ang random bytes</h2><p>Sa demo, maraming maliit na randomFillSync calls ang ginagawa ng bawat worker. May cost ang bawat native call at random generation. Subukang mag-fill ng bounded buffer, basahin ang 16-bit values nito, at mag-refill kapag ubos.</p><p>Siguraduhing byte offsets, endianness, at final partial batch ay tama. Hindi puwedeng ulitin ang lumang random bytes kung kailangan ng fresh independent samples. Hindi rin puwedeng palitan ng Math.random kapag cryptographic randomness ang requirement.</p></section><section class="tl-card"><h2>Sukatin ang pagbabago</h2><p>Ihambing ang parehong total work at statistical contract, kasama ang memory at allocation. Hindi guaranteed near-linear scaling; maaaring RNG/provider, CPU, o memory bandwidth ang limit. Batching reduces per-call overhead, hindi nangangahulugang magically libre ang blocking operation.</p><p>Kung sum ang output, bantayan ang safe-integer range. Ang demo timings ay observations lang sa setup ng course.</p></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>crypto.randomFillSync(buf)</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

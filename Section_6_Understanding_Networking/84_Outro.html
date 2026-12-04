@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Networking Recap – Study Notes</title>
+  <title>Networking recap: protocol ang nagbibigay-kahulugan</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -28,65 +28,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🌐</span>IP Addresses</h2>
-    <p>Every device on a network needs a unique address:</p>
-    <ul>
-      <li><strong>IPv4:</strong> 32-bit, ~4 billion addresses, dotted-decimal (e.g. 192.168.0.1)</li>
-      <li><strong>IPv6:</strong> 128-bit, huge space, hex notation (e.g. <code>2001:db8::1</code>)</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🏠</span>Subnet &amp; Routing</h2>
-    <p>Addresses split into:</p>
-    <ul>
-      <li><strong>Network portion:</strong> which LAN you’re on</li>
-      <li><strong>Host portion:</strong> which device</li>
-    </ul>
-    <p>Routers use network bits to forward packets between LANs.</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔍</span>DNS (Domain Name System)</h2>
-    <p>Humans use names (e.g. google.com), computers use IPs. DNS servers map:</p>
-    <pre><code>your-app.com ↔ 203.0.113.42</code></pre>
-    <p>Lookup process:</p>
-    <ol>
-      <li>Your computer → DNS server</li>
-      <li>DNS returns IP</li>
-      <li>Your app connects to IP</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔗</span>TCP vs. UDP</h2>
-    <table>
-      <tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
-      <tr><td>Connection</td><td>Yes (handshake)</td><td>No</td></tr>
-      <tr><td>Reliability</td><td>Acks, retransmit</td><td>No guarantees</td></tr>
-      <tr><td>Use cases</td><td>Web, file transfer</td><td>Streaming, gaming</td></tr>
-      <tr><td>Header size</td><td>Large</td><td>Small</td></tr>
-    </table>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">💻</span>Node.js Tools</h2>
-    <ul>
-      <li><code>net</code> module ⇒ build TCP servers/clients</li>
-      <li><code>dgram</code> module ⇒ build UDP sockets</li>
-      <li><code>fs</code> + streams ⇒ read/write files, handle back-pressure</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🚀</span>Going Further</h2>
-    <p>You now understand low-level networking. In the next section, we’ll dive into HTTP—  
-    the high-level protocol that handles much of this work for you. Get ready to build on your foundation!</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Networking recap · Taglish lesson</p><h1>Networking recap: protocol ang nagbibigay-kahulugan</h1><p>Nagkakabit na ang addresses, ports, framing, streams, at completion. Puwedeng mag-review muna bago HTTP.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>IP/prefix routes, link addresses local delivery, ports transport endpoints. DNS gives records influenced by caches. Source name/address arrow is conceptual; reverse PTR is separate, hindi automatic inverse. 203.0.113.42 is documentation address.</p><p>TCP is ordered bytes, hindi chat/upload frames. Bound messages, decode UTF-8, derive identity on server, honor pressure, at clean every resource. UDP preserves datagrams without built-in guaranteed delivery/order.</p><p>Send completion is not business confirmation. Upload success needs explicit acceptance at storage policy. HTTP adds established application semantics pero still needs validation/auth/limits. Explain localhost vs LAN, chunk vs record, at queued vs saved sa sarili mong words.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>your-app.com ↔ 203.0.113.42</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

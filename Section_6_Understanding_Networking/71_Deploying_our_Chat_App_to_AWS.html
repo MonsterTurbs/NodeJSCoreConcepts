@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Deploying Your Chat App – Study Notes</title>
+  <title>AWS deployment: current terms at restricted access</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -27,65 +27,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <!-- Card 1 -->
-  <div class="card">
-    <h2><span class="emoji">☁️</span>AWS Free Tier</h2>
-    <p>AWS offers a <strong>free tier</strong> for 12 months: 750 hours/month of EC2 (virtual server), 5 GB storage, and more! Great for learning without paying. 💳</p>
-  </div>
-
-  <!-- Card 2 -->
-  <div class="card">
-    <h2><span class="emoji">🖥️</span>Launching an EC2 Instance</h2>
-    <ol>
-      <li>Go to <strong>EC2 → Launch Instance</strong>.</li>
-      <li>Choose <strong>Amazon Linux</strong> (or Ubuntu).</li>
-      <li>Select <strong>t2.micro</strong> (1 vCPU, 1 GB RAM) for free tier.</li>
-      <li>Create/download an <strong>SSH key pair</strong> (PEM file) to log in.</li>
-    </ol>
-  </div>
-
-  <!-- Card 3 -->
-  <div class="card">
-    <h2><span class="emoji">📍</span>Regions Matter</h2>
-    <p>AWS is divided into regions (Ohio, California, Singapore…). Choose the region closest to your users for <strong>low latency</strong>. You can route users globally with services like Route 53 and load balancers. 🌐</p>
-  </div>
-
-  <!-- Card 4 -->
-  <div class="card">
-    <h2><span class="emoji">🔑</span>SSH & Key Permissions</h2>
-    <p>Use your PEM key to SSH in:</p>
-    <pre>
-chmod 400 my-key.pem
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Chat deployment notes · Taglish lesson</p><h1>AWS deployment: current terms at restricted access</h1><p>Study workflow ito, hindi automatic cloud deployment. Check actual account/region bago gumawa ng resources.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Old 12-month/750-hour/t2.micro/5 GB claims are historical, hindi current free guarantee. Eligibility depends on account/plan/credits/service/region/usage. Source Node 16 is obsolete for new setup; choose supported patched compatible runtime.</p><p>SSH host/key/user placeholders depend on OS image. Unix chmod differs from Windows ACL. Restrict intended inbound sources/ports; allow-all is not default shortcut. Region distance alone does not predict latency/cost.</p><p>Deploy reviewed code, explicit listener, security group at OS firewall; public mapping need not be local interface IP. Add supervision, TLS/auth for private traffic, at matching client test. Cleanup paid resources intentionally. Publicly reachable is not production-ready.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>chmod 400 my-key.pem
 ssh -i my-key.pem ec2-user@YOUR_PUBLIC_IP
-    </pre>
-    <p>On Linux/macOS you may need <code>chmod 400</code> to protect the key.</p>
-  </div>
-
-  <!-- Card 5 -->
-  <div class="card">
-    <h2><span class="emoji">🔒</span>Security Groups (Firewall)</h2>
-    <p>A security group is like a firewall:</p>
-    <ul>
-      <li><strong>Inbound rules</strong>: which ports/IPs can connect (e.g. TCP 4020 for your chat app).</li>
-      <li><strong>Outbound rules</strong>: where your server can send traffic.</li>
-    </ul>
-    <p>For testing you might “allow all,” but in production open only needed ports!</p>
-  </div>
-
-  <!-- Card 6 -->
-  <div class="card">
-    <h2><span class="emoji">🚀</span>Deploy & Run Your App</h2>
-    <ol>
-      <li>SSH into your EC2 instance.</li>
-      <li>Install Node.js (via NVM): <code>nvm install 16</code>.</li>
-      <li>Upload your <code>chat-server.js</code> code.</li>
-      <li>Set <code>HOST</code> to the EC2 private IP and <code>PORT</code> you choose.</li>
-      <li>Run: <code>node chat-server.js</code>. Your app is now live at <code>YOUR_PUBLIC_IP:PORT</code>!</li>
-    </ol>
-  </div>
-
-</body>
+    </pre></div></section><section class="tl-card"><h2>Official reference</h2><p><a href="https://aws.amazon.com/free/">Buksan ang kaugnay na official documentation</a> para sa exact platform/version details.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

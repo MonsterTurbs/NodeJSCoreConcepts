@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🗜️ Compression Basics – Study Notes</title>
+  <title>Compression: mas maliit na representation</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f0f4f8; color:#333; }
     h1 { text-align:center; margin-bottom:1em; }
@@ -30,71 +30,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🗜️ Compression Basics</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🔍 What Is Compression?</h2>
-      <ul>
-        <li>Encoding data using fewer bits (zeros &amp; ones).</li>
-        <li>Reduces file size without changing its content.</li>
-        <li>Two types:
-          <ul>
-            <li><strong>Lossless</strong>: no information lost.</li>
-            <li><strong>Lossy</strong>: some detail dropped (e.g. images, video).</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔒 Lossless vs Lossy</h2>
-      <ul>
-        <li><strong>Lossless</strong>: exact original can be reconstructed.  
-          Examples: text files, gzip, PNG.
-        </li>
-        <li><strong>Lossy</strong>: drops tiny details for smaller size.  
-          Examples: JPEG images, MP3 audio, video codecs.
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🛠️ Node.js zlib Example</h2>
-      <ul>
-        <li>Use built-in <code>zlib</code> module:<br/>
-          <code>zlib.createGzip()</code> to compress,  
-          <code>zlib.createGunzip()</code> to decompress.
-        </li>
-        <li>Stream example:
-          <pre><code>fs.createReadStream('big.txt')
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Compression · Taglish lesson</p><h1>Compression: mas maliit na representation</h1><p>Lossless restores exact original bytes; lossy intentionally changes information. Piliin ayon sa data contract.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Sa source gzip pipeline, coordinate fs/zlib stages with failure at abort cleanup. Round trip should restore identical bytes. Hindi guaranteed na liliit ang bawat input; tiny o already-compressed data can grow dahil sa overhead.</p><p>Video/text ratios are dataset observations. Lossy processing can remove visible/audible details, hindi magic preservation. Isama ang CPU, memory, at latency bago sabihing beneficial ang smaller transfer. Small exact-output fixture muna.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>fs.createReadStream('big.txt')
   .pipe(zlib.createGzip())
-  .pipe(fs.createWriteStream('big.txt.gz'))</code></pre>
-        </li>
-        <li>Gzip is lossless—data restored exactly!</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🚀 Why Compression Matters</h2>
-      <ul>
-        <li><strong>Storage</strong>: smaller files → lower disk costs.</li>
-        <li><strong>Transfer</strong>: less data over network → faster uploads/downloads.</li>
-        <li>Example: 10 GB text → 2 GB gzip (~80% saved!)</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📊 Real-World Video Example</h2>
-      <ul>
-        <li>Uncompressed 1080 p 7 min video → 57 GB!</li>
-        <li>Lossy tool („compressor“) → ~100 MB (~500× smaller).</li>
-        <li>Gzip (lossless) → 3.8 GB (~15× smaller) with zero quality loss.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+  .pipe(fs.createWriteStream('big.txt.gz'))</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

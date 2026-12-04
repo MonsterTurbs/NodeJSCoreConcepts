@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>📝 Beginner-Friendly Study Notes – Wrapping Up File System Section</title>
+  <title>File System recap: flags, bounds, cleanup</title>
   <style>
     /* Base styles */
     body {
@@ -69,109 +69,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Beginner-Friendly Study Notes: Wrapping Up File System Section</h1>
-
-  <div class="container">
-
-    <!-- Card 1: Section Complete -->
-    <div class="card">
-      <h2>🎉 Section Complete: File System Operations</h2>
-      <ul>
-        <li><span class="emoji">✅</span>Congratulations! You’ve finished the File System section, building commands to create, delete, rename, and append to files using Node.js.</li>
-        <li><span class="emoji">💡</span>By working through each command—“create a file,” “delete a file,” “rename a file,” and “add to the file”—you now know how to use the <code>fs</code> module and various flags (like <code>'r'</code>, <code>'w'</code>, and <code>'a'</code>) effectively.</li>
-        <li><span class="emoji">🛠️</span>Your code watches <code>command.txt</code> for changes and responds by opening and manipulating files, handling errors with <code>try…catch</code>, and logging friendly messages.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Known Limitations & Bugs -->
-    <div class="card">
-      <h2>🐞 Known Limitations & Bugs</h2>
-      <ul>
-        <li><span class="emoji">⚠️</span>The current implementation isn’t production-ready: not all edge cases and errors are fully handled (e.g., missing directories when renaming or deleting).</li>
-        <li><span class="emoji">❗</span>Appending special characters may confuse the substring logic (used to extract paths/content), so commands with punctuation or unusual spacing might break.</li>
-        <li><span class="emoji">🔍</span>Because <code>fs.watch</code> can emit duplicate “change” events, you may see repeated logs or duplicate appends; a simple global variable prevents identical consecutive writes but disallows intentional duplicates.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Suggestions for Improvement -->
-    <div class="card">
-      <h2>✨ Suggestions for Improvement</h2>
-      <ul>
-        <li><span class="emoji">🔧</span><strong>Better Error Handling:</strong>  
-          <ul>
-            <li>Check if parent directories exist before creating or renaming files; if not, create missing folders automatically.</li>
-            <li>Validate command syntax more robustly—handle extra spaces, missing arguments, or unexpected characters gracefully.</li>
-            <li>Use more specific error codes (e.g., check <code>e.code</code> for <code>ENOENT</code>, <code>EACCES</code> for permission issues) and show descriptive messages.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🖊️</span><strong>Improve Path Parsing:</strong>  
-          <ul>
-            <li>Use regular expressions or split commands by known keywords (“ to ”, “ content ”) instead of simple <code>substring</code>—this avoids bugs when commands include punctuation.</li>
-            <li>Trim and normalize whitespace so that extra spaces don’t break parsing logic.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">💾</span><strong>Refactor Create File with <code>'wx'</code> Flag:</strong>  
-          <ul>
-            <li>Use <code>fs.open(path, 'wx')</code> to open for writing only if the file doesn’t already exist—Node will throw an error if it does, so you can replace manual <code>fs.open('r')</code> check.</li>
-            <li>This condenses creation logic into fewer lines and leverages flags to handle existence checks automatically.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">♻️</span><strong>Refactor Append with <code>fs.appendFile()</code>:</strong>  
-          <ul>
-            <li>Instead of manually opening and writing, call <code>fs.promises.appendFile(path, data)</code>—Node handles opening with <code>'a'</code> under the hood.</li>
-            <li>You still need <code>try…catch</code> for errors, but the code becomes shorter.</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Encourage Improvements & Sharing -->
-    <div class="card">
-      <h2>📤 Share Your Enhancements</h2>
-      <ul>
-        <li><span class="emoji">🌟</span>If you fix bugs, add new features (e.g., folder creation, better parsing), or improve error handling, consider uploading your code to GitHub.</li>
-        <li><span class="emoji">🔗</span>Share your repository link so others (and your instructor) can review your improvements and provide feedback.</li>
-        <li><span class="emoji">🤝</span>Collaborating on GitHub helps you practice version control, code reviews, and documenting your work via README files.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Confidence with FS Module -->
-    <div class="card">
-      <h2>💪 Building Confidence with the FS Module</h2>
-      <ul>
-        <li><span class="emoji">📚</span>By this point, you’ve learned how to:
-          <ul>
-            <li>Create files with <code>fs.open(..., 'w')</code> or <code>'wx'</code>,</li>
-            <li>Delete files (and symbolic links) with <code>fs.unlink</code> or <code>fs.rm</code>,</li>
-            <li>Rename (or move) files using <code>fs.rename</code>,</li>
-            <li>Append data with <code>fs.open(..., 'a')</code> or <code>fs.appendFile</code>,</li>
-            <li>Handle common file system errors (<code>ENOENT</code>, missing directories, etc.).</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🚀</span>You now have a solid foundation for building real-world Node.js utilities that work with files and directories.</li>
-        <li><span class="emoji">🔍</span>Continue exploring the official Node.js docs to discover additional FS methods like <code>fs.stat</code>, <code>fs.readdir</code>, and streaming file I/O.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: What’s Next – Streams -->
-    <div class="card">
-      <h2>📈 What’s Next? Introducing Streams</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>Your next topic is <strong>Streams</strong>—a crucial Node.js concept for reading/writing large amounts of data in chunks rather than all at once.</li>
-        <li><span class="emoji">💡</span>Streams help you:
-          <ul>
-            <li>Read big files (e.g., video, logs) without loading the entire file into memory,</li>
-            <li>Pipe data from one source to another (e.g., reading a file and writing to a response),</li>
-            <li>Process data incrementally (e.g., real-time transformations, compression).</li>
-          </ul>
-        </li>
-        <li><span class="emoji">⚙️</span>In the next section, you’ll learn about <code>Readable</code> and <code>Writable</code> streams, <code>pipe()</code> method, and useful stream events (<code>data</code>, <code>end</code>, <code>error</code>).</li>
-        <li><span class="emoji">🎉</span>Get ready to build more efficient file-processing utilities—see you in the Streams section!</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · File System recap · Taglish lesson</p><h1>File System recap: flags, bounds, cleanup</h1><p>May reliable mental map na tayo. Balikan ang behavior kapag malformed, repeated, o failed ang operation.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>wx for exclusive create; unlink for intended file/link; rename with explicit destination policy; append with chosen missing-file behavior. Read valid bytes at close owned handles in finally. Short promise syntax can still create a missing file by default.</p><p>Watch notifications may duplicate/coalesce or miss replacement cases. Use bounded parsing, serialized actions, command identity, at source/destination scope validation. Regex alone does not solve quoted-path grammar; global last-text variable is not durable duplicate protection.</p><p>Parent creation is explicit feature, hindi automatic side effect. Course utility is learning app, hindi production file manager. For large files, next ang streams: chunks, lifecycle, backpressure, errors. Puwedeng gumawa ng tiny README with safe commands at known limits para madaling balikan.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><code>fs.promises.appendFile(path, data)</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

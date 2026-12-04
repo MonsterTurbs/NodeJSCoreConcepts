@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🔀 Proxies &amp; Load Balancing – Beginner Notes</title>
+  <title>Proxy: bagong hop, bagong trust boundary</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -43,42 +43,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔀 Proxies &amp; Load Balancing – Beginner Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🛡️ What Is a Proxy?</h2>
-      <ul>
-        <li><span class="emoji">🔄</span>A “middleman” server sits between clients and your real servers.</li>
-        <li><span class="emoji">📥</span>Clients send requests to the proxy’s address.</li>
-        <li><span class="emoji">📤</span>Proxy forwards each request to one of your backend servers and returns its response.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚖️ Why Use Load Balancing?</h2>
-      <ul>
-        <li><span class="emoji">🚀</span>Distribute traffic across multiple servers (scale out).</li>
-        <li><span class="emoji">🔄</span>If one server fails, others handle requests (higher availability).</li>
-        <li><span class="emoji">💪</span>Reduces load on each machine → better performance.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🌍 Real-World Clients</h2>
-      <ul>
-        <li><span class="emoji">💻</span>Web browsers, mobile apps, IoT devices (e.g., smart fridge).</li>
-        <li><span class="emoji">📱</span>All talk HTTP(S) to your proxy, no matter where they are.</li>
-        <li><span class="emoji">🛰️</span>Proxy routes them to servers close by, hiding your infrastructure.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔢 Simple Round-Robin Example</h2>
-      <pre>
-// list of backend servers
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Reverse proxies · Taglish lesson</p><h1>Proxy: bagong hop, bagong trust boundary</h1><p>Reverse proxy fronts backends; forward proxy acts for clients. Context ang maglilinaw ng role.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Round-robin source selects target, hindi complete forwarding. Real proxy needs method/target/headers, streaming pressure, timeouts/errors, abort cleanup, at hop-by-hop field handling. Health/capacity matter; round-robin alone does not guarantee availability o nearest region.</p><p>TLS termination leaves backend hop policy to design. Forwarded IP/protocol headers can be spoofed unless trusted proxy sanitizes at app narrowly trusts it. Do not create unrestricted user-selected upstream open proxy; cache private responses only under explicit rules.</p><p>HTTP stateless does not share in-memory sessions. Use suitable shared state architecture. Mutation retry can repeat effects; proxy retry policy must respect operation semantics.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>// list of backend servers
 const backends = [
   { host:'127.0.0.1', port:9001 },
   { host:'127.0.0.1', port:9002 }
@@ -89,32 +56,5 @@ let idx = 0;
 const target = backends[idx];
 idx = (idx + 1) % backends.length;
 // forward req to target, then pipe response back to client
-      </pre>
-      <ul>
-        <li><span class="emoji">➡️</span>1st request → server 0</li>
-        <li><span class="emoji">➡️</span>2nd request → server 1</li>
-        <li><span class="emoji">↩️</span>3rd request → back to server 0</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔧 Proxy Use-Cases</h2>
-      <ul>
-        <li><span class="emoji">🚫</span>Block malicious traffic.</li>
-        <li><span class="emoji">🔐</span>Handle TLS/HTTPS at proxy—keep backend simple.</li>
-        <li><span class="emoji">♻️</span>Modify headers, add caching, inject rate limits.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📈 Scaling &amp; Statelessness</h2>
-      <ul>
-        <li><span class="emoji">📊</span>HTTP is “stateless”: each request independent.</li>
-        <li><span class="emoji">🤝</span>With proxies you can add sessions or tokens (next topic) to remember users.</li>
-        <li><span class="emoji">🚀</span>Add hundreds of servers by just listing them in your proxy config.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+      </pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

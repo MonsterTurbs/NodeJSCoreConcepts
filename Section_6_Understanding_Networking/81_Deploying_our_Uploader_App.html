@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Uploader App Wrap-Up – Study Notes</title>
+  <title>Remote uploader: limits at verified outcome</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -26,48 +26,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🔒</span>Security Reminder</h2>
-    <p>Plain TCP is unencrypted—anyone sniffing the network can read your files.  
-    In production, wrap traffic in TLS (Node’s built-in <code>tls</code> module) to get secure upload (like HTTPS).  
-    </p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🚀</span>Deploying Your Uploader</h2>
-    <ol>
-      <li>SSH into your server: <code>ssh -i key.pem user@host</code></li>
-      <li>Upload <code>uploader.js</code> and make <code>storage/</code> folder</li>
-      <li>Install PM2: <code>npm install -g pm2</code></li>
-      <li>Start app: <code>pm2 start uploader.js</code></li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📤</span>Uploading to Remote</h2>
-    <p>On your client machine, run:</p>
-    <pre><code>node client.js &lt;path/to/your-file&gt;</code></pre>
-    <p>Example:</p>
-    <pre><code>node client.js ./video.mp4</code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📂</span>Verify on Server</h2>
-    <ol>
-      <li>SSH back in and list <code>storage/</code>.</li>
-      <li>Check file size: <code>ls -l storage/&lt;filename&gt;</code>.</li>
-      <li>Download via SCP to compare:</li>
-      <pre><code>scp -i key.pem user@host:storage/video.mp4 ./downloaded.mp4</code></pre>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🎉</span>Success!</h2>
-    <p>You can reliably upload large files (text, images, video) from any machine to your Node.js server—no data loss or corruption. 😄</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Uploader deployment · Taglish lesson</p><h1>Remote uploader: limits at verified outcome</h1><p>Reachable listener is one piece. Auth, encrypted channel, bounded storage, at cleanup ang kailangan pang kumumpleto.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Deploy supported runtime at reviewed code, restricted storage, supervision/restart policy. TLS certificate validation protects channel; hindi automatic HTTP dahil encrypted. Add owner checks, size/concurrency/disk quotas, timeouts, at bounded metadata.</p><p>Replace/quote source path placeholders. Remote SCP path may be relative to login home, not server cwd. Same size is not exact identity; compare fixture bytes o appropriate hash after explicit server success.</p><p>Test wrong credentials, oversize input, full disk, disconnect, collision, at cleanup. Partial files can remain. Public resources can cost; close exercise intentionally. Notes alone do not launch cloud resources.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>node client.js &lt;path/to/your-file&gt;</code></pre></div><h3>Fragment 2</h3><div><pre><code>node client.js ./video.mp4</code></pre></div><h3>Fragment 3</h3><div><pre><code>scp -i key.pem user@host:storage/video.mp4 ./downloaded.mp4</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

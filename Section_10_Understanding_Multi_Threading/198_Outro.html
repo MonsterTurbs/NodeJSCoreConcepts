@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>🌀 Node.js Multithreading & Event Loop Review</title>
+  <title>Threads recap: mas malinaw na ang pagpili</title>
   <style>
     body { font-family: Arial, sans-serif; background: #f9fafb; margin: 0; padding: 20px; color: #333; }
     h1 { text-align: center; color: #2a6f97; }
@@ -20,25 +20,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🌀 Node.js Threads & Event Loop Summary</h1>
-  <main>
-    <!-- Existing cards (1–10) remain unchanged -->
-    <!-- Card 11 -->
-    <section class="card">
-      <h2><span class="emoji">🏁</span>Course Wrap-Up</h2>
-      <ul>
-        <li>You’ve mastered Node.js threads, event loop, and async basics.</li>
-        <li>Know when to use multithreading for CPU vs IO tasks.</li>
-        <li>Understand thread pools and how to build your own.</li>
-        <li>Keep the main thread free and non-blocking.</li>
-        <li>Many concepts apply in other languages—spawn, sync, avoid deadlocks.</li>
-        <li>On the browser side, use Web Workers for similar multithreading.</li>
-        <li>Node add-ons in C++ give you extra power—use them if you know C++!</li>
-        <li>Congrats on completing the most advanced section—keep experimenting!</li>
-      </ul>
-    </section>
-  </main>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Threads recap · Taglish lesson</p><h1>Threads recap: mas malinaw na ang pagpili</h1><p>Ang dami na nating na-unpack! Puwedeng magpahinga muna; malaking bagay na kaya mo nang tukuyin ang bottleneck at lifecycle.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Balikan ang mapa</h2><p>CPU-heavy JavaScript: consider bounded Worker pool. Async I/O: bounded concurrency at backpressure muna. libuv pool: built-in background work na hiwalay sa sariling JS Worker pool. Cluster: separate processes at state coordination.</p><p>Messages, transferable buffers, at shared memory each have ownership/synchronization tradeoffs. Atomics are building blocks, hindi automatic complete lock/queue. Deadlocks at worker failures need deliberate handling.</p></section><section class="tl-card"><h2>Maliit na review exercise</h2><p>Ipaliwanag kung bakit puwedeng responsive ang main pero mabagal pa rin ang tasks; ano ang gagawin sa full queue; at paano mare-reject ang job kapag worker exits. Kung kaya mong sundan ang mga iyan, ready ka nang magpatuloy.</p><p>Browser Web Workers share some ideas pero iba ang APIs/environment. Native add-ons are optional. Next, cryptography—same habit: malinaw na contract bago mag-code.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

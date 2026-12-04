@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>📝 Study Notes – Basic Networking Concepts</title>
+  <title>Router: next hop sa ibang network</title>
   <style>
     body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; color: #2d3748; }
     h1 { text-align: center; color: #2c5282; margin-bottom: 30px; }
@@ -18,84 +18,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: Basic Networking Concepts</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>🔍 Introduction to Networking</h2>
-      <ul>
-        <li><span class="emoji">💡</span>Networking lets computers share information without moving disks by hand.</li>
-        <li><span class="emoji">⏳</span>Before coding network apps, it helps to know how networks work.</li>
-        <li><span class="emoji">🌐</span>These ideas apply in any programming language.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>📼 Old-School File Sharing</h2>
-      <ul>
-        <li><span class="emoji">💾</span>You used floppy disks or USB sticks to move files between PCs.</li>
-        <li><span class="emoji">🚶‍♂️</span>Save to disk, walk to another computer, then load the file.</li>
-        <li><span class="emoji">✈️</span>To share far away, you might mail or fly the disk.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>🔌 Building a Simple Network</h2>
-      <ul>
-        <li><span class="emoji">📶</span>Ethernet cables carry bits (0s and 1s) between devices.</li>
-        <li><span class="emoji">🔀</span>A network switch forwards data to the correct computer.</li>
-        <li><span class="emoji">⚙️</span>Switches may require simple setup (like logging in to configure).</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>💳 Network Interface &amp; MAC Address</h2>
-      <ul>
-        <li><span class="emoji">🖥️</span>Each computer has a Network Interface Card (NIC) for cable or Wi‑Fi.</li>
-        <li><span class="emoji">🔑</span>NIC has a unique MAC address (48-bit ID in hex).</li>
-        <li><span class="emoji">🔒</span>Switches use MAC addresses to know where to send packets.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>📦 Packets &amp; Frames</h2>
-      <ul>
-        <li><span class="emoji">✉️</span>Data is split into packets (called frames on Ethernet).</li>
-        <li><span class="emoji">📝</span>Each packet has:<br>• Source MAC<br>• Destination MAC<br>• Payload (the actual data)</li>
-        <li><span class="emoji">🔄</span>Switch reads destination MAC and sends packet to the right port.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2>🛣️ Routers &amp; IP Addresses</h2>
-      <ul>
-        <li><span class="emoji">📍</span>Routers connect multiple networks (e.g., building to building).</li>
-        <li><span class="emoji">🌍</span>They use IP addresses instead of MACs to route packets.</li>
-        <li><span class="emoji">🏷️</span>An IP address is like a street address: each device gets a unique one.</li>
-        <li><span class="emoji">🔀</span>Routers know which network a device’s IP belongs to and forward data.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7 -->
-    <div class="card">
-      <h2>☁️ Internet Backbone &amp; ISPs</h2>
-      <ul>
-        <li><span class="emoji">🛠️</span>ISPs (Internet Service Providers) give you access to the global network.</li>
-        <li><span class="emoji">🔌</span>You connect your home or phone via a modem/router supplied by your ISP.</li>
-        <li><span class="emoji">🌐</span>Undersea and land cables form the Internet backbone linking continents.</li>
-        <li><span class="emoji">📲</span>Whether wired, Wi‑Fi, or mobile (4G/5G), you get a public IP to send/receive data.
-        </li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Routing · Taglish lesson</p><h1>Router: next hop sa ibang network</h1><p>Routing table ang mapa, hindi listahan ng bawat device sa buong mundo. Isang decision bawat hop ang mental model.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Host decides local destination o gateway; router typically prefers matching longer prefix. Ethernet source/destination addresses change per hop. IP is end-to-end addressing layer, though NAT can translate addresses/ports.</p><p>Home router box may combine switch, access point, DHCP, NAT, at routing. ISP networks use fiber, submarine/terrestrial links, wireless, at many interconnections. Hindi lahat ng phone may sariling public IPv4; private/CGNAT are common.</p><p>Reachability also needs routes, firewalls, at assignments. IP is not permanent unique person id; device can have multiple/changeable addresses. Trace laptop → gateway → ISP → remote network at identify local MAC versus routed IP role.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

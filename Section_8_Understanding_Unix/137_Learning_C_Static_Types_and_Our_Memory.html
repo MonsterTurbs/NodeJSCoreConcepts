@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🧠 Static Typing &amp; Memory in C - Study Notes</title>
+  <title>C types at pointers: may bounds at lifetime</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -58,98 +58,10 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🧠 Static Typing &amp; Memory in C</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>🔢 Static Typing</h2>
-      <ul>
-        <li>You must declare each variable’s type: <code>int a = 20;</code>, <code>float b = 3.14;</code> 🎯</li>
-        <li>C won’t guess for you—types are fixed at compile time.</li>
-        <li>Contrast with JS: <code>let x = 5;</code> works without type.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>💾 Memory as Bytes</h2>
-      <ul>
-        <li>📦 Memory is a sequence of 1-byte boxes, each with an address.</li>
-        <li>Addresses increase by 1 per byte:</li>
-        <pre><code>… [addr100] [addr101] [addr102] …</code></pre>
-        <li>You must tell C how to interpret those bytes (number, char, etc.).</li>
-      </ul>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>🔍 sizeof &amp; Type Sizes</h2>
-      <ul>
-        <li>Use <code>sizeof(type)</code> to see how many bytes a type uses:</li>
-        <pre><code>printf("int = %zu bytes\n", sizeof(int));   // often 4
-printf("long = %zu bytes\n", sizeof(long)); // often 8</code></pre>
-        <li>May vary by system—always check with <code>sizeof</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>📢 printf &amp; Format Specifiers</h2>
-      <ul>
-        <li>Print data with <code>printf()</code> after <code>#include &lt;stdio.h&gt;</li>
-        <li>Must use correct format:
-          <ul>
-            <li><code>%d</code> → <code>int</code></li>
-            <li><code>%zu</code> → <code>size_t</code></li>
-            <li><code>%f</code> → <code>float</code></li>
-            <li><code>%c</code> → <code>char</code></li>
-            <li><code>%p</code> → pointer/address</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>📍 Pointers &amp; Addresses</h2>
-      <ul>
-        <li>Pointer = variable that holds an address: <code>int *p = &amp;a;</code> 📫</li>
-        <li>“&amp;” → address-of, “*” → dereference (go to that box):</li>
-        <pre><code>int a = 10;
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · C types and memory · Taglish lesson</p><h1>C types at pointers: may bounds at lifetime</h1><p>Types guide interpretation. Hindi lisensya ang pointer para magbasa o magsulat kahit saan sa memory.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>sizeof returns size_t at %zu ang matching format. int/long sizes depend on implementation; hindi laging four/eight bytes. printf %f receives promoted double; %p expects void* for object pointer printing.</p><p>Invalid lifetime, alignment, o access type can make pointer dereference unsafe. Huwag baguhin ang string literal; const char* for read-only view o writable char array ang piliin. strlen counts bytes before null, hindi visible Unicode characters.</p><p>Naayos ang missing closing code tag sa source para hindi malunok ang explanatory text. Basahin ang small memory examples with context; mahalaga ang valid storage at bounds kaysa makuha lang ang isang expected printout.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="Text"><code>… [addr100] [addr101] [addr102] …</code></pre></div><h3>Fragment 2</h3><div><pre data-language="C"><code>printf("int = %zu bytes\n", sizeof(int));   // often 4
+printf("long = %zu bytes\n", sizeof(long)); // often 8</code></pre></div><h3>Fragment 3</h3><div><pre data-language="C"><code>int a = 10;
 int *p = &amp;a;
-printf("a = %d, *p = %d\n", a, *p);</code></pre>
-        <li>Pass just the address instead of copying large data—super efficient!</li>
-      </ul>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2>📜 Strings in C</h2>
-      <ul>
-        <li>C strings = array of chars ending with <code>'\0'</code> (null):</li>
-        <pre><code>char s[5+1] = {'H','e','l','l','o','\0'};</code></pre>
-        <li>Or easier:
-          <pre><code>char *s = "Hello";</code></pre>
-        </li>
-        <li>No built-in length—write your own or use <code>strlen()</code> from <code>&lt;string.h&gt;</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7 -->
-    <div class="card">
-      <h2>✅ Key Takeaways</h2>
-      <ul>
-        <li>🛠️ In C you manage types &amp; memory yourself.</li>
-        <li>📦 Variables occupy fixed bytes you must choose.</li>
-        <li>🔗 Pointers let you pass addresses, not copy data.</li>
-        <li>📝 Strings are char arrays ending in <code>'\0'</code>.</li>
-      </ul>
-      <p>🌟 You now understand static typing &amp; memory basics in C!</p>
-    </div>
-
-  </div>
-</body>
+printf("a = %d, *p = %d\n", a, *p);</code></pre></div><h3>Fragment 4</h3><div><pre data-language="C"><code>char s[5+1] = {'H','e','l','l','o','\0'};</code></pre></div><h3>Fragment 5</h3><div><pre data-language="C"><code>char *s = "Hello";</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

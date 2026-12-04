@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🧵 Study Notes: What Is a Thread?</title>
+  <title>Ano ang thread? Isang daloy ng execution</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f0f4f8; color:#2d3748; }
     h1 { text-align:center; color:#2c5282; margin-bottom:1em; }
@@ -28,82 +28,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🧵 What Is a Thread? Beginner Guide</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>💡 Why Learn Threads?</h2>
-      <ul>
-        <li>Understanding OS scheduling helps you see how code runs.</li>
-        <li>Threads let you do real parallel work on multiple CPU cores.</li>
-        <li>Key for fast servers, background tasks, heavy CPU work.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚙️ CPU &amp; Process States</h2>
-      <ul>
-        <li>🔵 <strong>Ready</strong>: Waiting in queue for CPU time.</li>
-        <li>🟢 <strong>Running</strong>: Currently using a CPU core.</li>
-        <li>🌙 <strong>Sleep</strong>: Blocked—waiting for I/O, timer, or event.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📋 Program Counter (PC)</h2>
-      <ul>
-        <li>Each process/thread has a PC pointing to the next instruction.</li>
-        <li>CPU fetches &amp; runs one instruction at a time, then PC moves on.</li>
-        <li>If PC hits a blocking call, OS moves it to Sleep until event ends.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔄 Concurrency vs Parallelism</h2>
-      <ul>
-        <li>🔄 <strong>Concurrency</strong>: Many tasks appear to run “together” via fast switching.</li>
-        <li>🔀 <strong>Parallelism</strong>: Two or more instructions actually run at the same instant on different cores.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>👷‍♂️ What Is a Thread?</h2>
-      <ul>
-        <li>A <em>unit of execution</em> inside a process.</li>
-        <li>Has its own Program Counter, can sleep/ready/run.</li>
-        <li>Processes start with one main thread; you can spawn more.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚖️ Threads vs Processes</h2>
-      <ul>
-        <li>🆚 <strong>Process</strong>: Own memory, OS-managed.</li>
-        <li>🧵 <strong>Thread</strong>: Shares process memory, lighter-weight.</li>
-        <li>✅ Threads created faster &amp; share data easily vs spawning a new process.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔢 Core Example</h2>
-      <ul>
-        <li>On a 4-core CPU, 7 threads share cores by time-slicing.</li>
-        <li>Total CPU time ≈ 100% × 4 cores ÷ 7 threads ≈ 57% per thread.</li>
-        <li>All threads run concurrently; only 4 run in parallel at once.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>✅ Key Takeaways</h2>
-      <ul>
-        <li>Threads let you split heavy work &amp; utilize multiple CPU cores.</li>
-        <li>OS scheduler time-slices threads—creates concurrency even on 1 core.</li>
-        <li>True parallelism needs ≥ 2 cores and multiple threads.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Ano ang thread? Isang daloy ng execution · Taglish lesson</p><h1>Ano ang thread? Isang daloy ng execution</h1><p>Isipin ang process bilang workspace, at thread bilang isang gumagawa sa loob nito. May sariling execution state ang bawat isa.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Ready, running, waiting</h2><p>Ready ang thread kapag naghihintay ng CPU slot; running kapag naka-schedule; waiting kapag may hinihintay na I/O o event. May sarili itong registers, program counter, at stack. Teaching model lang ang “one instruction at a time”; mas komplikado ang modern CPU execution.</p><p>Concurrency ang pag-usad ng maraming gawain sa overlapping period. Parallelism ang aktuwal na sabay na execution sa available hardware contexts. Kahit isang core, puwedeng concurrent sa pamamagitan ng switching.</p></section><section class="tl-card"><h2>Shared process, hindi shared lahat ng JS variable</h2><p>Threads sa isang process ay may shared address space, pero magkahiwalay ang ordinary JS heaps ng Node workers. Explicit shared buffers ang paraan para mag-share ng bytes. Processes naman ay karaniwang may magkahiwalay na address space at gumagamit ng IPC.</p><p>Sa four logical CPUs at seven busy threads, illustrative average lang ang 4/7 o 57% kung pantay ang scheduling. Hindi ito garantiya; may priorities, ibang apps, quotas, at SMT. Mas mahalaga ang actual measurement kaysa magandang formula lang.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

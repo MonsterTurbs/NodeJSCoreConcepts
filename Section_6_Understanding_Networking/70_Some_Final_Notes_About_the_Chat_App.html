@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Chat App Study Notes</title>
+  <title>Chat checkpoint: demo hanggang service</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -29,42 +29,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <!-- Card 1 -->
-  <div class="card">
-    <h2><span class="emoji">🚀</span> Endless Improvements</h2>
-    <p>You can keep adding features to your chat app forever—user names, file sharing, reactions, and more!</p>
-  </div>
-
-  <!-- Card 2 -->
-  <div class="card">
-    <h2><span class="emoji">🔒</span> Security Risks</h2>
-    <p>All messages travel “plain” over TCP. On a shared network anyone can sniff packets (e.g. with Wireshark) and read your chat. Always encrypt sensitive data! 🌐🔑</p>
-  </div>
-
-  <!-- Card 3 -->
-  <div class="card">
-    <h2><span class="emoji">👤</span> Authentication Needed</h2>
-    <p>Right now anyone can pretend to be any user ID. In real apps you must verify users (e.g. via tokens or passwords) and reject malformed messages.</p>
-  </div>
-
-  <!-- Card 4 -->
-  <div class="card">
-    <h2><span class="emoji">📚</span> Layers of Networking</h2>
-    <p>Your chat protocol sits at the top “Application” layer.  In more detailed models you also have:</p>
-    <ul>
-      <li><strong>Presentation</strong>: how data is formatted (e.g. headers, encryption)</li>
-      <li><strong>Session</strong>: user identity & connection management</li>
-    </ul>
-  </div>
-
-  <!-- Card 5 -->
-  <div class="card">
-    <h2><span class="emoji">☁️</span> Deployment Next!</h2>
-    <p>Up next: deploy your TCP server on a public machine (AWS, DigitalOcean, etc.).  Clients anywhere can connect, but remember to secure your app before going live! 🌍</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Chat limitations · Taglish lesson</p><h1>Chat checkpoint: demo hanggang service</h1><p>May working conversation na; bago features, balikan ang correctness at access rules.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Plain TCP is not encrypted. Observer with suitable path access may read it, pero hindi literal bawat Wi-Fi user sees all traffic. TLS needs proper certificates/verification. It does not decide room permissions.</p><p>Display ids are not authentication. Validate bounded messages, enforce server permissions/session lifetime, bound queues, redact logs, at safely render terminal controls. OSI presentation/session are concepts, hindi required separate classes.</p><p>Add named users, rooms, reconnect, at history one at a time. Reconnect can repeat messages; ids/idempotency help. Isang send does not automatically mean one displayed message forever.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

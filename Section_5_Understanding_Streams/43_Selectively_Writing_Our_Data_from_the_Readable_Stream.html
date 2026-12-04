@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>📝 Study Notes – Filtering Even Numbers from a Large File</title>
+  <title>Even-number filter: chunk ay hindi record</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -62,123 +62,17 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Filtering Even Numbers from a Huge File</h1>
-  <div class="container">
-
-    <!-- Card 1: Context & Goal -->
-    <div class="card">
-      <h2>🔍 Context & Goal</h2>
-      <ul>
-        <li><span class="emoji">📚</span>We have a very large file (“<code>textGigantic.txt</code>”) containing one billion numbers, each separated by two spaces.</li>
-        <li><span class="emoji">🎯</span>Our goal: <strong>read the file chunk by chunk</strong> and <strong>write only even numbers</strong> to a new “<code>dest.txt</code>” file.</li>
-        <li><span class="emoji">💾</span>We must avoid loading the entire file into memory—use <strong>Readable Streams</strong> with <code>pause()</code> and <code>resume()</code> to handle backpressure.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Reading Chunks Safely -->
-    <div class="card">
-      <h2>📥 Read Chunks Safely</h2>
-      <ul>
-        <li><span class="emoji">📂</span>Open the huge file with padding to avoid VS Code crashing:  
-          <pre><code>cat textGigantic.txt</code>  
-          prints chunks to terminal without loading all into memory.</li>
-        <li><span class="emoji">⚠️</span>Opening in an editor crashes because it tries to load the full 10 GB into RAM.</li>
-        <li><span class="emoji">🔀</span>Solution: use a <code>fs.createReadStream('textGigantic.txt')</code> to read small chunks (e.g. 64 KB each) and process one chunk at a time.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Splitting Each Chunk into Numbers -->
-    <div class="card">
-      <h2>✂️ Splitting Chunks into Number Strings</h2>
-      <ul>
-        <li><span class="emoji">🔤</span>Each chunk is a <code>Buffer</code> (bytes). Convert it into a string:  
-          <pre><code>const text = chunk.toString('utf8');</code></pre>
-        </li>
-        <li><span class="emoji">🧩</span>Numbers are separated by <strong>two spaces</strong> (“  ”). So split on “  ”:  
-          <pre><code>let parts = text.split('  ');</code></pre>
-        </li>
-        <li><span class="emoji">❗</span>Because a chunk may cut a number in half, the first and last entry in <code>parts</code> can be incomplete. We’ll fix those later.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Fixing Incomplete Edges -->
-    <div class="card">
-      <h2>🔧 Fixing First & Last Partial Numbers</h2>
-      <ul>
-        <li><span class="emoji">⏪</span><strong>First element fix:</strong>  
-          <ul>
-            <li>If <code>parts[0]</code> is not a complete number (because chunk started midway), skip it or append it to the previous chunk’s leftover.</li>
-            <li>Store the incomplete tail from the previous chunk in a variable (e.g. <code>leftover</code>), then do:  
-              <pre><code>parts[0] = leftover + parts[0];</code></pre>
-            </li>
-          </ul>
-        </li>
-        <li><span class="emoji">⏩</span><strong>Last element fix:</strong>  
-          <ul>
-            <li>If the last entry <code>parts[parts.length – 1]</code> is partial, store it in <code>leftover</code> for the next chunk (don’t process it yet).</li>
-            <li>Trim <code>parts</code> so it excludes the last partial entry until it’s completed by the next chunk.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🔄</span>By passing the leftover between chunks, each split number will be complete before checking if it’s even.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Checking Evenness & Writing Out -->
-    <div class="card">
-      <h2>🔢 Check Even & Write</h2>
-      <ul>
-        <li><span class="emoji">➗</span>Convert each string to a number:  
-          <pre><code>const num = Number(parts[i]);</code></pre>
-        </li>
-        <li><span class="emoji">✔️</span>Check if even:  
-          <pre><code>if (num % 2 === 0) {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Streaming filter · Taglish lesson</p><h1>Even-number filter: chunk ay hindi record</h1><p>Puwedeng hati ang isang number sa dalawang reads. Parser ang mag-aassemble, hindi tayo manghuhula sa chunk.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Carry incomplete tail, prepend sa next decoded text, then split complete tokens. Reject malformed/empty tokens deliberately—Number(empty string) becomes zero. Check grammar, precision, at separators. Source outline has missing setup/closures at counts depend on intended input range.</p><p>pause stops future delivery, hindi current for-loop sa data callback. Async listener is not awaited automatically, kaya puwedeng patuloy ang writes after false. Resumable loop o generator/pipeline ang mas malinaw; complete corrected filter is in lesson 45.</p><p>Source cat block contains explanatory prose; first command line lang ang shell command. Huge terminal dump can overload scrollback. Use small preview at explicit handle ownership/error strategy, hindi giant file para makita ang bug.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>cat textGigantic.txt</code>  
+          prints chunks to terminal without loading all into memory.</pre></div><h3>Fragment 2</h3><div><code>fs.createReadStream('textGigantic.txt')</code></div><h3>Fragment 3</h3><div><pre><code>const text = chunk.toString('utf8');</code></pre></div><h3>Fragment 4</h3><div><pre><code>let parts = text.split('  ');</code></pre></div><h3>Fragment 5</h3><div><pre><code>parts[0] = leftover + parts[0];</code></pre></div><h3>Fragment 6</h3><div><pre><code>const num = Number(parts[i]);</code></pre></div><h3>Fragment 7</h3><div><pre><code>if (num % 2 === 0) {
   writeStream.write(num + '  ');
-}</code></pre>
-          <ul>
-            <li>“  ” (two spaces) keeps the same separator format in <code>dest.txt</code>.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🖊️</span>Only call <code>writeStream.write()</code> for evens; discard odd numbers.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Handling Backpressure -->
-    <div class="card">
-      <h2>🚦 Handling Backpressure</h2>
-      <ul>
-        <li><span class="emoji">🐏</span>If <code>writeStream.write(...) </code> returns <code>false</code>, it means the writable buffer is full:</li>
-          <pre><code>if (!writeStream.write(data)) {
-  readStream.pause();
-}</code></pre>
-        </li>
-        <li><span class="emoji">🔔</span>Listen for <code>'drain'</code> on <code>writeStream</code> to resume reading:</li>
-          <pre><code>writeStream.on('drain', () => {
-  readStream.resume();
-});</code></pre>
-        </li>
-        <li><span class="emoji">📉</span>This keeps memory stable (30–50 MB) even for a 10 GB file: the file is read/written in chunks without overfilling RAM.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Putting It All Together -->
-    <div class="card">
-      <h2>🤝 Full Implementation Outline</h2>
-      <ul>
-        <li><span class="emoji">1️⃣</span>Open file handles:<br>
-          <pre><code>const { open } = require('fs/promises');
-(async () => {
+}</code></pre></div><h3>Fragment 8</h3><div><pre><code>const { open } = require('fs/promises');
+(async () =&gt; {
   const readHandle  = await open('textGigantic.txt', 'r');
   const writeHandle = await open('dest.txt',       'w');
   const readStream  = readHandle.createReadStream();
-  const writeStream = writeHandle.createWriteStream();</code></pre>
-        </li>
-        <li><span class="emoji">2️⃣</span>Initialize leftover:<br>
-          <pre><code>let leftover = '';</code></pre>
-        </li>
-        <li><span class="emoji">3️⃣</span>On <code>'data'</code> event:
-          <pre><code>readStream.on('data', (chunk) => {
+  const writeStream = writeHandle.createWriteStream();</code></pre></div><h3>Fragment 9</h3><div><pre><code>let leftover = '';</code></pre></div><h3>Fragment 10</h3><div><pre><code>readStream.on('data', (chunk) =&gt; {
   // Convert buffer → string
   let text = leftover + chunk.toString('utf8');
   // Split by double-space
@@ -188,75 +82,30 @@
   // Process all complete parts
   for (let str of parts) {
     let num = Number(str);
-    if (!isNaN(num) && num % 2 === 0) {
+    if (!isNaN(num) &amp;&amp; num % 2 === 0) {
       if (!writeStream.write(num + '  ')) {
         readStream.pause(); // backpressure
       }
     }
   }
-});</code></pre>
-        </li>
-        <li><span class="emoji">4️⃣</span>On <code>'drain'</code> event:
-          <pre><code>writeStream.on('drain', () => {
-  readStream.resume();
-});</code></pre>
-        </li>
-        <li><span class="emoji">5️⃣</span>On <code>'end'</code> event:
-          <pre><code>readStream.on('end', () => {
+});</code></pre></div><h3>Fragment 11</h3><div><pre><code>readStream.on('end', () =&gt; {
   // Process remaining leftover if any
   if (leftover) {
     let num = Number(leftover);
-    if (!isNaN(num) && num % 2 === 0) {
+    if (!isNaN(num) &amp;&amp; num % 2 === 0) {
       writeStream.write(num.toString());
     }
   }
   writeStream.end(); // finish writing
-});</code></pre>
-        </li>
-        <li><span class="emoji">6️⃣</span>On <code>'finish'</code> event:
-          <pre><code>writeStream.on('finish', async () => {
+});</code></pre></div><h3>Fragment 12</h3><div><pre><code>if (!writeStream.write(data)) {
+  readStream.pause();
+}</code></pre></div><h3>Fragment 13</h3><div><pre><code>writeStream.on('drain', () =&gt; {
+  readStream.resume();
+});</code></pre></div><h3>Fragment 14</h3><div><pre><code>writeStream.on('drain', () =&gt; {
+  readStream.resume();
+});</code></pre></div><h3>Fragment 15</h3><div><pre><code>writeStream.on('finish', async () =&gt; {
   console.log('All even numbers written to dest.txt');
   await readHandle.close();
   await writeHandle.close();
-});</code></pre>
-        </li>
-        <li><span class="emoji">💡</span>Result: <code>dest.txt</code> contains exactly 500 million even numbers, each separated by two spaces.</li>
-      </ul>
-    </div>
-
-    <!-- Card 8: Why This Works & Benefits -->
-    <div class="card">
-      <h2>🎉 Why This Works & Benefits</h2>
-      <ul>
-        <li><span class="emoji">🌊</span><strong>Streamed I/O:</strong> We never load the full file—only small chunks into memory at a time.</li>
-        <li><span class="emoji">⚡</span><strong>Efficient Filtering:</strong> Splitting each chunk into numbers and checking <code>% 2</code> is fast and only writes half the numbers.</li>
-        <li><span class="emoji">🛡️</span><strong>Controlled Memory:</strong> Using <code>pause()</code> / <code>resume()</code> ensures memory stays ~30–50 MB, even for a 10 GB file.</li>
-        <li><span class="emoji">🚀</span><strong>Scalable:</strong> You can repeat this for hundreds of gigabytes or terabytes without overloading RAM.</li>
-      </ul>
-    </div>
-
-    <!-- Card 9: Key Takeaways -->
-    <div class="card">
-      <h2>✅ Key Takeaways</h2>
-      <ul>
-        <li><span class="emoji">🔄</span>Always handle partial data at chunk edges (<code>leftover</code> management).</li>
-        <li><span class="emoji">⚖️</span>Use <code>write()</code>’s return value and <code>'drain'</code> event to manage backpressure.</li>
-        <li><span class="emoji">🧹</span>Close file handles after streams finish to free resources.</li>
-        <li><span class="emoji">🎯</span>Processing large data in a streaming fashion keeps your application responsive and memory usage low.</li>
-      </ul>
-    </div>
-
-    <!-- Card 10: Next Steps -->
-    <div class="card">
-      <h2>➡️ Next Steps</h2>
-      <ul>
-        <li><span class="emoji">🔧</span>Try modifying the script to filter <em>prime numbers</em> instead of even numbers.</li>
-        <li><span class="emoji">📈</span>Benchmark performance: measure time and memory as file size grows.</li>
-        <li><span class="emoji">🚀</span>Use <code>pipeline()</code> (from <code>'stream'</code> module) for cleaner error handling in future stream tasks.</li>
-        <li><span class="emoji">💡</span>Apply similar techniques to network data, HTTP responses, or any large binary streams (images, video).</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+});</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>🚀 Your First Node.js Web Server – Beginner Notes</title>
+  <title>Serve HTML: known route, known file</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -49,82 +49,15 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🚀 Your First Node.js Web Server – Beginner Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🌐 What Is a Web Server?</h2>
-      <ul>
-        <li><span class="emoji">💡</span>A <strong>server</strong> can serve any protocol (TCP chat, HTTP JSON, etc.).</li>
-        <li><span class="emoji">🖥️</span>A <strong>web server</strong> specifically serves <strong>HTML, CSS, JS</strong> to browsers.</li>
-        <li><span class="emoji">📱</span>Browsers understand HTML + web APIs—no extra install needed!</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📦 Project Setup</h2>
-      <ul>
-        <li><span class="emoji">📁</span>Create folder <code>simple-web</code> and inside it <code>server.js</code> and a subfolder <code>public</code>.</li>
-        <li><span class="emoji">🛠️</span>In <code>public/index.html</code> put basic HTML:
-          <pre>&lt;!DOCTYPE html&gt;
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Static HTML serving · Taglish lesson</p><h1>Serve HTML: known route, known file</h1><p>Server returns bytes, browser interprets HTML at follows resource URLs. Start sa fixed public root page.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Complete missing imports/ellipsis scaffolding at catch async failures. req.url includes query, kaya exact slash equality misses /?x=1. Parse against fixed trusted base at route by pathname. Malformed input needs handling.</p><p>Relative disk paths depend on cwd; use known app root. Before headers, file errors can return safe 404/500; after started response, abort appropriately instead of new JSON headers. Plain pipe needs errors/abort cleanup at clear handle ownership.</p><p>Respect HEAD at correct content type. Never map arbitrary URL straight to project filesystem without containment/symlink policy. Explicit loopback at Network inspection muna para may concrete result.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>&lt;!DOCTYPE html&gt;
 &lt;html&gt;&lt;head&gt;&lt;title&gt;Hello&lt;/title&gt;&lt;/head&gt;
 &lt;body&gt;&lt;h1&gt;Hi from Node.js!&lt;/h1&gt;&lt;/body&gt;
-&lt;/html&gt;</pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🖥️ Writing <code>server.js</code></h2>
-      <ul>
-        <li><span class="emoji">📦</span>Import modules:
-          <code>const http = require('http');</code><br>
-          <code>const fs = require('fs').promises;</code>
-        </li>
-        <li><span class="emoji">🎧</span>Create server and listen:
-          <pre>const server = http.createServer(async (req, res) =&gt; {
+&lt;/html&gt;</pre></div><h3>Fragment 2</h3><div><pre>const server = http.createServer(async (req, res) =&gt; {
   // handle requests...
 });
-server.listen(9000, () =&gt; console.log('Running at http://localhost:9000'));</pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔀 Routing “/”</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>Detect root URL and GET method:
-          <pre>if (req.method==='GET' &amp;&amp; req.url==='/' ) { … }</pre>
-        </li>
-        <li><span class="emoji">📄</span>For "/", serve your HTML file.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📑 Serving HTML with Streams</h2>
-      <ul>
-        <li><span class="emoji">⚙️</span>Set response header: <code>res.setHeader('Content-Type','text/html')</code></li>
-        <li><span class="emoji">📂</span>Read &amp; stream file:
-          <pre>const fh = await fs.open('./public/index.html');
+server.listen(9000, () =&gt; console.log('Running at http://localhost:9000'));</pre></div><h3>Fragment 3</h3><div><pre>if (req.method==='GET' &amp;&amp; req.url==='/' ) { … }</pre></div><h3>Fragment 4</h3><div><code>const http = require('http');</code></div><h3>Fragment 5</h3><div><code>const fs = require('fs').promises;</code></div><h3>Fragment 6</h3><div><code>res.setHeader('Content-Type','text/html')</code></div><h3>Fragment 7</h3><div><pre>const fh = await fs.open('./public/index.html');
 const rs = fh.createReadStream();
-rs.pipe(res);</pre>
-        </li>
-        <li><span class="emoji">🚀</span>Efficient: streams send file in small chunks, not whole memory.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔄 Recap</h2>
-      <ul>
-        <li><span class="emoji">1️⃣</span>Create HTTP server with <code>http.createServer</code>.</li>
-        <li><span class="emoji">2️⃣</span>Listen on port 9000.</li>
-        <li><span class="emoji">3️⃣</span>Route GET "/" → set header → pipe HTML file to response.</li>
-        <li><span class="emoji">🎉</span>Open <code>http://localhost:9000</code> in browser to see your page!</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+rs.pipe(res);</pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

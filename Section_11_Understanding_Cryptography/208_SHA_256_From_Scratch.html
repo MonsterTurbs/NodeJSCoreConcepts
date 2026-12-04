@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Beginner-Friendly SHA-256 Deep Dive 🛠️</title>
+  <title>SHA-256 from scratch: pang-intindi ng math</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -33,59 +33,10 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🔍</span>SHA-256 From Scratch?</h2>
-    <p>This video walks through a pure-JavaScript implementation of SHA-256. It’s ~100 lines of code—no magic, just simple math you could trace on paper! 📝</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">✨</span>The “Magic” of Random</h2>
-    <p>The only part that feels like magic is <code>crypto.randomBytes()</code>—OpenSSL gathering true randomness from your hardware. Everything else is clear math. 🔮</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔄</span>Rotate-Right Helper</h2>
-    <p>SHA-256 uses 32-bit words and needs to rotate bits right. A helper does:</p>
-    <pre>
-function rotR (x, n) {
-  return (x >>> n) | (x << (32 - n));
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · SHA-256 from scratch · Taglish lesson</p><h1>SHA-256 from scratch: pang-intindi ng math</h1><p>Learning exercise ang custom implementation. Para sa real application, established crypto API ang gamitin.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Padding at words</h2><p>SHA-256 processes 512-bit blocks. Append a one bit (0x80 for byte-aligned input), zero padding, at original bit length encoded in the final 64 bits. Boundary cases gaya ng 55, 56, 63, at 64 bytes are important tests.</p><p>Parse big-endian 32-bit words, expand 16 words to 64, then apply 64 compression rounds. Initial state/constants derive from specified fractional parts of prime roots; fixed constants sila, hindi fresh random values bawat hash.</p></section><section class="tl-card"><h2>JavaScript details</h2><p>Bitwise operators use 32-bit representations; logical versus arithmetic shifts matter. Ensure modulo-2^32 additions at unsigned output formatting. Rotate helper is one piece lang, hindi complete proof ng implementation.</p><p>Compare against known test vectors at node:crypto, including empty, Unicode bytes, multi-block input, at boundary lengths. One matching sample is not proof for all inputs. crypto.randomBytes is not part of SHA-256 hashing; secure random generation is separate at usually OS/provider-backed, hindi direct hardware magic claim.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre>function rotR (x, n) {
+  return (x &gt;&gt;&gt; n) | (x &lt;&lt; (32 - n));
 }
-    </pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📏</span>Padding to 512-bit Blocks</h2>
-    <p>SHA-256 works on 512-bit (64-byte) chunks. If your message isn’t a multiple of 512 bits, you:</p>
-    <ol>
-      <li>Append <code>0x80</code> byte</li>
-      <li>Pad with zeros until you’re 64 bits shy of a multiple of 512</li>
-      <li>Append original message length in 64 bits</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📐</span>Constants from Math</h2>
-    <p>SHA-256 uses 64 fixed 32-bit “K” values (cube roots of primes) and 8 initial hash words (square roots of primes). These drive the mixing in each round.</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">⚙️</span>Main Compression Loop</h2>
-    <p>For each 512-bit block:</p>
-    <ul>
-      <li>Expand 16 words into 64</li>
-      <li>Repeat 64 rounds: mix current words with <code>K[i]</code>, rotate, xor, add</li>
-      <li>Update the 8 running hash values</li>
-    </ul>
-    <p>At the end, concatenate the 8 words → final 256-bit hash. 🔗</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">✅</span>Verify vs. Node Crypto</h2>
-    <p>At the end, the custom implementation’s output matches <code>crypto.createHash('sha256')</code> exactly—proof you’ve built it right! 🎉</p>
-  </div>
-
-</body>
+    </pre></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>crypto.createHash('sha256')</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

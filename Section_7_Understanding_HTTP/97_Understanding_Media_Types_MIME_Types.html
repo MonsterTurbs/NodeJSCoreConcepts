@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
-  <title>Understanding Media Types (MIME) – Study Notes</title>
+  <title>Content-Type: anong format ang laman?</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; }
     .card {
@@ -19,55 +19,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <!-- Card 1 -->
-  <div class="card">
-    <h2><span class="emoji">🗂️</span>What Are Media (MIME) Types?</h2>
-    <p>Just like your operating system uses file extensions (e.g. <code>.pdf</code>, <code>.jpg</code>) to know how to open files, HTTP uses the <code>Content-Type</code> header to tell the other end “how to read” the message body bits.</p>
-  </div>
-
-  <!-- Card 2 -->
-  <div class="card">
-    <h2><span class="emoji">⚙️</span>Media Type Format</h2>
-    <p>Every media type has this exact format:</p>
-    <pre><code>type/subtype[; parameter=value]</code></pre>
-    <ul>
-      <li><strong>type</strong>: general category (e.g. <code>text</code>, <code>image</code>, <code>application</code>)</li>
-      <li><strong>subtype</strong>: specific format (e.g. <code>css</code>, <code>png</code>, <code>json</code>)</li>
-      <li><strong>parameter</strong> (optional): extra info like charset (<code>;charset=utf-8</code>)</li>
-    </ul>
-  </div>
-
-  <!-- Card 3 -->
-  <div class="card">
-    <h2><span class="emoji">📚</span>Discrete vs. Multipart</h2>
-    <p>Media types belong to two classes:</p>
-    <ul>
-      <li><strong>Discrete</strong> – a single file, e.g. <code>text/css</code> or <code>image/jpeg</code></li>
-      <li><strong>Multipart</strong> – multiple parts in one message, e.g. <code>multipart/form-data; boundary=…</code> for file uploads</li>
-    </ul>
-  </div>
-
-  <!-- Card 4 -->
-  <div class="card">
-    <h2><span class="emoji">🔍</span>Finding the Right Type</h2>
-    <p>Go to the IANA registry to see official media types:</p>
-    <p><a href="https://www.iana.org/assignments/media-types/media-types.xhtml" target="_blank">iana.org/media-types</a></p>
-    <p>Search for your subtype. For example:</p>
-    <ul>
-      <li><code>image/png</code> for PNG images</li>
-      <li><code>text/javascript</code> <em>(preferred)</em> for JS files</li>
-      <li><code>application/json</code> for JSON data</li>
-    </ul>
-  </div>
-
-  <!-- Card 5 -->
-  <div class="card">
-    <h2><span class="emoji">📦</span>Example: File Upload (Multipart)</h2>
-    <p>Sending two items (a text and a file) in one request:</p>
-    <pre><code>Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryXYZ
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Media types · Taglish lesson</p><h1>Content-Type: anong format ang laman?</h1><p>Client/server need shared interpretation. Declaration ang media type, hindi proof ng actual safe contents.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Common types include text/html, text/css, text/javascript, image/png, application/json. Parameters differ by type. Content-Encoding gaya ng gzip is separate transformation. Extension at magic bytes are clues, hindi complete validation/malware check.</p><p>Multipart source is sketch; actual bytes need CRLF, blank lines, at matching boundary. Use maintained streaming parser with file/field/count/size bounds, hindi arbitrary text split ng binary chunks.</p><p>Return intended type at consider nosniff for browser behavior. Untrusted uploads need suitable authorization, content-disposition, at origin policy. Knowing MIME does not grant permission to execute uploaded scripts.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>type/subtype[; parameter=value]</code></pre></div><h3>Fragment 2</h3><div><pre><code>Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryXYZ
 
 ------WebKitFormBoundaryXYZ
 Content-Disposition: form-data; name="username"
@@ -79,14 +33,5 @@ Content-Type: image/png
 
 (binary data…)
 ------WebKitFormBoundaryXYZ--
-</code></pre>
-  </div>
-
-  <!-- Card 6 -->
-  <div class="card">
-    <h2><span class="emoji">🔒</span>Bonus: Magic Numbers</h2>
-    <p>Some servers check file “magic numbers” (first bytes) to verify type, e.g. PNG files start with <code>89 50 4E 47</code>. This guards against wrong extensions.</p>
-  </div>
-
-</body>
+</code></pre></div><h3>Fragment 3</h3><div><code>multipart/form-data; boundary=…</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

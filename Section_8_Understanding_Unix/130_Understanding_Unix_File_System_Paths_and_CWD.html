@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🐾 Beginner Notes: Unix Paths &amp; CWD</title>
+  <title>CWD versus module folder: nasaan ang file?</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -56,95 +56,14 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🗺️ Unix Paths &amp; Current Directory</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2><span class="emoji">🌳</span>Filesystem Tree</h2>
-      <p>
-        • Everything lives under the <code>/</code> (root) folder.<br/>
-        • Subfolders and files form a tree: <code>/home/user/docs/file.txt</code><br/>
-        • <code>ls /</code> shows top-level folders like <code>bin</code>, <code>etc</code>, <code>home</code>.
-      </p>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2><span class="emoji">🚪</span>Slash “/” = Separator &amp; Root</h2>
-      <ul>
-        <li><strong>Separator:</strong> Use <code>/</code> between folders: <code>foo/bar/baz</code></li>
-        <li><strong>Root path:</strong> Leading <code>/</code> means start from the top: <code>/usr/bin</code></li>
-      </ul>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2><span class="emoji">📍</span>Dot &amp; Dot-Dot</h2>
-      <ul>
-        <li><code>.</code> = current directory</li>
-        <li><code>..</code> = parent directory</li>
-        <li>Example: <code>cd ../sibling-folder</code> moves up, then into <code>sibling-folder</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2><span class="emoji">🛣️</span>Absolute vs. Relative Paths</h2>
-      <ul>
-        <li><strong>Absolute:</strong> Always starts with <code>/</code>. E.g. <code>/home/user/file.txt</code>.</li>
-        <li><strong>Relative:</strong> Depends on where you are. E.g. <code>./file.txt</code> or <code>subdir/file.txt</code>.</li>
-        <li>Absolute works anywhere; relative only works if you’re in the right folder.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2><span class="emoji">🔎</span>Current Working Directory</h2>
-      <p>
-        • Your “current folder” where commands run.<br/>
-        • Get it in shell: <code>pwd</code><br/>
-        • In Node.js: <code>console.log(process.cwd())</code><br/>
-        • Child processes inherit parent’s cwd by default.
-      </p>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2><span class="emoji">💻</span>Why FS &amp; Require Differ</h2>
-      <p>
-        • <code>require('./file.js')</code> resolves relative to the file’s own folder.<br/>
-        • <code>fs.readFileSync('./text.txt')</code> resolves relative to <strong>cwd</strong>!<br/>
-        • Mistake: If you run <code>node path/folder/app.js</code> from project root, FS looks for <code>./text.txt</code> in root, not in <code>path/folder</code>.
-      </p>
-    </div>
-
-    <!-- Card 7 -->
-    <div class="card">
-      <h2><span class="emoji">🛠️</span>Fix with __dirname &amp; path.join</h2>
-      <pre><code>const path = require('path');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · CWD versus module directory · Taglish lesson</p><h1>CWD versus module folder: nasaan ang file?</h1><p>Relative fs paths use process.cwd. Relative CommonJS require resolves from the requiring module. Madalas dito nanggagaling ang missing-file surprise.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Hindi binabago ng script path ang working directory. __dirname is CommonJS module location; may URL-based equivalents sa ESM ayon sa supported runtime. Absolute path removes cwd ambiguity pero hindi guarantee ng existence o permission.</p><p>path.join normalizes path strings, hindi security containment o symlink check. Magkaiba ang Windows at WSL path syntax. Child cwd option controls the child starting folder.</p><p>Mag-inspect ng actual cwd at module location, saka pumili ng explicit project/data root. Mas madaling i-debug kaysa umasa sa kung saang folder naiwan ang terminal.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const path = require('path');
 const fs   = require('fs');
 
 // __dirname is the folder where this file lives
 const txtPath = path.join(__dirname, 'text.txt');
 const contents = fs.readFileSync(txtPath, 'utf8');
 console.log(contents);
-</code></pre>
-      <p>This builds an <strong>absolute</strong> path, so it works from anywhere.</p>
-    </div>
-
-    <!-- Card 8 -->
-    <div class="card">
-      <h2><span class="emoji">🚀</span>Key Takeaways</h2>
-      <ul>
-        <li>Understand <code>/</code>, <code>.</code>, <code>..</code>, absolute vs relative.</li>
-        <li>Current working directory (<code>pwd</code> / <code>process.cwd()</code>) affects FS calls.</li>
-        <li>Use <code>__dirname</code> + <code>path.join</code> for file-relative operations in Node.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+</code></pre></div><h3>Fragment 2</h3><div><code>console.log(process.cwd())</code></div><h3>Fragment 3</h3><div><code>fs.readFileSync('./text.txt')</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

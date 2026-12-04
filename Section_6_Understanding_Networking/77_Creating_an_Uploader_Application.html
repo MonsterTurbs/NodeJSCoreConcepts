@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Uploader App – Beginner-Friendly Study Notes</title>
+  <title>Uploader setup: sino ang may-ari ng resource?</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -26,80 +26,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">📁</span>Project Setup</h2>
-    <ul>
-      <li>Create folder <code>uploader/</code> inside your networking project</li>
-      <li>Inside, make two files:
-        <ul>
-          <li><code>server.js</code> (the upload server)</li>
-          <li><code>client.js</code> (reads & sends a file)</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🖥️</span>server.js: Listen for Uploads</h2>
-    <ul>
-      <li>Import modules:
-        <code>const net = require('net')</code>,
-        <code>const fs = require('fs/promises')</code>
-      </li>
-      <li>Create TCP server:
-        <pre>const server = net.createServer(socket =&gt; { … })</pre>
-      </li>
-      <li>On client <code>connection</code>:
-        <ul>
-          <li>Open a writeable file in <code>uploader/storage/</code>, e.g. <code>test.txt</code></li>
-          <li>Create a writable stream from the file handle</li>
-          <li>When socket emits <code>data</code>, write those bytes to the file stream</li>
-          <li>On socket <code>end</code>, close file and socket</li>
-        </ul>
-      </li>
-      <li>Start listening:
-        <pre>server.listen(5050, '::', () =&gt; {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Basic uploader flow · Taglish lesson</p><h1>Uploader setup: sino ang may-ari ng resource?</h1><p>One input file sa client, one controlled output sa server. Connection at file lifetime are separate concerns.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Ellipses mean incomplete fragments. Use consistent module syntax at async wrapper. Source :: listener can expose interfaces/dual stack; start loopback intentionally. Create storage deliberately with collision/overwrite policy.</p><p>Async connection callback is not awaited by EventEmitter. Initialize destination once before flowing at catch setup error. Reader end should end writer, then await successful completion, hindi close agad habang may pending bytes.</p><p>Reset can leave partial file. Validate expected length/content at send explicit success; client local write finish is not server save. Compare actual original/output bytes after acknowledgement. Define duplicate filename policy bago dynamic metadata.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>const server = net.createServer(socket =&gt; { … })</pre></div><h3>Fragment 2</h3><div><pre>server.listen(5050, '::', () =&gt; {
   console.log('Uploader server on [::]:5050');
-});</pre>
-      </li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📤</span>client.js: Send a File</h2>
-    <ul>
-      <li>Import <code>net</code> and <code>fs/promises</code></li>
-      <li>Create TCP connection to <code>::1</code> on port <code>5050</code>:
-        <pre>const socket = net.createConnection({ host:'::1', port:5050 }, async() =&gt; { … })</pre>
-      </li>
-      <li>Inside callback:
-        <ul>
-          <li>Open your source file (e.g. <code>text.txt</code>) for reading</li>
-          <li>Create a readable stream from the file handle</li>
-          <li>On stream <code>data</code>, <code>socket.write(data)</code></li>
-          <li>On stream <code>end</code>, <code>socket.end()</code> to close connection</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">✅</span>Test &amp; Verify</h2>
-    <ul>
-      <li>Run server: <code>node server.js</code></li>
-      <li>Run client: <code>node client.js</code></li>
-      <li>Check <code>uploader/storage/test.txt</code>—it matches original file byte-for-byte</li>
-      <li>Server logs connection start/end</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">⚠️</span>Next Up: Backpressure</h2>
-    <p>So far we read &amp; write freely. <strong>Backpressure</strong> (flow control) is needed for large files—covered next!</p>
-  </div>
-
-</body>
+});</pre></div><h3>Fragment 3</h3><div><pre>const socket = net.createConnection({ host:'::1', port:5050 }, async() =&gt; { … })</pre></div><h3>Fragment 4</h3><div><code>const net = require('net')</code></div><h3>Fragment 5</h3><div><code>const fs = require('fs/promises')</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

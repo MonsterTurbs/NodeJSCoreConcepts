@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🎬 Get Video Assets – Study Notes</title>
+  <title>Video assets: authorize bago open</title>
   <style>
     body {
       margin: 0; padding: 20px;
@@ -54,48 +54,16 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🎬 Get Video Assets – Study Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>1️⃣ Purpose</h2>
-      <p>Serve video-related files (thumbnail, original video, audio, resized) via one route:</p>
-      <p><code>GET /api/videos/assets?videoId=&lt;id&gt;&amp;type=&lt;kind&gt;</code> 📁</p>
-    </div>
-
-    <div class="card">
-      <h2>2️⃣ Read Request Params 📥</h2>
-      <pre><code>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Video assets · Taglish lesson</p><h1>Video assets: authorize bago open</h1><p>Asset selector ay allowlist, hindi raw filesystem path. Record ownership muna bago anumang stream.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Normalize id type at schema: source mixes numeric/string id at videoId. Derive paths from trusted record at allowed asset type; validate resized dimensions. FileHandle.stat() ang correct method, hindi stats().</p><p>MIME must match actual representation; hindi lahat ng originals ay video/mp4. Content-Disposition needs safe encoding. Respect HEAD/body rules at abort cleanup. Klaruhin kung stream autoClose o caller ang owner ng handle para iwas double close.</p><p>Range requests need additional implementation kung kailangan ang seeking. Test missing/unauthorized asset at interrupted response, hindi playback happy path lang.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>
 const videoId = req.params.get('videoId');
 const type    = req.params.get('type');
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>3️⃣ Load DB &amp; Find Video 🔍</h2>
-      <pre><code>
+      </code></pre></div><h3>Fragment 2</h3><div><pre><code>
 db.update();
-const video = db.videos.find(v => v.id === videoId);
+const video = db.videos.find(v =&gt; v.id === videoId);
 if (!video) return handleError(404, 'Video not found');
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>4️⃣ Pick File &amp; MIME Type 🎞️</h2>
-      <p>Use a <code>switch(type)</code>:</p>
-      <ul>
-        <li><strong>thumbnail:</strong> <code>storage/&lt;videoId&gt;/thumbnail.jpg</code>, <code>image/jpeg</code></li>
-        <li><strong>original:</strong> <code>storage/&lt;videoId&gt;/original.&lt;ext&gt;</code>, <code>video/mp4</code></li>
-        <li><strong>audio:</strong>    <code>storage/&lt;videoId&gt;/audio.aac</code>,   <code>audio/aac</code></li>
-        <li><strong>resize:</strong>   <code>storage/&lt;videoId&gt;/&lt;width&gt;x&lt;height&gt;.&lt;ext&gt;</code>, <code>video/mp4</code></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>5️⃣ Set Headers &amp; Stream 📡</h2>
-      <pre><code>
+      </code></pre></div><h3>Fragment 3</h3><div><pre><code>
 const stats = await file.stats();            // get file size
 res.setHeader('Content-Type', mimeType);
 res.setHeader('Content-Length', stats.size);
@@ -108,41 +76,5 @@ await pipeline(
   res
 );
 file.close();                                // free system resources
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>6️⃣ Error &amp; Edge Cases 🚨</h2>
-      <ul>
-        <li>Wrap <code>await pipeline</code> in <code>try/catch</code> to avoid crashes on client cancel</li>
-        <li>Validate <code>type</code> &amp; handle missing files</li>
-        <li>Always <code>file.close()</code> to prevent resource leaks</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>7️⃣ Testing 🔧</h2>
-      <ol>
-        <li>Visit <code>/api/videos/assets?videoId=&lt;id&gt;&amp;type=thumbnail</code> → see image</li>
-        <li>Type=original → triggers video download</li>
-        <li>Type=audio → download .aac</li>
-        <li>Type=resize → download resized video</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>✅ Summary</h2>
-      <p>One smart route serves multiple file-types. Key steps:</p>
-      <ul>
-        <li>Read &amp; validate query params</li>
-        <li>Lookup video in DB</li>
-        <li>Locate correct file &amp; MIME</li>
-        <li>Set <code>Content-Type</code>, <code>Content-Length</code>, <code>Content-Disposition</code></li>
-        <li>Stream via <code>pipeline()</code> &amp; close file</li>
-      </ul>
-      <p>🎉 You're all set to serve any video asset!</p>
-    </div>
-
-  </div>
-</body>
+      </code></pre></div><h3>Fragment 4</h3><div><code>GET /api/videos/assets?videoId=&lt;id&gt;&amp;type=&lt;kind&gt;</code></div><h3>Fragment 5</h3><div><code>/api/videos/assets?videoId=&lt;id&gt;&amp;type=thumbnail</code></div><h3>Fragment 6</h3><div><code>storage/&lt;videoId&gt;/thumbnail.jpg</code></div><h3>Fragment 7</h3><div><code>storage/&lt;videoId&gt;/original.&lt;ext&gt;</code></div><h3>Fragment 8</h3><div><code>storage/&lt;videoId&gt;/audio.aac</code></div><h3>Fragment 9</h3><div><code>storage/&lt;videoId&gt;/&lt;width&gt;x&lt;height&gt;.&lt;ext&gt;</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

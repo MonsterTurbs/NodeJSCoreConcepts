@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Digital Certificates 🎟️</title>
+  <title>Certificates: public key na may identity binding</title>
   <style>
     body {
       background-color: #f0f4f8;
@@ -40,23 +40,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🎟️</span>Digital Certificates</h2>
-    <p><span class="emoji">📝</span><strong>What it is:</strong>  
-      A digital ID card that proves a website or person is who they say they are.</p>
-    <p><span class="emoji">🔐</span><strong>Why use it:</strong>  
-      Ensures secure connections (HTTPS) and trust between browsers and servers.</p>
-    <p><span class="emoji">🎯</span><strong>Key points:</strong></p>
-    <ul>
-      <li><span class="emoji">🏛️</span>Issued by Certificate Authorities (CAs)</li>
-      <li><span class="emoji">🔎</span>Contains public key, owner info, and expiration date</li>
-      <li><span class="emoji">✔️</span>Browser checks CA signature before trusting</li>
-    </ul>
-    <p><span class="emoji">📅</span>This lecture is part of the second module release (May–July). Title and timing may update before final publication.</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Certificates · Taglish lesson</p><h1>Certificates: public key na may identity binding</h1><p>Parang signed credential, pero kailangan pa ring suriin ang issuer, scope, at validity.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Unahin ang context</h2><p><strong>Status ng source:</strong> preview/announcement lang ang original page, wala pang buong lecture. Ang orientation sa ibaba ay dagdag na study note; hindi ito transcript ng unreleased video. Walang confirmed release date sa local source, kaya hindi natin ituturing na bagong schedule ang lumang May–July announcement.</p></section><section class="tl-card"><h2>Maikling Taglish orientation</h2><p>Certificates contain a public key at identity information, validity period, issuer, at constraints. Client builds a chain to a configured trust anchor at checks hostname/SAN at relevant policy—not just one signature.</p><p>Domain validation does not prove every business claim on a site. Expiry, revocation policy, at private-key protection remain important. Certificate pinning adds deployment/rotation tradeoffs; hindi automatic kailangan sa lahat.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🛠️ Trying gzip, Brotli & Deflate – Study Notes</title>
+  <title>gzip, Brotli, deflate: benchmark sariling data</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f3f4f6; color:#333; }
     h1 { text-align:center; margin-bottom:1em; color:#1e3a8a; }
@@ -30,52 +30,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🛠️ Benchmarking gzip, Brotli & Deflate</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🔗 zlib & Brotli Dependencies</h2>
-      <ul>
-        <li>Node’s <code>zlib</code> module wraps two C‐libs: <code>zlib</code> (gzip/deflate) and <code>brotli</code> 💪</li>
-        <li>Use <code>zlib.createGzip()</code>, <code>zlib.createDeflate()</code> and <code>zlib.createBrotliCompress()</code> streams</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📑 Benchmark Script</h2>
-      <ul>
-        <li>Loop over a <code>files/</code> folder, compress each with <strong>gzip</strong>, <strong>deflate</strong> or <strong>Brotli</strong> 🔄</li>
-        <li>Measure time (via <code>performance.now()</code>) and ratio (<code>origSize ÷ newSize</code>) 📊</li>
-        <li>Play with options:  
-          <ul>
-            <li><code>level</code> / <code>quality</code> (1–9 or 0–11) → speed ↔ ratio ⚖️</li>
-            <li><code>windowBits</code> → memory/trade-off 🔍</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚖️ Results & Trade-Offs</h2>
-      <ul>
-        <li><strong>Repetitive data</strong> (AAAA…) → huge ratios (×1000+) but simple custom method could beat all ❕</li>
-        <li><strong>Unique data</strong> (ABCD…) → compressing can enlarge it → skip compression 🚫</li>
-        <li><strong>JSON/text</strong> often compresses (×4–5) in ms → worthwhile 👍</li>
-        <li><strong>Speed vs ratio:</strong> more CPU → better shrink, but costs time → pick balance for your app ⏱️</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>💡 Default Advice</h2>
-      <ul>
-        <li>For a simple web server: use <code>gzip</code> with default options (broad browser support) 🌐</li>
-        <li>For heavy traffic or large assets: benchmark your real data, tune <code>level</code>/<code>quality</code> and consider Brotli 💼</li>
-        <li>Always test on single-core basis to compare true CPU cost &amp; latency ⚙️</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · gzip, Brotli, deflate · Taglish lesson</p><h1>gzip, Brotli, deflate: benchmark sariling data</h1><p>May algorithms at streaming APIs ang Node. Dapat tugma ang encoder wrapper at decoder.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Magkaiba ang gzip, zlib-wrapped deflate, at raw deflate; pair correct decompressor. Algorithm-specific ang level/quality names at ranges, kaya huwag isang generic option lang sa lahat.</p><p>Measure encoded size, time, CPU, memory, at exact round trip. Include tiny, random, already-compressed, at realistic text inputs. Record Node/library version, machine, concurrency, at warmup/cache conditions.</p><p>Higher effort can save bytes pero hurt response latency. Precompress suitable immutable assets. Walang universal best o fixed fourfold savings—good result ang malinaw na measurement.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><code>zlib.createBrotliCompress()</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

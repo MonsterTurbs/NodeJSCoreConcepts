@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Installing NVM – Study Notes</title>
+  <title>nvm setup: huwag habulin ang lumang screenshot</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -34,27 +34,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">💻</span>How to Install nvm on Amazon Linux 2</h2>
-    <p>💡 <strong>nvm</strong> lets you install and switch Node.js versions easily.</p>
-    <p>Follow these steps:</p>
-    <ol>
-      <li>Install nvm script via <code>curl</code>:
-        <pre>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash</pre>
-      </li>
-      <li>Activate nvm in your shell:
-        <pre>. ~/.nvm/nvm.sh</pre>
-      </li>
-      <li>Install Node.js v16 (or any version you need):
-        <pre>nvm install 16</pre>
-      </li>
-    </ol>
-    <p>🔗 Script source: <a href="https://github.com/nvm-sh/nvm" target="_blank">github.com/nvm-sh/nvm</a></p>
-    <p>⚙️ <em>On Ubuntu:</em> You may need to <code>sudo apt install curl</code> first.</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Runtime installation reference · Taglish lesson</p><h1>nvm setup: huwag habulin ang lumang screenshot</h1><p>Historical ang installer v0.34.0 at Node 16 sa source. Supported runtime at official install instructions ang basehan.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Downloaded script piped to bash executes immediately. Review trusted source at match shell startup file. ~/.nvm/nvm.sh works only kung iyon ang actual install location. Hindi pareho ang nvm-sh at native Windows managers.</p><p>Check node/npm versions at executable lookup sa mismong shell. Service process may not read interactive profile, kaya explicit runtime path ang kailangan. Ubuntu apt commands are not universal for every Amazon Linux release.</p><p>Kung gumagana na ang supported setup, hindi kailangang reinstall para lang magmukhang video. Actual active version at reproducible startup ang useful evidence.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash</pre></div><h3>Fragment 2</h3><div><pre>. ~/.nvm/nvm.sh</pre></div><h3>Fragment 3</h3><div><pre>nvm install 16</pre></div></section><section class="tl-card"><h2>Official reference</h2><p><a href="https://github.com/nvm-sh/nvm">Buksan ang kaugnay na official documentation</a> para sa exact platform/version details.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>📝 Study Notes – Fixing Partial Numbers & Even Filter</title>
+  <title>Complete even filter: stable kahit saan hatiin</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -68,102 +68,31 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: Handling Partial Numbers & Even Filter</h1>
-  <div class="container">
-
-    <!-- Card 1: Quick Recap of Problem & Goal -->
-    <div class="card">
-      <h2>📋 Problem Recap & Goal</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>We read a large file of consecutive numbers (e.g., “0  1  2  …  999999”) using a Readable Stream.</li>
-        <li><span class="emoji">✂️</span>Numbers arrive in fixed‐size chunks (buffers). A multi‐digit number may be split across two chunks, leaving incomplete fragments.</li>
-        <li><span class="emoji">🎯</span>Objective: Extract only even numbers (or numbers divisible by 10, etc.) into a new file, handling any partial splits correctly and avoiding memory overuse.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Checking for Split Numbers -->
-    <div class="card">
-      <h2>🔍 Detecting Split Numbers</h2>
-      <ul>
-        <li><span class="emoji">❗</span>After splitting a chunk’s text on two spaces, the first and last array elements may be partial numbers.</li>
-        <li><span class="emoji">🔢</span>To detect a split at the end of <code>numbers</code> array:
-          <pre><code>let lastStr = numbers[numbers.length - 1];
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Correct streaming parser · Taglish lesson</p><h1>Complete even filter: stable kahit saan hatiin</h1><p>Record framing ang basehan, hindi kung next number ay previous plus one. Dito natin aalisin ang chunk-split bug.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Source completion check is unreliable at its tail logic can reorder/discard text. Empty token becomes zero, Number can lose precision, at pause does not stop callback loop. Preserved source is for review, hindi corrected recipe.</p><p>Added generator grammar: nonempty nonnegative decimal integers separated by exactly two spaces, optional complete final delimiter, empty input allowed. Leading zeros are preserved. BigInt keeps parity exact; 64-digit limit bounds leftover, habang source configuration bounds chunks.</p><p>Use separate fresh output at pipeline after generator definition. Demand controls yielded records at errors propagate. Failure can leave partial output; atomic publication needs temp/rename design. Compare exact records across awkward splits, hindi file size lang.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>let lastStr = numbers[numbers.length - 1];
 let prevStr = numbers[numbers.length - 2];
 if (Number(lastStr) !== Number(prevStr) + 1) {
-  // this means the last element is incomplete (split)</code></pre>
-        </li>
-        <li><span class="emoji">🔪</span>Use <code>pop()</code> to remove that incomplete tail and store it in <code>split</code> for the next chunk:
-          <pre><code>split = numbers.pop();</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Stitching First Element with Previous Split -->
-    <div class="card">
-      <h2>🔗 Stitching First Element</h2>
-      <ul>
-        <li><span class="emoji">🧵</span>On the next chunk, prepend <code>split</code> from previous chunk to its first element:
-          <pre><code>let firstStr = numbers[0];
+  // this means the last element is incomplete (split)</code></pre></div><h3>Fragment 2</h3><div><pre><code>split = numbers.pop();</code></pre></div><h3>Fragment 3</h3><div><pre><code>let firstStr = numbers[0];
 if (split) {
   numbers[0] = (split + firstStr).trim();
-}</code></pre>
-        </li>
-        <li><span class="emoji">🛠️</span>Trimming extra spaces helps avoid any leading/trailing whitespace issues:
-          <pre><code>numbers[0] = (split + firstStr).trim();</code></pre>
-        </li>
-        <li><span class="emoji">✔️</span>Now that stitched string is a full number again, ready for numeric checks.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Looping Over Numbers & Filtering Even -->
-    <div class="card">
-      <h2>🔢 Filtering Even Numbers</h2>
-      <ul>
-        <li><span class="emoji">1️⃣</span>Convert each string in <code>numbers</code> to a Number:
-          <pre><code>let n = Number(str);</code></pre>
-        </li>
-        <li><span class="emoji">2️⃣</span>Check evenness (<code>n % 2 === 0</code>). If true, write it out:
-          <pre><code>if (n % 2 === 0) {
+}</code></pre></div><h3>Fragment 4</h3><div><pre><code>numbers[0] = (split + firstStr).trim();</code></pre></div><h3>Fragment 5</h3><div><pre><code>let n = Number(str);</code></pre></div><h3>Fragment 6</h3><div><pre><code>if (n % 2 === 0) {
   if (!writeStream.write(str + '  ')) {
     readStream.pause(); // handle backpressure
   }
-}</code></pre>
-        </li>
-        <li><span class="emoji">3️⃣</span>If <code>write()</code> returns <code>false</code>, pause the read stream and wait for <code>'drain'</code> before resuming:
-          <pre><code>writeStream.on('drain', () => {
+}</code></pre></div><h3>Fragment 7</h3><div><pre><code>writeStream.on('drain', () =&gt; {
   readStream.resume();
-});</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Handling Leftover at End of File -->
-    <div class="card">
-      <h2>📦 Final Leftover & Stream End</h2>
-      <ul>
-        <li><span class="emoji">🔚</span>On <code>'end'</code> of <code>readStream</code>, handle any remaining <code>split</code> (last fragment):
-          <pre><code>readStream.on('end', () => {
+});</code></pre></div><h3>Fragment 8</h3><div><pre><code>readStream.on('end', () =&gt; {
   if (split) {
     let lastNum = Number(split);
-    if (!isNaN(lastNum) && lastNum % 2 === 0) {
+    if (!isNaN(lastNum) &amp;&amp; lastNum % 2 === 0) {
       writeStream.write(split);
     }
   }
   writeStream.end();
-});</code></pre>
-        </li>
-        <li><span class="emoji">✅</span>Once <code>writeStream.end()</code> is called, the <code>'finish'</code> event indicates completion and you can time/close the handle.</li>
-      </ul>
-    </div>
+});</code></pre></div><h3>Fragment 9</h3><div><pre><code>const fs = require('fs/promises');
 
-    <!-- Card 6: Full Example Code -->
-    <div class="card">
-      <h2>💻 Full Code Example</h2>
-      <pre><code>const fs = require('fs/promises');
-
-(async () => {
+(async () =&gt; {
   // Open files and create streams
   const readHandle = await fs.open('textSmall.txt', 'r');
   const readStream = readHandle.createReadStream();
@@ -173,7 +102,7 @@ if (split) {
   let split = ''; // leftover from previous chunk
 
   console.time('readFilter');
-  readStream.on('data', (chunk) => {
+  readStream.on('data', (chunk) =&gt; {
     // 1. Prepend leftover, convert to string
     let text = split + chunk.toString('utf8');
     // 2. Split by two spaces
@@ -187,14 +116,14 @@ if (split) {
       split = '';
     }
     // 4. Stitch first element if leftover exists
-    if (split && numbers.length > 0) {
+    if (split &amp;&amp; numbers.length &gt; 0) {
       numbers[0] = (split + numbers[0]).trim();
       split = '';
     }
     // 5. Loop over complete numbers, write even ones
     for (let str of numbers) {
       let n = Number(str);
-      if (!isNaN(n) && n % 2 === 0) {
+      if (!isNaN(n) &amp;&amp; n % 2 === 0) {
         if (!writeStream.write(str + '  ')) {
           readStream.pause();
         }
@@ -203,15 +132,15 @@ if (split) {
   });
 
   // 6. Resume on drain
-  writeStream.on('drain', () => {
+  writeStream.on('drain', () =&gt; {
     readStream.resume();
   });
 
   // 7. Handle end of read stream
-  readStream.on('end', () => {
+  readStream.on('end', () =&gt; {
     if (split) {
       let lastNum = Number(split);
-      if (!isNaN(lastNum) && lastNum % 2 === 0) {
+      if (!isNaN(lastNum) &amp;&amp; lastNum % 2 === 0) {
         writeStream.write(split);
       }
     }
@@ -219,49 +148,44 @@ if (split) {
   });
 
   // 8. On finish, stop timer and close handles
-  writeStream.on('finish', async () => {
+  writeStream.on('finish', async () =&gt; {
     console.timeEnd('readFilter');
     await readHandle.close();
     await writeHandle.close();
   });
-})();</code></pre>
-    </div>
-
-    <!-- Card 7: Summary of Key Steps -->
-    <div class="card">
-      <h2>🔑 Key Steps & Tips</h2>
-      <ul>
-        <li><span class="emoji">🧩</span>Always carry the last fragment (<code>split</code>) between chunks.</li>
-        <li><span class="emoji">✂️</span>Use <code>pop()</code> to remove incomplete tail when split occurs.</li>
-        <li><span class="emoji">🔗</span>Stitch <code>split</code> + <code>numbers[0]</code> before converting to Number.</li>
-        <li><span class="emoji">⚖️</span>Convert each string to <code>Number(str)</code> before checking evenness (<code>n % 2 === 0</code>).</li>
-        <li><span class="emoji">⚠️</span>On <code>write()</code> returning <code>false</code>, call <code>readStream.pause()</code> and wait for <code>'drain'</code> before <code>resume()</code>.</li>
-        <li><span class="emoji">✅</span>Handle final leftover in <code>'end'</code> event, then call <code>writeStream.end()</code> to emit <code>'finish'</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 8: Testing & Verification -->
-    <div class="card">
-      <h2>🧪 Testing & Verification</h2>
-      <ul>
-        <li><span class="emoji">🔢</span>Verify output by sampling: e.g., check that each even number +2 equals next written value.</li>
-        <li><span class="emoji">📝</span>Compare source file size vs. destination file size (dest should be ~half when filtering evens).</li>
-        <li><span class="emoji">🚀</span>Time code with <code>console.time()</code> / <code>console.timeEnd()</code> to measure performance.</li>
-        <li><span class="emoji">💡</span>Try filtering by multiples of 10 ( <code>n % 10 === 0</code> ) to confirm logic.</li>
-      </ul>
-    </div>
-
-    <!-- Card 9: Next Steps -->
-    <div class="card">
-      <h2>➡️ Next Steps</h2>
-      <ul>
-        <li><span class="emoji">🔧</span>Optimize string-to-number conversion if performance is critical (e.g., avoid repeated <code>Number()</code> calls).</li>
-        <li><span class="emoji">📈</span>Experiment with larger <code>highWaterMark</code> values to see tradeoffs in speed vs. memory.</li>
-        <li><span class="emoji">📂</span>Extend to other filters (e.g., primes, multiples of 5). Implement a generic “processNumber(n)” callback.</li>
-        <li><span class="emoji">🚀</span>Learn about <code>stream.pipeline()</code> to simplify error handling and chaining streams.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+})();</code></pre></div></section><section class="tl-card"><h2>Dagdag na reviewed examples</h2><p>Ito ang mga corrected o bounded examples na kaugnay ng paliwanag sa itaas. Basahin ang assumptions at limits bago isama sa mas malaking app.</p><pre><code class="language-js" data-example="evenTokens">const { StringDecoder } = require('node:string_decoder');
+async function* evenTokens(source) {
+  const decoder = new StringDecoder('utf8');
+  let pending = '';
+  function select(token) {
+    if (token.length &gt; 64 || !/^\d+$/.test(token)) {
+      throw new Error('Expected a nonnegative integer of at most 64 digits');
+    }
+    return BigInt(token) % 2n === 0n;
+  }
+  for await (const chunk of source) {
+    pending += decoder.write(chunk);
+    let boundary;
+    while ((boundary = pending.indexOf('  ')) !== -1) {
+      const token = pending.slice(0, boundary);
+      pending = pending.slice(boundary + 2);
+      if (select(token)) yield token + '  ';
+    }
+    if (pending.length &gt; 65) throw new Error('Token exceeds size limit');
+  }
+  pending += decoder.end();
+  if (pending) {
+    // One trailing space means an incomplete two-space delimiter.
+    if (select(pending)) yield pending + '  ';
+  }
+}</code></pre><pre><code class="language-js">const fs = require('node:fs');
+const { pipeline } = require('node:stream/promises');
+async function main() {
+  await pipeline(
+    fs.createReadStream('numbers.txt'),
+    evenTokens,
+    fs.createWriteStream('evens.txt', { flags: 'wx' })
+  );
+}
+main().catch(console.error);</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

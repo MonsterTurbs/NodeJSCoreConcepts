@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Using <code>net</code> to Send Raw HTTP – Study Notes</title>
+  <title>Raw TCP → HTTP: valid bytes ang kailangan</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; }
     .card {
@@ -17,63 +17,19 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <!-- Card 1 -->
-  <div class="card">
-    <h2><span class="emoji">🎯</span>Goal</h2>
-    <p>Use Node’s <code>net</code> module to send a raw HTTP request to our simple HTTP server and inspect the TCP packet in Wireshark.</p>
-  </div>
-
-  <!-- Card 2 -->
-  <div class="card">
-    <h2><span class="emoji">🔧</span>Setup “net” Client</h2>
-    <ol>
-      <li>Copy your simple TCP sender code into <code>net-sender.js</code>.</li>
-      <li>Change <code>host</code> to <code>localhost</code> and <code>port</code> to <code>8050</code> (your HTTP server’s port).</li>
-      <li>Add listeners:
-        <ul>
-          <li><code>socket.on('data', …)</code> to log the HTTP response.</li>
-          <li><code>socket.on('end', …)</code> to log when the connection closes.</li>
-        </ul>
-      </li>
-    </ol>
-  </div>
-
-  <!-- Card 3 -->
-  <div class="card">
-    <h2><span class="emoji">🐟</span>First Attempt</h2>
-    <p>Send a dummy buffer:</p>
-    <pre><code>let req = Buffer.from('hello');  
-socket.write(req);</code></pre>
-    <p><strong>Result:</strong> Server replied <code>400 Bad Request</code> – because it’s not valid HTTP.</p>
-  </div>
-
-  <!-- Card 4 -->
-  <div class="card">
-    <h2><span class="emoji">🕵️‍♂️</span>Capture in Wireshark</h2>
-    <ol>
-      <li>Start HTTP server on port <code>8050</code>.</li>
-      <li>Run your normal HTTP client (e.g. <code>node simple-client.js</code>).</li>
-      <li>In Wireshark, listen on Loopback, then immediately stop capture after the request.</li>
-      <li>Filter for <code>tcp.port == 8050</code> – find the HTTP request packet.</li>
-      <li>Right-click → <strong>Copy → Bytes → As Hex Stream</strong>.</li>
-    </ol>
-  </div>
-
-  <!-- Card 5 -->
-  <div class="card">
-    <h2><span class="emoji">📋</span>Paste &amp; Send Raw HTTP</h2>
-    <ol>
-      <li>In <code>net-sender.js</code>, replace dummy buffer with:
-        <pre><code>const raw = Buffer.from('<em>YOUR_HEX_STREAM</em>', 'hex');  
-socket.write(raw);</code></pre>
-      </li>
-      <li>Run <code>node net-sender.js</code>.</li>
-      <li>The server now receives a valid HTTP request and you’ll see the proper response logged.</li>
-    </ol>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Raw HTTP request · Taglish lesson</p><h1>Raw TCP → HTTP: valid bytes ang kailangan</h1><p>net writes arbitrary bytes; HTTP parser accepts valid framing. Controlled local exercise ito para makita ang boundary.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>hello is not a valid HTTP request. Error/wait timing depends on parser/input/timeouts. YOUR_HEX_STREAM is placeholder, hindi real hex. From capture, select actual reassembled HTTP payload—not Ethernet/IP/TCP headers o retransmitted copies.</p><p>Use authorized local traffic at remove credentials. Added rawGet limits demo Host characters at bounds timeout/output; hindi general HTTP library. Consume response until defined completion at handle socket errors.</p><p>CRLF ang HTTP/1.1 field terminator. Libraries normally handle framing for us. Good learning ang exact bytes, pero mature parser ang gamitin sa real app.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>let req = Buffer.from('hello');  
+socket.write(req);</code></pre></div><h3>Fragment 2</h3><div><pre><code>const raw = Buffer.from('<em>YOUR_HEX_STREAM</em>', 'hex');  
+socket.write(raw);</code></pre></div></section><section class="tl-card"><h2>Dagdag na reviewed examples</h2><p>Ito ang mga corrected o bounded examples na kaugnay ng paliwanag sa itaas. Basahin ang assumptions at limits bago isama sa mas malaking app.</p><pre><code class="language-js" data-example="rawGet">function rawGet(host) {
+  if (typeof host !== 'string' || !/^[A-Za-z0-9.:-]+$/.test(host)) {
+    throw new TypeError('Use a controlled Host value');
+  }
+  return Buffer.from([
+    'GET / HTTP/1.1',
+    'Host: ' + host,
+    'Connection: close',
+    '', ''
+  ].join(String.fromCharCode(13, 10)), 'ascii');
+}</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

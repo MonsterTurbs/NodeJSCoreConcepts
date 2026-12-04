@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>📝 Beginner-Friendly Study Notes – Writable Streams & Backpressure</title>
+  <title>Backpressure: accepted na, pause muna</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -62,113 +62,20 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: Writable Streams & Backpressure</h1>
-  <div class="container">
-
-    <!-- Card 1: Context & Code Setup -->
-    <div class="card">
-      <h2>🔧 Context & Initial Setup</h2>
-      <ul>
-        <li><span class="emoji">🗒️</span>We copied previous code and commented out old solutions to focus on the new writable-stream approach.</li>
-        <li><span class="emoji">💡</span>Stream object was created via <code>fs.createWriteStream('test.txt')</code>, representing the blue “internal buffer” box from slides.</li>
-        <li><span class="emoji">🏷️</span>We saw a memory spike (~200 MB) when writing a million lines without handling backpressure—now we’ll fix that.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Inspecting HighWaterMark & Buffer Length -->
-    <div class="card">
-      <h2>📏 HighWaterMark & Buffer Length</h2>
-      <ul>
-        <li><span class="emoji">🔍</span><code>stream.writableHighWaterMark</code> shows the internal buffer size (default ~16 384 bytes).</li>
-        <li><span class="emoji">⭕</span><code>stream.writableLength</code> shows how many bytes are currently buffered.</li>
-        <li><span class="emoji">📝</span>Before writing, <code>writableLength</code> is 0. After writing a 6-byte buffer, it becomes 6, matching the buffer’s byte length.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Filling the Buffer & Return Value -->
-    <div class="card">
-      <h2>🧱 Filling the Buffer & Return Value</h2>
-      <ul>
-        <li><span class="emoji">⚖️</span>When you call <code>stream.write(buf)</code>, Node pushes that chunk into the internal buffer.</li>
-        <li><span class="emoji">✅</span>If the buffer isn’t yet full (<code>writableLength < highWaterMark</code>), <code>write()</code> returns <code>true</code>.</li>
-        <li><span class="emoji">❌</span>Once <code>writableLength ≥ highWaterMark</code>, <code>write()</code> returns <code>false</code>, signaling that you must wait before writing more.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Allocating a Full-Sized Buffer -->
-    <div class="card">
-      <h2>📦 Allocating a Buffer Equal to highWaterMark</h2>
-      <ul>
-        <li><span class="emoji">🔢</span>We created a buffer with <code>Buffer.alloc(16384)</code> (16 384 bytes) so that writing it fills the buffer exactly.</li>
-        <li><span class="emoji">📊</span>Calling <code>stream.write(fullBuffer)</code> immediately returns <code>false</code> because the buffer becomes full.</li>
-        <li><span class="emoji">⚠️</span>Writing more without waiting would queue extra data in memory, causing spikes & possible crashes.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Listening for 'drain' Event -->
-    <div class="card">
-      <h2>🔄 Handling Backpressure: The 'drain' Event</h2>
-      <ul>
-        <li><span class="emoji">🛑</span>When <code>write()</code> returns <code>false</code>, stop writing to avoid exhausting memory.</li>
-        <li><span class="emoji">📢</span>Listen for <code>stream.on('drain', callback)</code>: once the internal buffer empties (data written to disk), <code>'drain'</code> fires.</li>
-        <li><span class="emoji">✅</span>In <code>'drain'</code> callback, resume writing—now safe to push more chunks into the buffer.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Refactoring Loop with Backpressure Logic -->
-    <div class="card">
-      <h2>⏳ Refactoring Loop: Stop & Resume</h2>
-      <ul>
-        <li><span class="emoji">🔀</span>Moved the write loop into a function (<code>writeMany()</code>), with <code>let i = 0</code> defined outside so it persists across calls.</li>
-        <li><span class="emoji">⚙️</span>Inside <code>writeMany()</code>, use a <code>while (i &lt; 1_000_000)</code> loop and each <code>write()</code> increments <code>i</code>.</li>
-        <li><span class="emoji">❌</span>If <code>stream.write(buf)</code> returns <code>false</code>, <code>break</code> from the loop—then wait for <code>'drain'</code>.</li>
-        <li><span class="emoji">🔄</span>On <code>'drain'</code>, call <code>writeMany()</code> again to continue from the last <code>i</code> value.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Ending the Stream & Timing -->
-    <div class="card">
-      <h2>🏁 Ending the Stream & Measuring Time</h2>
-      <ul>
-        <li><span class="emoji">⏱️</span>We start timing before calling <code>writeMany()</code> with <code>console.time('writeMany')</code>.</li>
-        <li><span class="emoji">🔚</span>Inside the loop, when <code>i === 1_000_000 – 1</code> (last write), call <code>stream.end(buf)</code> to signal no more writes.</li>
-        <li><span class="emoji">🎉</span>Listen for <code>stream.on('finish', …)</code> to know when all data has been flushed; then call <code>console.timeEnd('writeMany')</code> and close the file.</li>
-        <li><span class="emoji">🚀</span>Result: ~300 ms execution, with memory usage ~50 MB (far better than ~200 MB before).</li>
-      </ul>
-    </div>
-
-    <!-- Card 8: Memory & Drain Count Explanation -->
-    <div class="card">
-      <h2>📊 Memory & Drain Count Explanation</h2>
-      <ul>
-        <li><span class="emoji">📈</span>Memory monitored in Activity Monitor: drops from ~200 MB to ~50 MB after adding backpressure handling.</li>
-        <li><span class="emoji">🔢</span>Counted <code>'drain'</code> events: 481 times for a 7 MB file divided by 16 384 bytes per chunk (7 MB &div; 16 KB ≈ 481).</li>
-        <li><span class="emoji">🧐</span>Last chunk is smaller than 16 KB so no final drain; total <code>write()</code> calls = 482, drains = 481.</li>
-      </ul>
-    </div>
-
-    <!-- Card 9: Key Takeaways -->
-    <div class="card">
-      <h2>✅ Key Takeaways</h2>
-      <ul>
-        <li><span class="emoji">🌟</span><strong>Never write unconditionally</strong> once <code>write()</code> returns <code>false</code>; always wait for <code>'drain'</code>.</li>
-        <li><span class="emoji">💧</span><strong>'drain'</strong> indicates the internal buffer has emptied and is safe for new writes.</li>
-        <li><span class="emoji">⚡</span>Properly handling backpressure keeps memory usage low and performance high, even when writing millions of chunks.</li>
-      </ul>
-    </div>
-
-    <!-- Card 10: Next Steps -->
-    <div class="card">
-      <h2>➡️ Next Steps: Readable Streams</h2>
-      <ul>
-        <li><span class="emoji">📖</span>Now that writable streams are clear, we’ll explore <strong>readable streams</strong> (how data is pulled in chunks).</li>
-        <li><span class="emoji">🔄</span>Learn about <code>stream.push()</code>, <code>'data'</code> & <code>'end'</code> events, and how to pipe read streams into write streams.</li>
-        <li><span class="emoji">🎯</span>Mastering both sides (readable & writable) lets you build efficient pipelines (e.g., file copying, transformations, network flows) without overloading memory.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Backpressure · Taglish lesson</p><h1>Backpressure: accepted na, pause muna</h1><p>False means huwag muna magpadala ng next chunk. Hindi ibig sabihin rejected ang previous write.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>writableLength tracks queued/in-progress units ayon sa mode; threshold is not hard memory cap. Wait for readiness while also monitoring errors/destroy/cancel. After final input, end at await completion; hindi laging kailangan ng final drain.</p><p>Added bounded generator uses small count at fresh wx output, kaya existing file is refused. pipeline handles demand at errors; generator yields text for UTF-8 writer. Stop timer after successful destination completion, hindi setup lang.</p><p>finish does not prove disk durability. Stream usually owns descriptor; clear ownership avoids double close. Drain count is not write count at hindi exact fileSize/highWaterMark formula. Observe actual run—mas useful kaysa memorized benchmark.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><code>fs.createWriteStream('test.txt')</code></div><h3>Fragment 2</h3><div><code>stream.writableHighWaterMark</code></div><h3>Fragment 3</h3><div><code>writableLength &lt; highWaterMark</code></div><h3>Fragment 4</h3><div><code>writableLength ≥ highWaterMark</code></div><h3>Fragment 5</h3><div><code>stream.on('drain', callback)</code></div><h3>Fragment 6</h3><div><code>console.timeEnd('writeMany')</code></div></section><section class="tl-card"><h2>Dagdag na reviewed examples</h2><p>Ito ang mga corrected o bounded examples na kaugnay ng paliwanag sa itaas. Basahin ang assumptions at limits bago isama sa mas malaking app.</p><pre><code class="language-js">const { Readable } = require('node:stream');
+const { pipeline } = require('node:stream/promises');
+const fs = require('node:fs');
+async function* lines(count) {
+  for (let i = 0; i &lt; count; i++) yield String(i) + '\n';
+}
+async function main() {
+  await pipeline(
+    Readable.from(lines(1000), { objectMode: false }),
+    fs.createWriteStream('stream-demo.txt', { flags: 'wx' })
+  );
+  console.log('Done: 1000 lines');
+}
+main().catch(console.error);</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

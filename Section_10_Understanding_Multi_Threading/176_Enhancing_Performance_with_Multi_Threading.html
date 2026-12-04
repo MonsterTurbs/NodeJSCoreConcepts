@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🚀 Enhancing Performance with Multithreading</title>
+  <title>Mas mabilis ba kapag maraming threads? Sukatin natin</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f0f4f8; color:#2d3748; }
     .container { max-width:700px; margin:auto; }
@@ -19,34 +19,13 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <div class="container">
-    <div class="card">
-      <h1>🚀 Enhancing Performance with Multithreading</h1>
-      <h2>Why Multithreading Helps</h2>
-      <ul>
-        <li>💡 <strong>Parallel Execution:</strong> Break heavy tasks (e.g., prime calculation) into threads so multiple CPU cores work simultaneously.</li>
-        <li>⚙️ <strong>Non-blocking Main Thread:</strong> Offload CPU-intensive work to worker threads—keeps your server responsive to new requests.</li>
-        <li>📈 <strong>Speed Gains:</strong> On an <em>n</em>-core machine, up to ~<em>n</em>× faster for parallelizable jobs (minus small overhead).</li>
-      </ul>
-      <h2>Node.js Example</h2>
-      <pre><code>const { Worker } = require('worker_threads');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Mas mabilis ba kapag maraming threads? Sukatin natin · Taglish lesson</p><h1>Mas mabilis ba kapag maraming threads? Sukatin natin</h1><p>Makakatulong ang parallel work kung nahahati ang computation at mas malaki ang pakinabang kaysa coordination cost.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Hatiin nang tama</h2><p>Kung independent ang ranges ng prime search, puwedeng magkahiwalay na workers ang tumingin sa mga ito, saka pagsamahin ang verified results. Ingatan ang range overlaps, gaps, ordering, at duplicate results.</p><p>Ang n cores ay hindi automatic n× improvement. May serial portion, worker startup, clone/transfer cost, scheduling, memory bandwidth, at aggregation. Mas puwedeng bumagal ang maliit na task kapag may threads.</p></section><section class="tl-card"><h2>Fair comparison</h2><p>Baseline muna sa parehong input at output. Ulitin ang runs, isama ang warmup, at ireport ang latency/throughput kasama ng CPU at memory. Maglaan ng capacity para sa main loop at ibang workload.</p><p>Ang simplified sample ay teaching sketch. I-handle ang error/nonzero exit, timeout, result count, at graceful shutdown bago umasa rito sa server. Nice progress kahit lumabas na single-thread ang mas bagay sa isang task!</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre><code>const { Worker } = require('worker_threads');
 
 // In main.js
-app.get('/compute', (req, res) => {
+app.get('/compute', (req, res) =&gt; {
   const worker = new Worker('./heavy-task.js');
   worker.on('message', result =&gt; res.json({ result }));
-});</code></pre>
-      <h2>Key Tips 👍</h2>
-      <ul>
-        <li>🔍 <strong>Measure First:</strong> Benchmark single-thread time before adding threads.</li>
-        <li>🛠️ <strong>Choose Tasks Wisely:</strong> Use threads for CPU-bound work. I/O remains async.</li>
-        <li>🧠 <strong>Watch Overhead:</strong> Too many threads add context-switch costs and memory use.</li>
-        <li>🔄 <strong>Graceful Shutdown:</strong> Ensure threads exit cleanly to avoid resource leaks.</li>
-      </ul>
-      <p>✨ With threading, your Node.js app can stay fast and scalable under heavy computation!</p>
-    </div>
-  </div>
-</body>
+});</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

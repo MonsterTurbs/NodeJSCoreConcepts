@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>⚙️ CPU vs I/O Intensive Operations</title>
+  <title>CPU-heavy o I/O-heavy? Magkaiba ang gamot</title>
   <style>
     body { background: #f0f4f8; font-family: Arial, sans-serif; margin: 0; padding: 20px; }
     .container { max-width: 700px; margin: auto; }
@@ -17,36 +17,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <div class="container">
-    <h1>⚙️ CPU vs I/O Intensive Operations</h1>
-    <div class="card">
-      <h2>What’s the Difference? 🤔</h2>
-      <ul>
-        <li><strong>CPU-Intensive</strong> – uses the processor heavily; most of the time in <code>RUNNING</code> state  
-          <br/>Examples: prime-number generation, image/video processing, encryption, compression, sorting, hashing  
-          <span>🔢🧮</span>
-        </li>
-        <li><strong>I/O-Intensive</strong> – spends most time waiting (<code>SLEEP</code> state) for external events  
-          <br/>Examples: network requests (HTTP/UDP), file reads/writes, database queries, inter-process messages  
-          <span>🌐💾</span>
-        </li>
-      </ul>
-
-      <h2>Why It Matters 🔍</h2>
-      <ul>
-        <li>🧵 <code>worker_threads</code> boost <em>CPU-intensive</em> tasks by parallelizing across cores.</li>
-        <li>🚀 Node’s event loop & built-in threads handle <em>I/O-intensive</em> tasks efficiently—workers offer little gain.</li>
-      </ul>
-
-      <h2>Quick Tips 👍</h2>
-      <ul>
-        <li>Use workers for heavy math, cryptography, or media tasks.</li>
-        <li>Keep network, file, and database calls in main thread—Node excels at I/O.</li>
-        <li>Remember mixed workloads (“CPU + I/O”): may need both patterns.</li>
-      </ul>
-    </div>
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · CPU-heavy o I/O-heavy? Magkaiba ang gamot · Taglish lesson</p><h1>CPU-heavy o I/O-heavy? Magkaiba ang gamot</h1><p>Bago magdagdag ng threads, itanong: nagko-compute ba tayo o naghihintay? Dito nagiging practical ang profiling.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Kilalanin ang gawain</h2><p>Prime search, encoding, compression, sorting, at hashing can consume CPU. Network at database waits are often I/O-bound. Pero mixed ang totoong app: mabilis na download, tapos mahal na JSON parse o image decode.</p><p>Node async networking generally does not need isang JS worker bawat connection. Maraming fs/crypto/zlib async APIs already use libuv work; hindi automatic mas mahusay kapag binalot pa sa Worker.</p></section><section class="tl-card"><h2>Piliin ayon sa measurement</h2><p>Worker threads are useful para sa substantial CPU-heavy JS. Para sa I/O, ayusin muna ang bounded concurrency, backpressure, connection pooling, at downstream latency. Puwede ang I/O sa workers, pero dapat may nasusukat na dahilan.</p><p>Trace kung saang stage tumataas ang CPU at event-loop delay. Mas magaan mag-debug kapag isang bottleneck muna ang inaayos.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

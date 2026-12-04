@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>🔐 AES Modes: ECB, CBC & CTR</title>
+  <title>AES modes: magkaiba ang privacy at tamper detection</title>
   <style>
     body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 20px; color: #333; }
     h1 { text-align: center; color: #2a3d66; }
@@ -19,57 +19,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔐 Block Cipher Modes: ECB, CBC & CTR</h1>
-  <main>
-    <section class="card">
-      <h2><span class="emoji">📚</span>What Are Modes?</h2>
-      <p>Modes tell AES how to process many 128-bit blocks: how to chain them, add randomness, and protect integrity.</p>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔲</span>ECB (Electronic Codebook)</h2>
-      <ul>
-        <li>Encrypts each block independently.</li>
-        <li>Identical plaintext blocks → identical ciphertext blocks.</li>
-        <li>Fast & parallelizable but leaks patterns (e.g. image outlines).</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">⛓️</span>CBC (Cipher Block Chaining)</h2>
-      <ul>
-        <li>Uses an IV (random 128-bit) XORed with first block.</li>
-        <li>Each block’s ciphertext is XORed into next block’s input.</li>
-        <li>Hides patterns—identical plaintext blocks give different ciphertext.</li>
-        <li>Cannot parallelize encryption; decryption is parallel-safe.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🔢</span>CTR (Counter)</h2>
-      <ul>
-        <li>Encrypts a counter (nonce + increment) instead of plaintext.</li>
-        <li>XORs encrypted counter with plaintext for ciphertext.</li>
-        <li>Parallel encrypt/decrypt & hides patterns.</li>
-        <li>Does not detect tampering—use GCM for authenticity.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">💡</span>Choosing a Mode</h2>
-      <ul>
-        <li>Avoid ECB in real data—use CBC or CTR.</li>
-        <li>For tampering protection, use authenticated modes like GCM.</li>
-        <li>Always use a random IV/nonce and never reuse it.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2><span class="emoji">🚀</span>Next Up</h2>
-      <p>Coming soon: AES-GCM (counter mode with authentication tag) and XTS for disk encryption.</p>
-    </section>
-  </main>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · AES modes · Taglish lesson</p><h1>AES modes: magkaiba ang privacy at tamper detection</h1><p>Mode ang paraan ng paggamit sa block cipher para sa buong message. May sarili silang IV/nonce at integrity requirements.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>ECB, CBC, CTR</h2><p>ECB independently encrypts blocks; repeated plaintext blocks reveal patterns. CBC chains through previous ciphertext at needs unpredictable IV for its usual confidentiality guarantee; may padding at hindi automatic authenticated.</p><p>CTR encrypts counter blocks, saka XOR sa plaintext. Encryption/decryption can parallelize, pero nonce/counter space must not repeat under a key at bawal counter wrap. CTR alone is malleable: pagbabago ng ciphertext can change plaintext silently.</p></section><section class="tl-card"><h2>Authenticated encryption</h2><p>GCM combines encryption at authentication tag, kasama ang optional additional authenticated data. Use unique nonce per key, typically 12 bytes under an appropriate generation/usage budget. Random nonce generation still needs collision/volume analysis; hindi “random therefore never repeats.”</p><p>Huwag blanket recommend bare CBC/CTR para sa new app. Established AEAD scheme is a better starting point. XTS is for specific storage use at hindi general-purpose message authentication. Reference: <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST GCM specification</a>.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

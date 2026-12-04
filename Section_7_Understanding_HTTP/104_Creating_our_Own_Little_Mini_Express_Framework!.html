@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🔧 Build a Mini Framework – Beginner Notes</title>
+  <title>Butter framework: malinaw na abstraction</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -50,71 +50,21 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔧 Build a Mini “Butter” Framework – Study Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>📋 Why a Framework?</h2>
-      <ul>
-        <li><span class="emoji">✂️</span>We copy-&-pasted route logic many times.</li>
-        <li><span class="emoji">🛠️</span>Better to extract into reusable functions/objects.</li>
-        <li><span class="emoji">🚀</span>Makes code cleaner and easier to add new routes.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🧰 Create the “Butter” Class</h2>
-      <ul>
-        <li><span class="emoji">📦</span>Make a new file: <code>butter.js</code>.</li>
-        <li><span class="emoji">💡</span>Import HTTP & export class:
-          <pre>const http = require('http');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Butter framework · Taglish lesson</p><h1>Butter framework: malinaw na abstraction</h1><p>Extract repeated routing/response work, pero huwag itago ang underlying req/res responsibilities.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Progressive constructor examples are alternatives, hindi multiple constructors sa isang class. Create server before use. Normalize method on registration at lookup; nested Map o unambiguous route key. Parse pathname/query at define duplicate-route policy.</p><p>sendFile needs fs import, restricted root, type, errors/abort, at awaited rejection path. Async helper assigned sa res is not automatically awaited by Node. Do not second-send after headers; respect HEAD/bodyless statuses.</p><p>Source does not yet implement full params, wildcard, at middleware just because overview names them. Add one tested contract at a time. Learning framework is useful dahil visible ang flow.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>const http = require('http');
 class Butter { … }
-module.exports = Butter;</pre>
-        </li>
-        <li><span class="emoji">🏗️</span>In constructor, create HTTP server:
-          <pre>constructor(){
+module.exports = Butter;</pre></div><h3>Fragment 2</h3><div><pre>constructor(){
   this.server = http.createServer();
-}</pre>
-        </li>
-    </div>
-
-    <div class="card">
-      <h2>🎧 Listen Method</h2>
-      <ul>
-        <li><span class="emoji">🔌</span>Add inside class:
-          <pre>listen(port, cb){
+}</pre></div><h3>Fragment 3</h3><div><pre>listen(port, cb){
   this.server.listen(port, cb);
-}</pre>
-        </li>
-        <li><span class="emoji">✅</span>Usage in <code>server.js</code>:
-          <pre>const app = new Butter();
-app.listen(4060,()=>console.log('Live'));</pre>
-        </li>
-    </div>
-
-    <div class="card">
-      <h2>🛣️ Routing Table</h2>
-      <ul>
-        <li><span class="emoji">🗺️</span>Store routes in an object:
-          <pre>constructor(){
+}</pre></div><h3>Fragment 4</h3><div><pre>const app = new Butter();
+app.listen(4060,()=&gt;console.log('Live'));</pre></div><h3>Fragment 5</h3><div><pre>constructor(){
   this.routes = {};
   this.server.on('request', this.handle.bind(this));
-}</pre>
-        </li>
-        <li><span class="emoji">➕</span>Define a <code>route</code> method:
-          <pre>route(method, path, cb){
+}</pre></div><h3>Fragment 6</h3><div><pre>route(method, path, cb){
   this.routes[method+path] = cb;
-}</pre>
-        </li>
-    </div>
-
-    <div class="card">
-      <h2>🔄 Handle Requests</h2>
-      <ul>
-        <li><span class="emoji">🚦</span>On each request, find matching route:
-          <pre>handle(req,res){
+}</pre></div><h3>Fragment 7</h3><div><pre>handle(req,res){
   const key = req.method.toLowerCase()+req.url;
   const fn = this.routes[key];
   if(fn) fn(req, res);
@@ -122,28 +72,11 @@ app.listen(4060,()=>console.log('Live'));</pre>
     res.statusCode=404;
     res.end('Not Found');
   }
-}</pre>
-        </li>
-        <li><span class="emoji">🎉</span>Now <code>app.route('get','/', handler)</code> works!</li>
-    </div>
-
-    <div class="card">
-      <h2>📁 Utility: <code>sendFile</code></h2>
-      <ul>
-        <li><span class="emoji">🍞</span>Attach to response:
-          <pre>res.sendFile = async (path, type)=>{
+}</pre></div><h3>Fragment 8</h3><div><pre>res.sendFile = async (path, type)=&gt;{
   res.setHeader('Content-Type',type);
   const fh = await fs.open(path,'r');
   fh.createReadStream().pipe(res);
-};</pre>
-        </li>
-        <li><span class="emoji">✨</span>In your route:
-          <pre>app.route('get','/', (req,res)=>{
+};</pre></div><h3>Fragment 9</h3><div><pre>app.route('get','/', (req,res)=&gt;{
   res.sendFile('./public/index.html','text/html');
-});</pre>
-        </li>
-    </div>
-
-  </div>
-</body>
+});</pre></div><h3>Fragment 10</h3><div><code>app.route('get','/', handler)</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

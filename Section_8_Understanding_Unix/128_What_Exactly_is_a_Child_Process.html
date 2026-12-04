@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🐣 Beginner Notes: Child Processes in Unix</title>
+  <title>Child processes: may sariling lifetime</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -56,84 +56,22 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>👶 Child Processes in Unix</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2><span class="emoji">🖥️</span>What Is a Child Process?</h2>
-      <p>Every running program in Unix is a <strong>process</strong>. When one process <em>starts</em> another, the new one is its <strong>child process</strong>.</p>
-      <ul>
-        <li>Parent ↔ Child relationship</li>
-        <li>All processes (except the kernel) have a parent</li>
-        <li>PID = unique Process ID</li>
-        <li>PPID = Parent’s Process ID</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2><span class="emoji">📟</span>Viewing PID &amp; PPID</h2>
-      <p>In your shell you can see your current process and parent IDs:</p>
-      <pre><code># Your shell’s PID
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Child process · Taglish lesson</p><h1>Child processes: may sariling lifetime</h1><p>Parent ang nagsisimula; child ang hiwalay na tumatakbo. PID at PPID ang makakatulong sa pag-observe ng relasyon.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Unique ang PID sa isang process namespace at isang moment, pero puwedeng ma-reuse later. May init/kernel/reparenting nuances ang Unix ancestry. Platform-dependent ang Node spawn implementation; huwag ipagpalagay na fixed fork/exec sequence sa lahat.</p><p>Initial environment at cwd ay inherited unless overridden. Hindi babaguhin ng child env update ang parent. Puwedeng pipes, inherited descriptors, ignored, o custom ang stdio; hindi laging terminal.</p><p>Magkaiba ang launch error at eventual process close/exit. Ang pagpapadala ng kill signal ay request, hindi proof na tapos na ang process. Hintayin ang actual completion bago sabihing cleaned up.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="Bash"><code># Your shell’s PID
 echo $$
 
 # Your shell’s PPID
 echo $PPID
-</code></pre>
-      <p>Spawn a child (e.g. Node) and inspect inside it:</p>
-      <pre><code>node -e "console.log('PID=', process.pid, 'PPID=', process.ppid)"
-</code></pre>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2><span class="emoji">🐚</span>Spawning in Bash</h2>
-      <p>Any executable file can be run as a child process:</p>
-      <pre><code># Start a process from shell
+</code></pre></div><h3>Fragment 2</h3><div><pre data-language="Command line"><code>node -e "console.log('PID=', process.pid, 'PPID=', process.ppid)"
+</code></pre></div><h3>Fragment 3</h3><div><pre data-language="Bash"><code># Start a process from shell
 /path/to/app arg1 arg2
 
 # Example: run “ls -l”
 ls -l
-</code></pre>
-      <p>Behind the scenes, the shell calls a <code>fork/exec</code> system call to create the child.</p>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2><span class="emoji">💥</span>Spawning in Node.js</h2>
-      <p>Node’s <code>child_process</code> module lets you launch new processes:</p>
-      <pre><code>const { spawn } = require('child_process');
+</code></pre></div><h3>Fragment 4</h3><div><pre data-language="JS"><code>const { spawn } = require('child_process');
 
 const ls = spawn('ls', ['-l']);
-ls.stdout.on('data', data => console.log(data.toString()));
-</code></pre>
-      <p>The first argument is the executable name, the second is an array of arguments.</p>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2><span class="emoji">🔄</span>Environment &amp; Streams</h2>
-      <ul>
-        <li><strong>Environment variables</strong> flow from parent → child</li>
-        <li><strong>STDIN / STDOUT / STDERR</strong> are pipes for passing data</li>
-        <li>You can <code>pipe</code>, read output, or send input programmatically</li>
-      </ul>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2><span class="emoji">👀</span>Quick Recap</h2>
-      <ul>
-        <li>A <strong>PID</strong> identifies each process; <strong>PPID</strong> shows its parent.</li>
-        <li>Any executable—CLI or GUI—can be a child process.</li>
-        <li>Use your shell or Node’s <code>spawn</code> to launch children.</li>
-        <li>Communicate via arguments, environment, and streams.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+ls.stdout.on('data', data =&gt; console.log(data.toString()));
+</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

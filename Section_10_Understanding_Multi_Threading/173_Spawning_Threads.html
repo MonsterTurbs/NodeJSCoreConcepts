@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🧵 Study Notes: Spawning Threads in Node.js</title>
+  <title>Gumawa ng Worker: hiwalay ang mabigat na computation</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f5f7fa; color:#333; }
     h1 { text-align:center; color:#2c5282; margin-bottom:1em; }
@@ -20,96 +20,19 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🧵 Spawning Threads in Node.js</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>1️⃣ Import &amp; Worker Constructor</h2>
-      <ul>
-        <li>Use the built-in module: <code>const { Worker } = require('worker_threads');</code> 🛠️</li>
-        <li>Create a thread by pointing at a JS file: <code>new Worker('./calc.js');</code></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>2️⃣ Isolation of Variables</h2>
-      <ul>
-        <li>Each thread has its own copy of globals. <br>
-          ```js
-          // app.js (main thread)
-          const a = 400;
-          new Worker('./calc.js');  // calc.js: const a = 1000;
-          console.log(a);           // prints 400, not affected by calc.js
-          ```</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>3️⃣ Delayed Thread Creation</h2>
-      <ul>
-        <li>You can spawn threads later using timers:
-          <pre><code>setTimeout(() =&gt; {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Gumawa ng Worker · Taglish lesson</p><h1>Gumawa ng Worker: hiwalay ang mabigat na computation</h1><p>Main thread muna ang taga-asikaso; Worker ang magko-compute. Hindi kailangang isang thread bawat request.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>File at lifecycle</h2><p>Import ang Worker mula sa node:worker_threads at ituro ang tamang script. Relative worker paths depend sa working directory; gumamit ng explicit module-relative path/URL kapag kailangan. Magkahiwalay ang ordinary globals, kaya hindi mababago ng calc.js variable ang kapangalan nitong nasa main.</p><p>Timer ang puwedeng mag-delay ng creation; hindi timer ang kailangan para mapanatiling buhay ang bawat worker. Work o open message port ang dapat intentional na dahilan ng lifetime, hindi walang silbing interval.</p></section><section class="tl-card"><h2>Mga bantay sa example</h2><p>process.exit sa worker ay tumatapos sa thread na iyon, pero puwedeng mawala ang pending output. Worker stdio normally dumadaan sa main; puwedeng ma-delay kapag blocked ang main. Gamitin ang error/exit handlers at maghintay ng cleanup.</p><p>Move heavy loops sa worker, tapos sukatin ang responsiveness. Reuse bounded workers sa pool; maraming spawn ay puwedeng magpalaki ng memory at context switching. Hindi magandang production pattern ang unbounded worker-per-request.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre><code>setTimeout(() =&gt; {
   new Worker('./calc.js');
-}, 5000);</code></pre>
-        </li>
-        <li>Keep thread alive with an empty event loop:
-          <code>setInterval(() =&gt; {}, 1000);</code></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>4️⃣ process.exit &amp; Console I/O</h2>
-      <ul>
-        <li><code>process.exit()</code> in a worker only terminates that thread, not the whole app.</li>
-        <li>Worker logs go via main thread’s stdio—if main blocks, logs wait until it’s free.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>5️⃣ Spawning Many Threads</h2>
-      <ul>
-        <li>Threads are lighter than processes but still cost memory &amp; time. 🚀</li>
-        <li>Example: spawn 4 threads in a loop:
-          <pre><code>for(let i=0; i&lt;4; i++){
+}, 5000);</code></pre><h3>Example 2</h3><pre><code>for(let i=0; i&lt;4; i++){
   new Worker('./calc.js');
 }
 // main CPU shows ~400% on a 4-core machine
-</code></pre>
-        </li>
-        <li>Avoid spawning one thread per request—use pools instead.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>6️⃣ Offloading Blocking Code</h2>
-      <ul>
-        <li><strong>Bad:</strong> Blocking main thread:
-          <pre><code>while(true){}
+</code></pre><h3>Example 3</h3><pre><code>while(true){}
 setTimeout(() =&gt; fs.writeFileSync('out.txt','hi'), 3000);
-// never runs until loop ends!</code></pre>
-        </li>
-        <li><strong>Good:</strong> Do it in a worker:
-          <pre><code>// in worker.js
+// never runs until loop ends!</code></pre><h3>Example 4</h3><pre><code>// in worker.js
 setTimeout(() =&gt; {
   require('fs').writeFileSync('out.txt','hi');
 }, 3000);
-</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>7️⃣ Key Takeaways</h2>
-      <ul>
-        <li>⚙️ Spawn threads via <code>new Worker(file)</code>.</li>
-        <li>🛡️ Threads are isolated—no shared globals unless you set up messaging or shared memory later.</li>
-        <li>💡 Use workers for heavy or blocking tasks, keep main thread responsive.</li>
-        <li>📊 Monitor CPU &amp; memory—too many threads can exhaust resources.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+</code></pre></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>const { Worker } = require('worker_threads');</code></p><p><code>setInterval(() =&gt; {}, 1000);</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>✏️ CRUD Routes – Beginner Notes</title>
+  <title>Create, update, logout: exact state changes</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -55,70 +55,25 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>✏️ CRUD Routes Overview</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🆕 Create Post</h2>
-      <ul>
-        <li><span class="emoji">📥</span>Read JSON body (parsed by middleware):  
-          <code>req.body.title</code> &amp; <code>req.body.body</code></li>
-        <li><span class="emoji">🆔</span>Make new post object:
-          <pre>const post = {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Protected mutations · Taglish lesson</p><h1>Create, update, logout: exact state changes</h1><p>Session decides actor; server validates allowed fields at permissions. Success should match actual stored outcome.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>posts.length+1 can reuse/race ids. Validate bounded title/body, generate suitable id, at return public projection. Profile needs valid user, uniqueness/policy, allowlisted changes, at deliberate PUT/PATCH missing-field behavior. Password assignment in source is plaintext demo; use KDF at stronger credential-change checks.</p><p>findIndex returns -1; source idx>=-1 is always true at splice(-1,1) removes unrelated final session. Added revokeSession matches verified current token at guards absent result. userId-only revoke may target wrong device. Expire matching cookie scope; logout-all is separate policy.</p><p>Test missing/unknown token, same-user two sessions, unrelated user session, malformed update, at repeated logout. Arrays are local fixtures, not durable transactional storage. Check real state, hindi success message lang.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>const post = {
   id: posts.length + 1,
   title,
   body,
   userId: req.userId
-};</pre>
-        </li>
-        <li><span class="emoji">➕</span>Add to array &amp; respond:
-          <pre>posts.unshift(post);
-res.status(201).json(post);</pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>✏️ Update Profile</h2>
-      <ul>
-        <li><span class="emoji">📥</span>Read inputs:
-          <code>req.body.username</code>, <code>req.body.name</code>, <code>req.body.password</code></li>
-        <li><span class="emoji">🔍</span>Find your user:
-          <pre>const user = users.find(u =&gt; u.id===req.userId);</pre>
-        </li>
-        <li><span class="emoji">✏️</span>Apply changes:
-<pre>user.username = username;
+};</pre></div><h3>Fragment 2</h3><div><pre>posts.unshift(post);
+res.status(201).json(post);</pre></div><h3>Fragment 3</h3><div><pre>const user = users.find(u =&gt; u.id===req.userId);</pre></div><h3>Fragment 4</h3><div><pre>user.username = username;
 user.name     = name;
-if(password) user.password = password;</pre>
-        </li>
-        <li><span class="emoji">✅</span>Send back updated info:
-          <pre>res.status(200).json({
+if(password) user.password = password;</pre></div><h3>Fragment 5</h3><div><pre>res.status(200).json({
   username: user.username,
   name:     user.name
-});</pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔒 Log Out</h2>
-      <ul>
-        <li><span class="emoji">🗑️</span>Remove session record:
-          <pre>const idx = sessions.findIndex(s =&gt; s.userId===req.userId);
-if(idx&gt;=-1) sessions.splice(idx,1);</pre>
-        </li>
-        <li><span class="emoji">🍪</span>Clear cookie:
-          <pre>res.setHeader("Set-Cookie",
-  "token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT");</pre>
-        </li>
-        <li><span class="emoji">📤</span>Confirm log out:
-          <pre>res.status(200).json({message:"Logged out successfully"});</pre>
-        </li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+});</pre></div><h3>Fragment 6</h3><div><pre>const idx = sessions.findIndex(s =&gt; s.userId===req.userId);
+if(idx&gt;=-1) sessions.splice(idx,1);</pre></div><h3>Fragment 7</h3><div><pre>res.setHeader("Set-Cookie",
+  "token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT");</pre></div><h3>Fragment 8</h3><div><pre>res.status(200).json({message:"Logged out successfully"});</pre></div></section><section class="tl-card"><h2>Dagdag na reviewed examples</h2><p>Ito ang mga corrected o bounded examples na kaugnay ng paliwanag sa itaas. Basahin ang assumptions at limits bago isama sa mas malaking app.</p><pre><code class="language-js" data-example="revokeSession">function revokeSession(sessions, token) {
+  const index = sessions.findIndex(session =&gt; session.token === token);
+  if (index &lt; 0) return false;
+  sessions.splice(index, 1);
+  return true;
+}</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

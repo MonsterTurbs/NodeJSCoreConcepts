@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>📝 Study Notes: Basic Networking & TCP Server in Node.js</title>
+  <title>Unang TCP server: dalawang terminals</title>
   <style>
     body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; margin:0; padding:20px; color:#2d3748; }
     h1 { text-align:center; color:#2c5282; margin-bottom:30px; }
@@ -19,66 +19,17 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: Networking & TCP Server in Node.js</h1>
-  <div class="container">
-    <!-- ... previous cards omitted for brevity ... -->
-
-    <!-- New Card: Creating a Simple TCP Server -->
-    <div class="card">
-      <h2>🖥️ Simple TCP Server Setup</h2>
-      <ul>
-        <li><span class="emoji">📁</span>Create folder <code>networking</code>, then file <code>simple-server.js</code>.</li>
-        <li><span class="emoji">📦</span>Import module: <pre><code>const net = require('net');</code></pre></li>
-        <li><span class="emoji">🚀</span>Make server:<pre><code>const server = net.createServer(socket =&gt; {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · First TCP connection · Taglish lesson</p><h1>Unang TCP server: dalawang terminals</h1><p>Server listens, client connects, bytes arrive. Start server muna at gamitin ang same loopback address/port.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Separate files ang server/client snippets; huwag duplicate net declarations sa isang module. Add server at socket/client error handlers. One-shot client should end kapag done; close server intentionally after exercise.</p><p>One write can split across data events; several writes can combine. Per-chunk toString is only simple controlled ASCII logging, hindi complete UTF-8 message parser. Real chat needs framing/decoding.</p><p>Socket is Duplex. Local write success is not remote print/process/persist confirmation. Use matching TCP client; browser speaks HTTP at hindi automatic web page ang raw TCP app. Capture/monitor byte counters can include different overhead ayon sa tool.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const net = require('net');</code></pre></div><h3>Fragment 2</h3><div><pre><code>const server = net.createServer(socket =&gt; {
   socket.on('data', data =&gt; {
     console.log(data.toString('utf8'));
   });
 });
 server.listen(3099, '127.0.0.1', () =&gt; {
   console.log('Server listening on', server.address());
-});</code></pre></li>
-        <li><span class="emoji">🔗</span>Run with <code>node simple-server.js</code>. It listens on port <code>3099</code> of loopback.</li>
-      </ul>
-    </div>
-
-    <!-- New Card: Sending Data to TCP Server -->
-    <div class="card">
-      <h2>📨 Simple TCP Client (Sender)</h2>
-      <ul>
-        <li><span class="emoji">📦</span>In <code>simple-sender.js</code>, import same module and connect:</li>
-        <pre><code>const net = require('net');
+});</code></pre></div><h3>Fragment 3</h3><div><pre><code>const net = require('net');
 const client = net.createConnection({ host:'127.0.0.1', port:3099 }, () =&gt; {
   client.write('Hello from sender!');
-});</code></pre>
-        <li><span class="emoji">▶️</span>Run after server: <code>node simple-sender.js</code>. Server logs the message.</li>
-        <li><span class="emoji">🔄</span>Socket is a duplex stream: you can <code>socket.on('data')</code> and <code>socket.write()</code>.</li>
-      </ul>
-    </div>
-
-    <!-- New Card: Viewing Packets in Wireshark -->
-    <div class="card">
-      <h2>🔍 Inspecting with Wireshark</h2>
-      <ul>
-        <li><span class="emoji">💻</span>Open Wireshark and select interface <code>Loopback</code> for <code>127.0.0.1</code>.</li>
-        <li><span class="emoji">⚡</span>Run server & sender, then stop capture to view packets.</li>
-        <li><span class="emoji">📑</span>Look for Protocol <code>TCP</code> and Port <code>3099</code>.</li>
-        <li><span class="emoji">📊</span>Right-click a packet &gt; Follow &gt; TCP Stream to see payload.</li>
-        <li><span class="emoji">🔎</span>Expand layers: Frame &gt; Ethernet II &gt; Internet Protocol &gt; TCP to view headers.</li>
-      </ul>
-    </div>
-
-    <!-- New Card: Observing Packet Details -->
-    <div class="card">
-      <h2>🔧 Packet Details Explained</h2>
-      <ul>
-        <li><span class="emoji">📐</span>Frame length includes headers + data (often > payload size).</li>
-        <li><span class="emoji">📝</span>Headers contain source/destination MAC, IP, ports, sequence numbers.</li>
-        <li><span class="emoji">📶</span>Actual data appears under TCP payload in hex and ASCII.</li>
-        <li><span class="emoji">💡</span>Activity Monitor shows only payload bytes, not header overhead.</li>
-      </ul>
-    </div>
-  </div>
-</body>
+});</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

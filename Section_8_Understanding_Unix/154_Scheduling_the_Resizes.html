@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🗂️ Video Resize Queue – Study Notes</title>
+  <title>Resize queue: may slot, may finally</title>
   <style>
     body {
       margin: 0; padding: 20px;
@@ -48,40 +48,16 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🗂️ Video Resize Queue – Study Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>1️⃣ Why Queue? 🤔</h2>
-      <p>Resizing videos is heavy and can take minutes or hours. If we fire many at once, CPU spikes and crashes. We’ll queue jobs so only one runs at a time.</p>
-    </div>
-
-    <div class="card">
-      <h2>2️⃣ What Is a Queue? 📚</h2>
-      <ul>
-        <li><strong>FIFO:</strong> First In → First Out</li>
-        <li><code>enqueue()</code> adds to end</li>
-        <li><code>dequeue()</code> removes from front</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>3️⃣ Queue Demo</h2>
-      <pre><code>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Resize queue · Taglish lesson</p><h1>Resize queue: may slot, may finally</h1><p>Simple ang FIFO list. Ang failure handling ang magpapasya kung patuloy itong uusad.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Source execute placeholder clears current immediately; real async task must be awaited. Release slot in finally even kapag failed ang job, cleanup, o DB save. Ensure one drain loop at caught rejections para hindi double-run o permanent stall.</p><p>Bound queue depth at per-user submissions. One FFmpeg job can use many threads; job count is not equal to CPU count. Timeouts, cancellation, fairness, at dedup are separate concerns.</p><p>Return accepted job id, hindi unqualified done. In-memory queue is lost on restart. Test failed first job followed by successful second job—dapat makausad pa rin.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="JS"><code>
 // start
 let q = [];
 q.push("A"); // enqueue
 q.push("B");
 console.log(q.shift()); // "A" (dequeue)
 console.log(q.shift()); // "B"
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>4️⃣ Build JobQueue Class</h2>
-      <pre><code>
+      </code></pre></div><h3>Fragment 2</h3><div><pre data-language="JS"><code>
 class JobQueue {
   constructor() {
     this.jobs = [];       // waiting list
@@ -112,26 +88,16 @@ class JobQueue {
     this.executeNext();
   }
 }
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>5️⃣ Enqueue in Controller</h2>
-      <pre><code>
+      </code></pre></div><h3>Fragment 3</h3><div><pre data-language="JS"><code>
 // in video.js route:
 const jobs = new JobQueue();
 
-app.post('/api/video/resize', (req,res) => {
+app.post('/api/video/resize', (req,res) =&gt; {
   const { videoId, width, height } = req.body;
   jobs.enqueue({ type:'resize', videoId, width, height });
   res.status(200).json({ status:'success', message:'Resize scheduled' });
 });
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>6️⃣ Execute a Job</h2>
-      <pre><code>
+      </code></pre></div><h3>Fragment 4</h3><div><pre data-language="JS"><code>
 async execute(job) {
   const { videoId, width, height } = job;
   const inPath  = `storage/${videoId}/original.mp4`;
@@ -146,24 +112,5 @@ async execute(job) {
   this.current = null;
   this.executeNext();
 }
-      </code></pre>
-    </div>
-
-    <div class="card">
-      <h2>7️⃣ Benefits ✅</h2>
-      <ul>
-        <li>🛡️ Avoid CPU overload</li>
-        <li>⌛ Users get immediate response (“Scheduled!”)</li>
-        <li>🔄 Jobs run in order</li>
-        <li>🔧 Easy to extend for other tasks</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>8️⃣ Next Steps 🚀</h2>
-      <p>In the next video we’ll add persistence and retry logic so jobs survive restarts!</p>
-    </div>
-
-  </div>
-</body>
+      </code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

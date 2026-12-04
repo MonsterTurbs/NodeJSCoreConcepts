@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>🚀 Shared Memory Performance Boost: Beginner-Friendly Notes</title>
+  <title>Shared-memory performance: bawas copy, may tradeoffs</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -54,83 +54,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🚀 Shared Memory vs Message Passing</h1>
-  <div class="container">
-
-    <!-- Card 1: Why Shared Memory? -->
-    <div class="card">
-      <h2>💡 Why Use Shared Memory?</h2>
-      <ul>
-        <li><span class="emoji">⚡</span>Eliminate frequent data copies → fewer memory operations</li>
-        <li><span class="emoji">⚙️</span>Faster writes/reads via <code>SharedArrayBuffer</code> + typed arrays</li>
-        <li><span class="emoji">📈</span>Great for memory-intensive tasks (big arrays) and also helps CPU tasks</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Setup Shared Buffers -->
-    <div class="card">
-      <h2>🔧 Setup Shared Buffers</h2>
-      <ul>
-        <li><span class="emoji">📦</span>Create buffers in main thread:</li>
-        <li>
-          ```js
-          const primesBuf = new SharedArrayBuffer(totalPrimes * 8);
-          const lockBuf   = new SharedArrayBuffer(4);
-          ```
-        </li>
-        <li><span class="emoji">🚚</span>Pass both buffers as `workerData` to each worker</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Locking & Writing -->
-    <div class="card">
-      <h2>🔒 Lock & Write Safely</h2>
-      <ul>
-        <li><span class="emoji">🔑</span>Use a mutex buffer and Atomics for safe writes:</li>
-        <li>
-          ```js
-          // in worker:
-          lock(mutexBuf);
-          primes64.set(generatedPrimes, writeOffset);
-          unlock(mutexBuf);
-          ```
-        </li>
-        <li><span class="emoji">🧩</span>Prevent race conditions without heavy message passing</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: CPU-Intensive Example -->
-    <div class="card">
-      <h2>🧮 Prime Generation Example</h2>
-      <ul>
-        <li><span class="emoji">✅</span>CPU-heavy task but shared memory still speeds it up</li>
-        <li><span class="emoji">⏱️</span>Original (message passing): ~1000s</li>
-        <li><span class="emoji">🚀</span>Shared memory version: ~200s (~5× faster!)</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Memory-Intensive Example -->
-    <div class="card">
-      <h2>📊 Large Array Example</h2>
-      <ul>
-        <li><span class="emoji">🗃️</span>Worker builds big arrays of numbers</li>
-        <li><span class="emoji">⏱️</span>Message passing: ~7s</li>
-        <li><span class="emoji">🚀</span>Shared memory: ~2s (~3× faster!)</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Key Takeaways -->
-    <div class="card">
-      <h2>📝 Key Takeaways</h2>
-      <ul>
-        <li><span class="emoji">🏎️</span>Shared memory often outperforms heavy message passing</li>
-        <li><span class="emoji">🔐</span>Always guard writes with Atomics (locks)</li>
-        <li><span class="emoji">⚖️</span>Balance CPU vs memory intensity to choose strategy</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Shared-memory performance · Taglish lesson</p><h1>Shared-memory performance: bawas copy, may tradeoffs</h1><p>Kapag malaki ang arrays, puwedeng mahal ang pag-clone. Pero minsan mas simple at sapat ang transferable buffer.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Layout bago speedup</h2><p>Compute required bytes with checked bounds bago SharedArrayBuffer allocation. Ang totalPrimes × 8 ay may numeric representation choice: Float64 versus BigUint64 have different precision/semantics. Hindi lahat ng large prime values ay exact sa Number.</p><p>Kung disjoint output ranges ang bawat worker, puwedeng walang shared-write lock sa data regions, pero kailangan pa rin ng completion/publication protocol. Kapag shared writeOffset, protect allocation/reservation of ranges, hindi lang ang array copy.</p></section><section class="tl-card"><h2>Sukatin ang buong pipeline</h2><p>Include computation, synchronization, allocation, aggregation, at GC. Source 5×/3× figures are specific observations. Contention at cache-line sharing can erase gains; unnecessary locks can serialize the work.</p><p>Verify byte-for-byte o element-for-element result at completion. Huwag magbasa ng partially written region. Piliin ang pinaka-simple na design na pumapasa sa correctness at actual performance target.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🎨 Serving CSS & JS – Beginner Notes</title>
+  <title>CSS at JS: hiwalay na resource requests</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -49,90 +49,14 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🎨 Serving CSS & JS – Beginner Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🌐 How Browsers Fetch Resources</h2>
-      <ul>
-        <li><span class="emoji">📥</span>Browser parses HTML and sees `<link>` & `<script>` tags.</li>
-        <li><span class="emoji">🔗</span>Automatically sends GET requests for CSS/JS URLs.</li>
-        <li><span class="emoji">🛣️</span>If URL is relative (e.g. <code>/styles.css</code>), it goes to same server/port.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🎨 Linking CSS in HTML</h2>
-      <ul>
-        <li><span class="emoji">➕</span>Add in `<head>`:
-          <pre>&lt;link rel="stylesheet" href="/styles.css"&gt;</pre>
-        </li>
-        <li><span class="emoji">⚙️</span>Browser then requests <code>/styles.css</code> via GET.</li>
-        <li><span class="emoji">🎨</span>To test: open DevTools → Network → Refresh → see <code>styles.css</code> request.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🖥️ Server: Handle CSS Route</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>Check in <code>server.js</code>:
-          <pre>if (req.method === 'GET' && req.url === '/styles.css') { … }</pre>
-        </li>
-        <li><span class="emoji">📄</span>Set header:
-          <code>res.setHeader('Content-Type','text/css')</code>
-        </li>
-        <li><span class="emoji">📂</span>Stream file:
-          <pre>
-const fh = await fs.open('./public/styles.css');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · CSS and JS resources · Taglish lesson</p><h1>CSS at JS: hiwalay na resource requests</h1><p>Pagkabasa ng HTML, browser follows URLs. Bawat CSS/JS response may sariling route, status, at media type.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Na-escape ang literal script/head/link mentions sa source na dating lumulunok sa remaining examples. Backup remains intact at visible na ang five code examples. Root-relative URLs refer origin root; subpath hosting may need adjusted base. Cache can avoid fresh requests.</p><p>Use text/css for styles at text/javascript for JS. File open/pipe still need errors at abort handling. Ellipsis routes are placeholders. Test actual style/console change, resolved URL, type, at status. Favicon behavior varies; complete not-found response if absent.</p><p>Maintained static middleware also handles restricted paths, HEAD, cache/conditionals, at failures. Huwag buong project root ang gawing public dahil puwedeng kasama ang config/secrets.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>&lt;link rel="stylesheet" href="/styles.css"&gt;</pre></div><h3>Fragment 2</h3><div><pre>&lt;script src="/script.js"&gt;&lt;/script&gt;</pre></div><h3>Fragment 3</h3><div><pre>if (req.method === 'GET' &amp;&amp; req.url === '/styles.css') { … }</pre></div><h3>Fragment 4</h3><div><pre>const fh = await fs.open('./public/styles.css');
 fh.createReadStream().pipe(res);
-          </pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>💾 Serving JavaScript</h2>
-      <ul>
-        <li><span class="emoji">🔗</span>In HTML, before `</body>` add:
-          <pre>&lt;script src="/script.js"&gt;&lt;/script&gt;</pre>
-        </li>
-        <li><span class="emoji">⚙️</span>Server route:
-          <pre>
-if (req.method === 'GET' && req.url === '/script.js') {
+          </pre></div><h3>Fragment 5</h3><div><pre>if (req.method === 'GET' &amp;&amp; req.url === '/script.js') {
   res.setHeader('Content-Type','text/javascript');
   const fh = await fs.open('./public/script.js');
   fh.createReadStream().pipe(res);
 }
-          </pre>
-        </li>
-        <li><span class="emoji">🖱️</span>Test by adding <code>alert('Hello from JS!')</code> in <code>public/script.js</code>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚙️ Default Favicon Request</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>Browsers automatically request <code>/favicon.ico</code> for the tab icon.</li>
-        <li><span class="emoji">❗</span>If unhandled, it remains pending/404. Options:
-          <ul>
-            <li>Provide an icon: serve <code>public/favicon.ico</code> with <code>image/x-icon</code>.</li>
-            <li>Or ignore if not needed.</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🚀 Automating “static” Files</h2>
-      <ul>
-        <li><span class="emoji">📂</span>If many files (CSS, JS, images…), writing routes is tedious.</li>
-        <li><span class="emoji">🔧</span>Use a loop or a library (e.g. Express’s <code>express.static('public')</code>) to serve all files.</li>
-        <li><span class="emoji">⚡</span>Behind the scenes: map file extensions → MIME types → stream file.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+          </pre></div><h3>Fragment 6</h3><div><code>res.setHeader('Content-Type','text/css')</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

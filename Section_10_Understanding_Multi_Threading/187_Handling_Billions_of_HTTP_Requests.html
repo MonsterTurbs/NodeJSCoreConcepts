@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>🚀 Benchmarking HTTP Routes: Beginner-Friendly Study Notes</title>
+  <title>HTTP benchmarks: concurrency bago paramihan ng threads</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -55,71 +55,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🚀 Benchmarking HTTP Routes: Study Notes</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>📋 Overview</h2>
-      <ul>
-        <li><span class="emoji">🎯</span>Goal: send large numbers of HTTP requests to an endpoint and measure speed.</li>
-        <li><span class="emoji">🧰</span>Tools: <code>worker_threads</code> to spawn “clients” sending requests in parallel.</li>
-        <li><span class="emoji">🔬</span>Compare performance: single thread, multi-thread, batching, clustering.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>📝 Request-Sender Script</h2>
-      <ul>
-        <li><span class="emoji">⚙️</span><strong>calc.js</strong>: each worker sends N requests sequentially, awaiting each before next.</li>
-        <li><span class="emoji">🔄</span>Distributes total requests evenly: <code>count/threads</code> per worker.</li>
-        <li><span class="emoji">⏱️</span>Logs start/end times to compute total duration.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>💻 IO Performance & Threads</h2>
-      <ul>
-        <li><span class="emoji">🌐</span>HTTP is I/O-bound: Node’s async model excels at handling many concurrent requests.</li>
-        <li><span class="emoji">🔄</span>Adding threads still helps—while one thread awaits, others fire new requests.</li>
-        <li><span class="emoji">📊</span>Example: 100 K requests—single thread took 5 s; 4 threads took ~2 s.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>🧩 Batching Requests</h2>
-      <ul>
-        <li><span class="emoji">📦</span><strong>calc_batch.js</strong>: send requests in small groups (e.g. 150 at once), <code>Promise.all</code>, then next batch.</li>
-        <li><span class="emoji">⚡️</span>One thread + batching matched multi-thread performance: Node handles I/O efficiently.</li>
-        <li><span class="emoji">🔧</span>Batching = group many small tasks &amp; await together (the reverse of CPU‐batching).</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>⚖️ Clustering for Scale</h2>
-      <ul>
-        <li><span class="emoji">🖥️</span>Cluster mode: spawn one Node instance per CPU core (e.g. 12 cores → 12 workers).</li>
-        <li><span class="emoji">📈</span>Example: 5 M requests—single machine, single thread ~60 s; 12 instances ~11 s.</li>
-        <li><span class="emoji">🔒</span>Ethics: only benchmark your own servers—unauthorized load tests can be illegal!</li>
-      </ul>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2>🔍 Insights & Next Steps</h2>
-      <ul>
-        <li><span class="emoji">🛠️</span>Use this testing to uncover hidden bugs (e.g. file-handle leaks under load).</li>
-        <li><span class="emoji">🌍</span>Try real-world scenarios: add DB lookups, auth flows, HTTPS → further optimize.</li>
-        <li><span class="emoji">🎓</span>Experiment on cloud VMs, compare CPU types, SSD speeds, CDN performance.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · HTTP benchmarks · Taglish lesson</p><h1>HTTP benchmarks: concurrency bago paramihan ng threads</h1><p>Hindi kailangan ng bilyong requests para matuto. Maliit at kontroladong local load test muna, na may tamang measurements.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Sequential versus concurrent</h2><p>Kung bawat worker ay nag-a-await ng isang request bago ang susunod, ang pagdagdag ng workers ay nagdadagdag din ng network concurrency. Hindi patas na i-attribute lahat ng speedup sa parallel CPU execution.</p><p>Ihambing sa isang thread na may bounded concurrent requests. Ang batches na may Promise.all ay isang paraan; rolling window can avoid batch tail stalls. Huwag gumawa ng isang Promise.all para sa milyon-milyong requests.</p></section><section class="tl-card"><h2>Ano ang ire-report?</h2><p>Successful at failed requests, throughput, latency percentiles, active connections, queueing, server/client CPU, at memory. I-distribute ang count with remainder para walang nawawalang requests. Consume responses, set timeouts, at gamitin ang consistent keep-alive policy.</p><p>Cluster can increase server capacity kung CPU/application processing ang limit, pero DB, network, disk, at load generator can bottleneck first. Course timing numbers are examples, hindi promise. Sarili o explicitly authorized na server lang ang i-load-test at may bounded duration.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

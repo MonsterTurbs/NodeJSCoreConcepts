@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🎨 Lossy Compression – Study Notes</title>
+  <title>Lossy media: quality tradeoff</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f9fafb; color:#333; }
     h1 { text-align:center; margin-bottom:1em; }
@@ -30,56 +30,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🎨 Lossy Compression</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>❓ What Is Lossy Compression?</h2>
-      <ul>
-        <li>We <strong>lose some data</strong> (quality) to shrink file size.</li>
-        <li>Ideal for multimedia (<em>images, audio, video</em>), <strong>not</strong> for text/UTF-8.</li>
-        <li>Once done, <strong>you cannot restore</strong> the exact original.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📂 Common Lossy Formats</h2>
-      <ul>
-        <li><strong>Images:</strong> JPEG (removes colors/details humans don’t notice)</li>
-        <li><strong>Audio:</strong> MP3, AAC (drops inaudible frequencies)</li>
-        <li><strong>Video:</strong> H.264 (saves key frames + references motion)</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>💡 Why It Works</h2>
-      <ul>
-        <li>Humans can’t perceive all details—drop “unimportant” bits.</li>
-        <li>Images: merge similar pixels → big size drop (50 MB → ~800 KB!)</li>
-        <li>Audio: collapse frequencies outside hearing range.</li>
-        <li>Video: store full frames + only changes between frames.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🚫 Don’t Re-Compress Lossy Files</h2>
-      <ul>
-        <li>Re-zipping/jpeg-compressing an already lossy file gives <strong>no gain</strong>.</li>
-        <li>May even grow size—wasteful compute for no benefit.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔧 How to Apply</h2>
-      <ul>
-        <li>Usually a one-time step <em>before</em> serving files.</li>
-        <li>Tools: <code>ffmpeg</code>, ImageMagick, online converters, or “Save As → JPEG” in editors.</li>
-        <li>Pick quality/bitrate slider to balance size vs. look/sound.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Lossy media · Taglish lesson</p><h1>Lossy media: quality tradeoff</h1><p>Quality, resolution, at bitrate ang itutugma sa pangangailangan. Keep originals kung kailangan ng later editing.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>JPEG, MP3/AAC, at video codecs exploit spatial/temporal/perceptual structure; hindi simpleng tanggalin lang lahat ng inaudible frequency o merge pixels. May codec families ding may lossless modes.</p><p>Repeated lossy re-encoding can accumulate damage. Gzip of already-compressed content usually gains little, pero hindi mathematically always zero. Lower-quality re-encoding can shrink further with additional loss.</p><p>Huwag lossy transform ang program/database bytes na kailangan exact. Sukatin representative content at preserve compatibility. Tingnan at pakinggan ang result, hindi file size lang.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

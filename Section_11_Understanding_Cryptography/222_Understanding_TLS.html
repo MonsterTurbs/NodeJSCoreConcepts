@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Understanding TLS 🔒</title>
+  <title>TLS orientation: authenticated secure channel</title>
   <style>
     body {
       background-color: #eef2f7;
@@ -45,25 +45,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🔒</span>Understanding TLS</h2>
-    <p><span class="emoji">🛡️</span><strong>What it is:</strong>  
-      TLS (Transport Layer Security) is like a secret tunnel for data on the internet—keeping messages private and safe from tampering.</p>
-    <p><span class="emoji">🚀</span><strong>Why use it:</strong>  
-      Ensures that when you visit websites or send info online, nobody else can read or change your data.</p>
-    <p><span class="emoji">🔑</span><strong>Key Steps in a TLS Handshake:</strong></p>
-    <ul>
-      <li><span class="emoji">👋</span>Client Hello: Your browser says “Hello” and shares what it supports.</li>
-      <li><span class="emoji">🤝</span>Server Hello: Server replies, picks settings, and sends its digital certificate.</li>
-      <li><span class="emoji">🔍</span>Certificate Check: Browser checks the certificate is valid and trusted.</li>
-      <li><span class="emoji">🔐</span>Key Exchange: Both sides agree on secret keys using asymmetric math.</li>
-      <li><span class="emoji">✅</span>Secure Connection: All further messages are encrypted with those agreed keys.</li>
-    </ul>
-    <p class="note"><span class="emoji">📅</span>This lecture is part of the second module release (May–July). Title and timing may change before final publication.</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · TLS orientation · Taglish lesson</p><h1>TLS orientation: authenticated secure channel</h1><p>Handshake muna para magkasundo sa parameters at keys, saka protected application records.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Unahin ang context</h2><p><strong>Status ng source:</strong> preview/announcement lang ang original page, wala pang buong lecture. Ang orientation sa ibaba ay dagdag na study note; hindi ito transcript ng unreleased video. Walang confirmed release date sa local source, kaya hindi natin ituturing na bagong schedule ang lumang May–July announcement.</p></section><section class="tl-card"><h2>Maikling Taglish orientation</h2><p>ClientHello advertises capabilities; server selects supported parameters. Certificate-based handshakes include identity authentication at key-establishment steps. Exact ordering/messages depend on TLS version at resumption/PSK mode, kaya simplified lang ang six-step source diagram.</p><p>After successful handshake, traffic keys protect records with integrity at confidentiality under the protocol assumptions. TLS protects connection endpoints, hindi data after a compromised endpoint decrypts it. Reference: <a href="https://nodejs.org/api/tls.html">Node TLS documentation</a>.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

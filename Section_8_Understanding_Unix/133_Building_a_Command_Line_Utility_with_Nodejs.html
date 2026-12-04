@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🐱 Build a Cat-Style CLI Tool in Node</title>
+  <title>show/cat CLI: file o stdin papuntang stdout</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -55,90 +55,22 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🐱 Build “cat” CLI Tool in Node</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>📋 What “cat” Does</h2>
-      <ul>
-        <li>Reads file(s) or <code>stdin</code></li>
-        <li>Writes contents to <code>stdout</code></li>
-        <li>Keeps streaming until end-of-file</li>
-      </ul>
-      <p>Can also pipe: <code>echo "hi" | cat</code> → outputs <em>hi</em>.</p>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>⚙️ Setup &amp; Modules</h2>
-      <p>Start <code>cat.js</code> with:</p>
-      <pre><code>const fs = require('fs');
-const { stdin, stdout, exit } = require('process');</code></pre>
-      <p>Use <code>stdin</code> for piped input, <code>fs</code> for files.</p>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>🔄 Reading from stdin</h2>
-      <pre><code>stdin.on('data', chunk =&gt; {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · show/cat CLI · Taglish lesson</p><h1>show/cat CLI: file o stdin papuntang stdout</h1><p>Gagawa tayo ng maliit na byte-copy tool. Data lang sa stdout; diagnostics sa stderr.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Pumili ng isang input mode para hindi mag-agawan ang readers. First manual data handler ignores stdout backpressure; pipe helps ordinary flow pero kailangan pa rin ng error handling. Missing file, empty input, quoted paths, at downstream EPIPE are useful tests.</p><p>Huwag process.exit agad sa reader end; maaaring may pending stdout bytes pa. Let handles drain at set process.exitCode on failure. Huwag basta isara ang inherited stdout kung reusable process ang context.</p><p>Alias is a local shortcut. Portable package CLI needs suitable shebang/bin metadata at installation context. Hindi kailangang perfect package agad para maunawaan ang stream contract.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="JS"><code>const fs = require('fs');
+const { stdin, stdout, exit } = require('process');</code></pre></div><h3>Fragment 2</h3><div><pre data-language="JS"><code>stdin.on('data', chunk =&gt; {
   stdout.write(chunk);
 });
-</code></pre>
-      <p>Streams data from keyboard or pipe until <code>EOF</code>.</p>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>📂 Handling File Argument</h2>
-      <pre><code>const fp = process.argv[2];
+</code></pre></div><h3>Fragment 3</h3><div><pre data-language="JS"><code>const fp = process.argv[2];
 if (fp) {
   const rs = fs.createReadStream(fp);
   rs.pipe(stdout);
   rs.on('end', () =&gt; exit(0));
-}</code></pre>
-      <p>Reads file if an argument is given, then exits with code <code>0</code>.</p>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>✨ Putting It Together</h2>
-      <pre><code>if (!fp) {
+}</code></pre></div><h3>Fragment 4</h3><div><pre data-language="JS"><code>if (!fp) {
   stdin.pipe(stdout);
 } else {
   // file code above…
-}</code></pre>
-      <p>Supports both piping <code>stdin</code> and file-reading.</p>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="card">
-      <h2>🔧 Usage Examples</h2>
-      <pre><code>node cat.js somefile.txt           # read file
+}</code></pre></div><h3>Fragment 5</h3><div><pre data-language="Bash"><code>node cat.js somefile.txt           # read file
 echo "hello" | node cat.js            # read stdin
-node cat.js file.txt | tr a-z A-Z     # pipe into TR</code></pre>
-    </div>
-
-    <!-- Card 7 -->
-    <div class="card">
-      <h2>🎗️ Add an Alias</h2>
-      <p>In your <code>~/.bashrc</code> or <code>~/.zshrc</code>:</p>
-      <pre><code>alias mycat='node /path/to/cat.js'</code></pre>
-      <p>You can then run: <code>mycat file.txt</code></p>
-    </div>
-
-    <!-- Card 8 -->
-    <div class="card">
-      <h2>🚀 Why This Matters</h2>
-      <ul>
-        <li>🔹 Learn streams, args &amp; exit codes</li>
-        <li>🔹 Build custom CLI tools in Node</li>
-        <li>🔹 Combine with pipes &amp; redirection</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+node cat.js file.txt | tr a-z A-Z     # pipe into TR</code></pre></div><h3>Fragment 6</h3><div><pre data-language="Bash"><code>alias mycat='node /path/to/cat.js'</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

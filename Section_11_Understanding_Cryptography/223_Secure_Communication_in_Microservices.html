@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Secure Communication in Microservices 🔗</title>
+  <title>Microservices: kilalanin ang kausap sa bawat boundary</title>
   <style>
     body {
       background-color: #f0f4f8;
@@ -45,23 +45,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🔗</span>Secure Communication in Microservices</h2>
-    <p><span class="emoji">🏗️</span><strong>What it is:</strong>  
-      Techniques to protect data and verify services talking to each other in a microservices architecture.</p>
-    <p><span class="emoji">🔒</span><strong>Core Methods:</strong></p>
-    <ul>
-      <li><span class="emoji">🛡️</span>mTLS (Mutual TLS): Both client &amp; server present certificates to authenticate each other.</li>
-      <li><span class="emoji">🔑</span>API Keys &amp; Tokens: Short-lived tokens or API keys for service-to-service authentication.</li>
-      <li><span class="emoji">🌐</span>Service Mesh: Tools like Istio handle encryption, cert rotation, and policy enforcement automatically.</li>
-    </ul>
-    <p><span class="emoji">🚀</span><strong>Why it matters:</strong>  
-      Keeps your internal calls private, blocks unauthorized services, and defends against eavesdropping.</p>
-    <p class="note"><span class="emoji">📅</span>This lecture is part of the second module release (May–July). Title and timing may change before final publication.</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Microservices · Taglish lesson</p><h1>Microservices: kilalanin ang kausap sa bawat boundary</h1><p>Internal network ay hindi automatic trust boundary. Identity at authorization pa rin ang kailangan.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Unahin ang context</h2><p><strong>Status ng source:</strong> preview/announcement lang ang original page, wala pang buong lecture. Ang orientation sa ibaba ay dagdag na study note; hindi ito transcript ng unreleased video. Walang confirmed release date sa local source, kaya hindi natin ituturing na bagong schedule ang lumang May–July announcement.</p></section><section class="tl-card"><h2>Maikling Taglish orientation</h2><p>mTLS authenticates both sides with certificates where configured. Short-lived service credentials at scoped tokens can express additional authorization. Certificate identity alone is not permission for every operation.</p><p>Service mesh can help automate transport policy at rotation, pero configuration, trust anchors, observability, at failure handling remain responsibilities. Huwag i-log ang bearer tokens; plan rotation at revocation without silently disabling validation.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

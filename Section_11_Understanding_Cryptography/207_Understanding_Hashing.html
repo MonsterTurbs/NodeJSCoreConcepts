@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Beginner-Friendly Hashing Study Notes 📚</title>
+  <title>Hashing: fingerprint ng bytes</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -36,27 +36,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🔍</span>What Is Hashing?</h2>
-    <p>A hash function takes any size of data (“message”) and crunches it into a fixed‐size output called a <strong>hash</strong> or <strong>digest</strong>. For example, no matter if you hash one word or a big video, the result is always 256 bits long (for SHA-256).</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🛡️</span>Why Do We Hash?</h2>
-    <ul>
-      <li><strong>Integrity</strong>: Detect if data was changed in transit 🔄</li>
-      <li><strong>Authentication</strong>: Verify someone’s identity (e.g. password checks) ✅</li>
-      <li><strong>Key Derivation</strong>: Turn a simple password into a strong AES key 🔑</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">⚙️</span>Basic Hash Example in JavaScript</h2>
-    <pre>
-const crypto = require('crypto');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Hashing · Taglish lesson</p><h1>Hashing: fingerprint ng bytes</h1><p>Isang maliit na digest para sa kahit maliit o malaking input. Hindi nito itinatago ang mahinang password at hindi rin ito decryption puzzle.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Deterministic output</h2><p>SHA-256 returns 256 bits, o 32 bytes, commonly displayed as 64 hex characters. Parehong input bytes give the same digest; magkaibang encoding o newline ay ibang input. Sa createHash example, update supplies bytes at digest finalizes the result.</p><p>Preimage resistance: mahirap humanap ng input para sa given digest. Second-preimage: given one message, mahirap humanap ng ibang kapareho ang hash. Collision resistance: mahirap humanap ng kahit anong dalawang magkaibang inputs with equal digest.</p></section><section class="tl-card"><h2>Ano ang mapapatunayan?</h2><p>File hash checks integrity only kung trusted ang expected hash. Attacker na kayang palitan ang file at hash can replace both. HMAC/signatures add keyed authentication. MD5 at SHA-1 are unsuitable for collision-resistant security uses.</p><p>Passwords need unique salt at dedicated password KDF, hindi plain fast SHA-256. KDF does not invent password entropy; it raises guessing cost. Hashing is a building block, hindi buong authentication system.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre>const crypto = require('crypto');
 
 // Create a SHA-256 hasher
 const hasher = crypto.createHash('sha256');
@@ -68,41 +50,5 @@ hasher.update('Hello, world! 🌎');
 const digest = hasher.digest('hex');
 
 console.log(digest);
-    </pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📋</span>Popular Hash Algorithms</h2>
-    <ul>
-      <li><strong>✅ SHA-256</strong> – 256-bit output (very widely used)</li>
-      <li><strong>✅ SHA-512</strong> – 512-bit output (extra security)</li>
-      <li><strong>⚠️ MD5</strong> and <strong>⚠️ SHA-1</strong> – broken, don’t use!</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔒</span>What Makes a Hash “Secure”?</h2>
-    <ol>
-      <li><strong>Preimage resistance</strong>: Cannot reverse hash → original data 🔐</li>
-      <li><strong>2nd preimage resistance</strong>: Cannot find a 2nd input matching same hash 🔑</li>
-      <li><strong>Collision resistance</strong>: Cannot find any two inputs with same hash ⚔️</li>
-      <li><strong>Avalanche effect</strong>: Tiny input change → completely different hash ❄️</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🌐</span>Hashing in the Real World</h2>
-    <ul>
-      <li><strong>Passwords:</strong> Store salted hashes instead of plain text 🔑</li>
-      <li><strong>File checks:</strong> Verify downloads with `sha256sum file` 📂</li>
-      <li><strong>Cryptocurrencies:</strong> Bitcoin miners compute trillions of SHA-256 ⛏️</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📚</span>Next Steps</h2>
-    <p>In the next section, we’ll implement SHA-256 from scratch in Node.js to see exactly how the math works! 🎓</p>
-  </div>
-
-</body>
+    </pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🛠️ Adding Middleware to Butter</title>
+  <title>Middleware: isang next, isang response owner</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -47,29 +47,12 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🛠️ Adding Middleware to Butter</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🔍 What Is Middleware?</h2>
-      <ul>
-        <li><span class="emoji">🔄</span>Functions that run <em>before</em> your route handler.</li>
-        <li><span class="emoji">🚦</span>Can perform tasks like auth, JSON parsing, CORS, logging…</li>
-        <li><span class="emoji">➡️</span>Call `next()` when done so the next middleware or route runs.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📜 Declaring Middleware</h2>
-      <ul>
-        <li><span class="emoji">✏️</span>In your app code:
-          <pre>
-// register three middlewares
-server.beforeEach((req,res,next) => {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Middleware dispatch · Taglish lesson</p><h1>Middleware: isang next, isang response owner</h1><p>Bawat stage either continues, responds, o fails. Explicit sequencing ang iwas sa duplicate o hanging routes.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Artificial two-second waits are demonstration. Source recursive call loses this binding; fix reference/scope at consistent method/path normalization. Validate functions, stop after response, at handle missing route.</p><p>next twice must be prevented/rejected. Responding middleware should not continue. Catch throws at awaited rejections; later timers/events need own propagation. Callback-style at promise-aware styles need clear contract to avoid double completion.</p><p>Bound request lifetime; hanging middleware needs timeout/cancel. Test order, auth short-circuit, invalid JSON, rejected async handler, unknown route, at no double writes. Tiny framework is useful kapag testable ang rules.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>// register three middlewares
+server.beforeEach((req,res,next) =&gt; {
   console.log("1st middleware")
-  setTimeout(() => next(),2000)
+  setTimeout(() =&gt; next(),2000)
 })
 server.beforeEach((req,res,next) =&gt; {
   console.log("2nd middleware")
@@ -79,53 +62,13 @@ server.beforeEach((req,res,next) =&gt; {
   console.log("3rd middleware")
   setTimeout(() =&gt; next(),2000)
 })
-          </pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚙️ Framework Changes: Store & Run</h2>
-      <ul>
-        <li><span class="emoji">📂</span>Add in constructor:
-          <pre>this.middleware = [];</pre>
-        </li>
-        <li><span class="emoji">➕</span>`beforeEach(fn)` pushes to array:
-          <pre>this.middleware.push(fn)</pre>
-        </li>
-        <li><span class="emoji">🏃</span>Invoke all before route:
-<pre>
-runMiddleware(req,res, list, i=0){
+          </pre></div><h3>Fragment 2</h3><div><pre>this.middleware = [];</pre></div><h3>Fragment 3</h3><div><pre>this.middleware.push(fn)</pre></div><h3>Fragment 4</h3><div><pre>runMiddleware(req,res, list, i=0){
   if(i===list.length) {
     // all done → call route
     this.routes[req.method+req.url](req,res)
   } else {
-    list[i](req,res,()=> runMiddleware(req,res,list,i+1))
+    list[i](req,res,()=&gt; runMiddleware(req,res,list,i+1))
   }
 }
-</pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔁 Using Recursion</h2>
-      <ul>
-        <li><span class="emoji">🔄</span>Define a function that re-calls itself with `i+1`.</li>
-        <li><span class="emoji">⛔</span>Exit when `i === middleware.length` → then run route.</li>
-        <li><span class="emoji">💡</span>Automatically handles any number of middlewares!</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🚀 Final Flow</h2>
-      <ul>
-        <li><span class="emoji">1️⃣</span>Incoming request → `runMiddleware(req,res,middleware,0)`</li>
-        <li><span class="emoji">2️⃣</span>Each middleware runs `fn(req,res,next)` in order</li>
-        <li><span class="emoji">3️⃣</span>After all, your route handler runs!</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+</pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

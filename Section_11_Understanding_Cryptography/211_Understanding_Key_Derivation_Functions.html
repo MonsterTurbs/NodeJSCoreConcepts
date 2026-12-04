@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Key Derivation Functions (KDF) 🔑</title>
+  <title>KDF: gawing mahal ang password guessing</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -40,85 +40,27 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🛣️</span>Roadmap Problem</h2>
-    <p>We need to derive strong keys (AES, RSA) from simple passwords or small PINs, and also securely hash user passwords before storing. 💾🔐</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔑</span>What Is a KDF?</h2>
-    <p>A <strong>Key Derivation Function</strong> takes a low‐entropy secret (like a password) plus a random <em>salt</em> and produces a high‐entropy key. It’s slow by design to resist brute‐force. 🐢</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🧩</span>PBKDF2</h2>
-    <p><strong>Password-Based Key Derivation Function 2</strong> is widely used (iOS, macOS, password managers).</p>
-    <pre><code>crypto.pbkdf2(
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · KDF · Taglish lesson</p><h1>KDF: gawing mahal ang password guessing</h1><p>Hindi madadagdagan ng algorithm ang secret entropy ng isang weak PIN. Pero puwedeng pahirapan ang bawat guess at ihiwalay ang users gamit ang salts.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Password KDF versus protocol KDF</h2><p>PBKDF2 repeats a PRF under defined parameters; scrypt at Argon2 include memory-cost choices. Salt is random public per-record data, hindi secret password substitute. Itago ang algorithm/version, salt, cost parameters, at verifier para mareproduce ang verification.</p><p>HKDF is for deriving separated keys from suitable input key material, hindi replacement password-hardening algorithm. Hindi rin ordinary PBKDF2 output lang ang pagbuo ng RSA key pair.</p></section><section class="tl-card"><h2>Async at bounded</h2><p>Source PBKDF2 iteration counts are examples, hindi universal current recommendation. Tune sa algorithm, hardware, latency budget, at threat model. Async API avoids blocking calling JS thread pero consumes worker capacity; limit concurrent requests.</p><p>32 derived bytes can fit AES-256, pero actual security remains bounded by password strength. Unique salts prevent reused verifier equality/precomputation, at login needs secure comparison, rate limits, at parameter validation.</p></section><section class="tl-card"><h2>Mga code example ng lesson</h2><p>Narito ang mga source example na kaugnay ng paliwanag sa itaas. Basahin muna ang corrections at limits bago patakbuhin; may ilang fragments na bahagi lang ng mas malaking project.</p><h3>Example 1</h3><pre><code>crypto.pbkdf2(
   password, 
   salt, 
   iterations, 
   keyLen, 
   'sha512',
-  (err, derivedKey) => {
+  (err, derivedKey) =&gt; {
     // use derivedKey (Buffer)
   }
-);</code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🌊</span>Salt & Iterations</h2>
-    <ul>
-      <li><strong>Salt</strong> – random bytes (e.g. <code>crypto.randomBytes(16)</code>) 💧</li>
-      <li><strong>Iterations</strong> – how many hash rounds (e.g. 100 000) 🔄</li>
-      <li>Higher = slower but stronger vs. brute‐force</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📏</span>Key Length & Digest</h2>
-    <ul>
-      <li><strong>keyLen</strong> – desired byte length (e.g. 32 bytes for AES-256)</li>
-      <li><strong>digest</strong> – hashing algorithm (“sha256” or “sha512”) 🛡️</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">💻</span>Demo Code</h2>
-    <pre><code>const crypto = require('crypto');
+);</code></pre><h3>Example 2</h3><pre><code>const crypto = require('crypto');
 const password   = 'myPassword';
 const salt       = crypto.randomBytes(16);
 const iterations = 100000;
 const keyLen     = 32;            // 256 bits
 const digest     = 'sha512';
 
-crypto.pbkdf2(password, salt, iterations, keyLen, digest, (err, key) => {
+crypto.pbkdf2(password, salt, iterations, keyLen, digest, (err, key) =&gt; {
   if (err) throw err;
   console.log('Derived key:', key.toString('hex'));
   console.log('Salt:', salt.toString('hex'));
-});</code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🌟</span>Other KDFs to Know</h2>
-    <ul>
-      <li><strong>scrypt</strong> – better for weak passwords 🚀</li>
-      <li><strong>HKDF</strong> – HMAC-based KDF, good for protocol keys 🔗</li>
-      <li><strong>Argon2</strong> – winner of the 2015 password hash contest 🥇</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📂</span>Storing Passwords</h2>
-    <p>Use a KDF (e.g. PBKDF2 or Argon2) + unique salt for each user. Store <em>both</em> derived hash + salt. On login, re-derive and compare. No plain SHA‐256 please! 🚫🔓</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">➡️</span>Next Steps</h2>
-    <p>With KDFs in hand, next we’ll tackle <strong>secure key exchange</strong> using asymmetric cryptography. Stay tuned! 🌐🔐</p>
-  </div>
-
-</body>
+});</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

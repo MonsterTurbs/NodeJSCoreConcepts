@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🧩 Middleware Tasks – Beginner Notes</title>
+  <title>Parser, auth, fallback: sakto sa scope</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -55,71 +55,23 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🧩 Key Middleware Tasks</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>📦 JSON-Body Parser</h2>
-      <ul>
-        <li><span class="emoji">📥</span>Check header:  
-          <code>req.headers["content-type"]==='application/json'</code>
-        </li>
-        <li><span class="emoji">🔍</span>Collect chunks:
-          <pre>let body=""; 
-req.on("data", c=> body+=c.toString());</pre>
-        </li>
-        <li><span class="emoji">✅</span>On end: parse &amp; attach:
-          <pre>req.on("end", ()=>{
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Middleware policies · Taglish lesson</p><h1>Parser, auth, fallback: sakto sa scope</h1><p>Order matters, pero hindi lahat ng middleware dapat tumakbo sa lahat ng requests.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Exact Content-Type equality misses parameters/case variants. Parse supported media type/charset; +json only if accepted by contract. Bound bytes/time, decode complete UTF-8, validate shape, at consume body once. Login helper has abort caveat.</p><p>Match normalized method at pathname para query does not bypass auth. Reject invalid/duplicate token, check live user/session, then attach trusted identity. Source equals-split is insufficient. State-changing cookie auth needs CSRF/origin strategy; client userId is not authority.</p><p>SPA shell only for intended navigation; APIs/assets must not become 200 HTML. Define HEAD/query behavior. sendFile type/default at async error handling must match helper contract; stop chain after response.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>let body=""; 
+req.on("data", c=&gt; body+=c.toString());</pre></div><h3>Fragment 2</h3><div><pre>req.on("end", ()=&gt;{
   req.body = JSON.parse(body);
   next();
-});</pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔒 Authentication Guard</h2>
-      <ul>
-        <li><span class="emoji">🚪</span>Protect only these routes:
-          <pre>const routes=["GET /api/user",
+});</pre></div><h3>Fragment 3</h3><div><code>req.headers["content-type"]==='application/json'</code></div><h3>Fragment 4</h3><div><pre>const routes=["GET /api/user",
   "PUT /api/user",
   "POST /api/posts",
-  "DELETE /api/logout"];</pre>
-        </li>
-        <li><span class="emoji">🍪</span>Read token cookie:
-          <pre>if(!req.headers.cookie) 
-  return res.status(401).json({error:"unauthorized"});</pre>
-        </li>
-        <li><span class="emoji">🔑</span>Verify session &amp; set user:
-          <pre>
-const token = req.headers.cookie.split("=")[1];
-const sess  = sessions.find(s=>s.token===token);
+  "DELETE /api/logout"];</pre></div><h3>Fragment 5</h3><div><pre>if(!req.headers.cookie) 
+  return res.status(401).json({error:"unauthorized"});</pre></div><h3>Fragment 6</h3><div><pre>const token = req.headers.cookie.split("=")[1];
+const sess  = sessions.find(s=&gt;s.token===token);
 if(!sess) return res.status(401).json({error:"unauthorized"});
 req.userId = sess.userId;
 next();
-          </pre>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🌐 HTML Fallback</h2>
-      <ul>
-        <li><span class="emoji">🚦</span>For client-side routes (e.g. `/`, `/login`, `/new-post`)</li>
-        <li><span class="emoji">🔄</span>Match GET URLs:
-          <pre>const pages=["/","/login","/new-post"];</pre>
-        </li>
-        <li><span class="emoji">📂</span>Send `index.html`:
-          <pre>if(pages.includes(req.url) &amp;&amp; req.method==='GET'){
+          </pre></div><h3>Fragment 7</h3><div><pre>const pages=["/","/login","/new-post"];</pre></div><h3>Fragment 8</h3><div><pre>if(pages.includes(req.url) &amp;&amp; req.method==='GET'){
   res.setHeader("Content-Type","text/html");
   res.sendFile("./public/index.html");
-} else next();</pre>
-        </li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+} else next();</pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

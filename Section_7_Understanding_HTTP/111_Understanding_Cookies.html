@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🍪 HTTP Cookies – Beginner Notes</title>
+  <title>Cookies: browser rules ang nagdadala</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -47,77 +47,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🍪 HTTP Cookies – Beginner Notes</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>📬 What Are Cookies?</h2>
-      <ul>
-        <li><span class="emoji">📦</span>Small pieces of data servers ask browsers to save.</li>
-        <li><span class="emoji">🔗</span>Browsers then include them automatically in every request.</li>
-        <li><span class="emoji">🌐</span>Used to track sessions, preferences, shopping carts…</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>✉️ Sending a Cookie</h2>
-      <ul>
-        <li><span class="emoji">➡️</span>Server sets header in **response**:
-          <pre>Set-Cookie: token=ABC123;</pre>
-        </li>
-        <li><span class="emoji">⚙️</span>One cookie per header—send multiple headers for multiple cookies.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>💾 Browser Saves It</h2>
-      <ul>
-        <li><span class="emoji">💿</span>Browser stores cookies on disk by default.</li>
-        <li><span class="emoji">🗂️</span>Available even after tab or computer restart.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📥 Returning Cookies</h2>
-      <ul>
-        <li><span class="emoji">🔁</span>Browser sends back in **request** header:
-          <pre>Cookie: token=ABC123; cartId=XYZ789</pre>
-        </li>
-        <li><span class="emoji">⚠️</span>All cookies go in one header, separated by `; `.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚙️ Cookie Attributes</h2>
-      <ul>
-        <li><span class="emoji">⏰</span><strong>Expires/Max-Age</strong>: when cookie dies.</li>
-        <li><span class="emoji">🔒</span><strong>HttpOnly</strong>: not accessible to JavaScript.</li>
-        <li><span class="emoji">🔐</span><strong>Secure</strong>: send only over HTTPS.</li>
-        <li><span class="emoji">🛣️</span><strong>Path</strong>: restrict which URLs include it.</li>
-        <li><span class="emoji">🌍</span><strong>Domain</strong>: restrict to specific domains/subdomains.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🚧 Performance & Security</h2>
-      <ul>
-        <li><span class="emoji">📈</span>Cookies sent with every request—keep size small!</li>
-        <li><span class="emoji">🔍</span>Don’t store sensitive data directly—store a token only.</li>
-        <li><span class="emoji">🔄</span>On logout, send back Set-Cookie with past expiry to delete.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔗 More Info</h2>
-      <ul>
-        <li><span class="emoji">📚</span>Read full spec & attributes on MDN:</li>
-<pre>https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies</pre>
-        <li><span class="emoji">💡</span>Alternatives: use <strong>localStorage</strong> or <strong>sessionStorage</strong> for JS-managed data.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Cookie scope · Taglish lesson</p><h1>Cookies: browser rules ang nagdadala</h1><p>Server asks browser to store cookie; browser sends on matching requests. Hindi bawat request sa bawat site.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Set-Cookie is response, Cookie is request. Multiple Set-Cookie fields/Node array, not arbitrary comma join. Attributes are not echoed as cookie data. Session cookie persistence/restore depends on browser; Expires/Max-Age set explicit limits.</p><p>HttpOnly prevents normal script reads, not every XSS effect. Secure restricts transport; SameSite affects cross-site sending at may need CSRF controls. Path/Domain are matching scope, hindi full isolation. Prefer suitable host-only; __Host- has strict requirements. Delete matching identity scope.</p><p>Source URL is reference, hindi command. localStorage is script-accessible at not equivalent HttpOnly protection. Opaque token client-side, HTTPS, appropriate attributes, at server expiry/revocation ang teaching direction. Authorization remains app work.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>Set-Cookie: token=ABC123;</pre></div><h3>Fragment 2</h3><div><pre>Cookie: token=ABC123; cartId=XYZ789</pre></div><h3>Fragment 3</h3><div><pre>https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies</pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

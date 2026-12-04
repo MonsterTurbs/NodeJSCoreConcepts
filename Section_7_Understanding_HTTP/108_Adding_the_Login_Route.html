@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🔐 Login Routes & Body Parsing – Beginner Notes</title>
+  <title>Login: bounded input at safe failure</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -43,74 +43,33 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔐 Login Routes &amp; Body Parsing</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🧐 Investigate Login Request</h2>
-      <ul>
-        <li><span class="emoji">🖥️</span>Open DevTools → Network → click “Log in”.</li>
-        <li><span class="emoji">🔍</span>See a <code>POST /api/login</code> 404 (not defined yet).</li>
-        <li><span class="emoji">📦</span>Payload shows JSON with <code>username</code> &amp; <code>password</code>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📥 Read &amp; Parse JSON Body</h2>
-      <ul>
-        <li><span class="emoji">🔗</span>Add route handler:
-          <pre>server.route('POST','/api/login', (req,res) =&gt; {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Login body · Taglish lesson</p><h1>Login: bounded input at safe failure</h1><p>Credential parsing is simula lang. Shape validation, secure verification, at session creation ang magkakasunod.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Source buffers without limit, decodes chunks separately, parses uncaught, logs credentials, at lacks final response. Demo plaintext comparison is not production verification; use suitable salted password KDF.</p><p>Added readJson expects fresh binary stream, bounded bytes, complete UTF-8 at valid JSON. Caller checks Content-Type then bounded username/password object shape. Early iterator exit can destroy IncomingMessage/socket, kaya oversize may require close rather than guaranteed JSON response. Define timeout/drain/abort policy.</p><p>Generic auth failure, guessing controls, no password logs. SPA fallback only for known navigation, not missing APIs. Create/rotate strong session after verified login. Test bad JSON, split emoji, wrong shape, at storage failure.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre>server.route('POST','/api/login', (req,res) =&gt; {
   let body = '';
   req.on('data', chunk =&gt; { body += chunk.toString(); });
   req.on('end', () =&gt; {
     const data = JSON.parse(body);
     console.log(data); // { username, password }
   });
-});</pre>
-        </li>
-        <li><span class="emoji">🛠️</span>We accumulate chunks, then <code>JSON.parse</code> to get an object.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔑 Authenticate User</h2>
-      <ul>
-        <li><span class="emoji">👥</span>Find user: <code>const user = users.find(u=&gt;u.username===data.username)</code></li>
-        <li><span class="emoji">🔒</span>Check password: <code>if(user &amp;&amp; user.password===data.password)</code></li>
-        <li><span class="emoji">✅</span>On success → <code>res.status(200).json({message:'Logged in!'})</code></li>
-        <li><span class="emoji">❌</span>On failure → <code>res.status(401).json({error:'Invalid credentials'})</code></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📡 Test Login Flow</h2>
-      <ul>
-        <li><span class="emoji">▶️</span>Send correct credentials → 200 “Logged in!”.</li>
-        <li><span class="emoji">🚫</span>Wrong credentials → 401 “Invalid credentials”.</li>
-        <li><span class="emoji">🔧</span>Client uses HTTP status to show messages.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🕸️ Serve HTML on Refresh</h2>
-      <ul>
-        <li><span class="emoji">🌐</span>SPA navigation uses client JS; refresh on <code>/login</code> gives 404.</li>
-        <li><span class="emoji">🔄</span>Add GET route for each path to send <code>index.html</code>.</li>
-        <li><span class="emoji">🔧</span>Later: use middleware to catch all unmatched GETs and serve HTML.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🤔 Next: Sessions &amp; State</h2>
-      <ul>
-        <li><span class="emoji">⚠️</span>Currently stateless: we can’t identify user on later requests.</li>
-        <li><span class="emoji">🔑</span>Need sessions or tokens (cookies, JWT) to remember logged-in user.</li>
-        <li><span class="emoji">🗓️</span>In the next video: discuss adding session support!</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+});</pre></div><h3>Fragment 2</h3><div><code>const user = users.find(u=&gt;u.username===data.username)</code></div><h3>Fragment 3</h3><div><code>if(user &amp;&amp; user.password===data.password)</code></div><h3>Fragment 4</h3><div><code>res.status(200).json({message:'Logged in!'})</code></div><h3>Fragment 5</h3><div><code>res.status(401).json({error:'Invalid credentials'})</code></div></section><section class="tl-card"><h2>Dagdag na reviewed examples</h2><p>Ito ang mga corrected o bounded examples na kaugnay ng paliwanag sa itaas. Basahin ang assumptions at limits bago isama sa mas malaking app.</p><pre><code class="language-js" data-example="readJson">const { TextDecoder } = require('node:util');
+async function readJson(source, limit = 16 * 1024) {
+  if (!Number.isSafeInteger(limit) || limit &lt; 0) throw new RangeError('Invalid byte limit');
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of source) {
+    if (!Buffer.isBuffer(chunk)) throw new TypeError('Expected raw byte chunks');
+    size += chunk.length;
+    if (size &gt; limit) {
+      throw Object.assign(new Error('Body too large'), { statusCode: 413 });
+    }
+    chunks.push(chunk);
+  }
+  try {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks));
+    return JSON.parse(text);
+  } catch {
+    throw Object.assign(new Error('Invalid UTF-8 JSON'), { statusCode: 400 });
+  }
+}</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

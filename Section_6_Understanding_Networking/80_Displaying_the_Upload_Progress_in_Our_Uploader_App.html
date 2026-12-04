@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Upload Progress – Uploader App Study Notes</title>
+  <title>Progress bar: ano ang binibilang?</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -26,52 +26,26 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">⏱️</span>Why Progress?</h2>
-    <p>When uploading big files, show users how much is done (e.g. 20%, 50%, 100%).</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📊</span>Get Total Size</h2>
-    <pre><code>// after opening file handle
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Progress semantics · Taglish lesson</p><h1>Progress bar: ano ang binibilang?</h1><p>Read, queued, transport-acknowledged, at saved are different milestones. Label nang tama para hindi misleading ang 100%.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>File data events count emitted source bytes, hindi server-persisted bytes. File may change after stat. Zero-byte case must avoid divide-by-zero. Modulo milestone logic can skip updates kapag tumalon ang percent; define throttling at clamping.</p><p>Added queuedPercent handles valid bounds at empty source semantics. Empty 100 means no payload remains, hindi accepted upload. Bytes beyond advertised size should trigger investigation/reject, hindi itago sa clamped display.</p><p>TTY cursor only if supported, plain periodic logs otherwise. Do not force exit at local 100; wait required acknowledgement/content checks at chosen storage policy. Mas reassuring ang honest phase label kaysa maagang success.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>// after opening file handle
 const stats = await fileHandle.stat();
-const totalSize = stats.size; // bytes</code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">📥</span>Track Bytes Sent</h2>
-    <pre><code>let uploadedBytes = 0;
+const totalSize = stats.size; // bytes</code></pre></div><h3>Fragment 2</h3><div><pre><code>let uploadedBytes = 0;
 fileStream.on('data', chunk =&gt; {
   uploadedBytes += chunk.length;
   // …calculate &amp; show percent…
-});</code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">➗</span>Calculate &amp; Display %</h2>
-    <pre><code>const percent = Math.floor(uploadedBytes / totalSize * 100);
+});</code></pre></div><h3>Fragment 3</h3><div><pre><code>const percent = Math.floor(uploadedBytes / totalSize * 100);
 if (percent !== lastPercent &amp;&amp; percent % 5 === 0) {
   lastPercent = percent;
   console.log(`Uploading… ${percent}%`);
-}</code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🔄</span>Clear &amp; Update Line</h2>
-    <pre><code>const { clearLine, cursorTo } = require('readline');
+}</code></pre></div><h3>Fragment 4</h3><div><pre><code>const { clearLine, cursorTo } = require('readline');
 // each time before logging:
 clearLine(process.stdout, 0);
 cursorTo(process.stdout, 0);
-process.stdout.write(`Uploading… ${percent}%`);</code></pre>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🎉</span>Done!</h2>
-    <p>When <code>percent === 100</code>, finish upload and exit.</p>
-  </div>
-
-</body>
+process.stdout.write(`Uploading… ${percent}%`);</code></pre></div></section><section class="tl-card"><h2>Dagdag na reviewed examples</h2><p>Ito ang mga corrected o bounded examples na kaugnay ng paliwanag sa itaas. Basahin ang assumptions at limits bago isama sa mas malaking app.</p><pre><code class="language-js" data-example="queuedPercent">function queuedPercent(bytes, total) {
+  if (!Number.isSafeInteger(bytes) || !Number.isSafeInteger(total) ||
+      bytes &lt; 0 || total &lt; 0) throw new TypeError('Nonnegative safe byte counts required');
+  if (total === 0) return bytes === 0 ? 100 : 0;
+  return Math.min(100, Math.floor((bytes / total) * 100));
+}</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

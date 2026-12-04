@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>📝 Study Notes: TCP/UDP Port Numbers Explained</title>
+  <title>Ports: aling service ang kakausapin?</title>
   <style>
     body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; margin:0; padding:20px; color:#2d3748; }
     h1 { text-align:center; color:#2c5282; margin-bottom:30px; }
@@ -19,68 +19,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: TCP/UDP Port Numbers</h1>
-  <div class="container">
-
-    <!-- Card 1: What Are Ports? -->
-    <div class="card">
-      <h2>🔢 What Are Port Numbers?</h2>
-      <ul>
-        <li><span class="emoji">📶</span>Ports connect the transport layer (TCP/UDP) to applications (HTTP, SSH).</li>
-        <li><span class="emoji">🎯</span>Each port is like a “door” on a device where apps send/receive data.</li>
-        <li><span class="emoji">🔗</span>To talk to a service, you specify both IP address and port number.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Port Range Categories -->
-    <div class="card">
-      <h2>🗂️ Port Range Categories</h2>
-      <ul>
-        <li><span class="emoji">🔒</span><strong>System Ports:</strong> 0–1023 (require admin/root privileges).</li>
-        <li><span class="emoji">👤</span><strong>User Ports:</strong> 1024–49151 (safe for user apps).</li>
-        <li><span class="emoji">🔀</span><strong>Dynamic/Ephemeral:</strong> 49152–65535 (temporary client ports).</li>
-        <li><span class="emoji">📚</span>The full valid range is 0–65535 on most OSes.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Well-Known Ports -->
-    <div class="card">
-      <h2>📖 Well-Known Ports</h2>
-      <ul>
-        <li><span class="emoji">🌐</span>Port 80: HTTP</li>
-        <li><span class="emoji">🔒</span>Port 443: HTTPS</li>
-        <li><span class="emoji">⚙️</span>Port 22: SSH</li>
-        <li><span class="emoji">📧</span>Port 25: SMTP (email)</li>
-        <li><span class="emoji">📑</span>Many others listed in IANA registry.</li>
-      </ul>
-      <p>See <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml" target="_blank">IANA Port Numbers</a>.</p>
-    </div>
-
-    <!-- Card 4: TCP vs. UDP on Same Port -->
-    <div class="card">
-      <h2>🔀 TCP vs UDP on Same Port</h2>
-      <ul>
-        <li><span class="emoji">🔒</span>TCP and UDP are separate: you can run a TCP service and a UDP service on the same port number.</li>
-        <li><span class="emoji">🚫</span>You cannot run two TCP services on the same port or two UDP services on the same port.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Choosing a Port for Your Node.js App -->
-    <div class="card">
-      <h2>✅ Picking a Port for Node.js</h2>
-      <ul>
-        <li><span class="emoji">👤</span>Prefer ports ≥1024 to avoid needing root/admin rights.</li>
-        <li><span class="emoji">⚠️</span>Avoid well-known ports unless you’re replacing that service (e.g., run HTTPS on 443).</li>
-        <li><span class="emoji">🔍</span>If port in use, Node.js will error: <code>listen EADDRINUSE</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 6: Example in Node.js -->
-    <div class="card">
-      <h2>💻 Node.js Example</h2>
-      <pre><code>const http = require('http');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Port numbers · Taglish lesson</p><h1>Ports: aling service ang kakausapin?</h1><p>IP helps find interface; transport port helps identify endpoint. Assignment category ay hindi proof ng running protocol.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>System 0–1023, user 1024–49151, dynamic/private 49152–65535. OS ephemeral range can differ. Bind port 0 asks OS for available port; inspect server.address().port after listening. Low-port privileges depend on platform/config.</p><p>80/443/22/25 are familiar conventions, hindi guarantee. Higher ports can still be occupied. Explicit loopback for local HTTP sample; handle EADDRINUSE. TCP at UDP namespaces are distinct, at address/sharing options add nuance sa same-number listeners.</p><p>Check IANA registry for assignments. Tests should use loopback ephemeral listener at controlled client. Distinguish server port from client temporary local port.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const http = require('http');
 
 // Use a user port (e.g., 3000)
 const PORT = 3000;
@@ -91,10 +32,5 @@ const server = http.createServer((req, res) =&gt; {
 server.listen(PORT, () =&gt; {
   console.log('Server listening on', PORT);
 });
-</code></pre>
-      <p>Run <code>node app.js</code> and navigate to <code>http://localhost:3000</code>.</p>
-    </div>
-
-  </div>
-</body>
+</code></pre></div></section><section class="tl-card"><h2>Official reference</h2><p><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml">Buksan ang kaugnay na official documentation</a> para sa exact platform/version details.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

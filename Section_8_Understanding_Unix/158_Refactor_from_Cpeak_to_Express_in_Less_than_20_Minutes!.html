@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>🎓 Video App: Express Refactor – Study Notes</title>
+  <title>Express migration: contract parity muna</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#f9fafb; color:#333; }
     h1 { text-align:center; margin-bottom:1em; }
@@ -37,66 +37,11 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🎓 Refactoring to Express</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>1️⃣ Smooth Express Switch 🚀</h2>
-      <p>Refactored Kpig to Express in ~20 min—same routes/controllers, just replaced <code>kpig()</code> with <code>express()</code>!</p>
-      <p>🎉 It “just worked” with minimal changes.</p>
-    </div>
-
-    <div class="card">
-      <h2>2️⃣ Key Changes 🔑</h2>
-      <ul>
-        <li><strong>Init:</strong> <code>const app = express();</code></li>
-        <li><strong>Body parsing:</strong> still use <code>app.use(express.json())</code>, no body-parser.</li>
-        <li><strong>Static files:</strong> <code>app.use(express.static(absolutePath))</code></li>
-        <li><strong>Middleware:</strong> <code>app.use(myMiddleware)</code> vs. Kpig’s <code>server.beforeEach</code>.</li>
-        <li><strong>Error handler:</strong> same signature (<code>err, req, res, next</code>).</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>3️⃣ Route Definitions 🛣️</h2>
-      <pre><code>// Kpig
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Express migration · Taglish lesson</p><h1>Express migration: contract parity muna</h1><p>Hindi lang rename ng functions ang migration. Parsing, middleware, routing, at errors ang tunay na behavior na kailangang mapanatili.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Express req.query at req.params differ from custom URLSearchParams object. Parser configuration affects shapes/types. Installed Express version affects route syntax at async rejected-handler behavior; match ang actual docs.</p><p>Set JSON bounds, restrict static root, auth before protected routes, at error middleware last with correct signature. sendFile needs absolute path o suitable root option, plus safe containment.</p><p>Queue duplication at DB races do not disappear dahil nagpalit ng framework. Compare existing routes end-to-end, including malformed body, unauthorized access, at storage failure.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>// Kpig
 server.get('/api/upload', uploadController);
 
 // Express
-app.get('/api/upload', uploadController);</code></pre>
-      <p>Only difference: <code>server.route</code> → <code>app.METHOD</code>.</p>
-    </div>
-
-    <div class="card">
-      <h2>4️⃣ URL &amp; Query Params 🔍</h2>
-      <ul>
-        <li>Kpig: <code>req.params.get('videoId')</code> for query</li>
-        <li>Express: <code>req.query.videoId</code> or <code>req.params.videoId</code> for URL params</li>
-      </ul>
-      <p>Express supports “:/param” routes out of the box.</p>
-    </div>
-
-    <div class="card">
-      <h2>5️⃣ Cluster Mode &amp; Express 🤝</h2>
-      <p>Your existing <code>cluster.js</code> &amp; <code>JobQueue</code> stayed unchanged—Express plays nicely in cluster mode!</p>
-    </div>
-
-    <div class="card">
-      <h2>6️⃣ Absolute Paths 📂</h2>
-      <p>Express <code>res.sendFile()</code> needs an absolute path—use <code>path.join(__dirname, '...')</code>.</p>
-    </div>
-
-    <div class="card">
-      <h2>7️⃣ Next Steps &amp; Enhancements 🔭</h2>
-      <ul>
-        <li>Add support for URL-params routes (<code>/:id</code>).</li>
-        <li>Per-route middleware (<code>app.use('/api', auth)</code>).</li>
-        <li>Extend Kpig to match these features for full parity.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+app.get('/api/upload', uploadController);</code></pre></div><h3>Fragment 2</h3><div><code>app.use(express.static(absolutePath))</code></div><h3>Fragment 3</h3><div><code>path.join(__dirname, '...')</code></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>📝 Study Notes – Basic Networking Concepts</title>
+  <title>MAC at switch: local delivery</title>
   <style>
     body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; color: #2d3748; }
     h1 { text-align: center; color: #2c5282; margin-bottom: 30px; }
@@ -18,65 +18,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: Basic Networking Concepts</h1>
-  <div class="container">
-
-    <!-- Card 1 -->
-    <div class="card">
-      <h2>🔍 Introduction to Networking</h2>
-      <ul>
-        <li><span class="emoji">💡</span>Networking lets computers share information without moving disks by hand.</li>
-        <li><span class="emoji">⏳</span>Before coding network apps in Node.js, understand how networks work.</li>
-        <li><span class="emoji">🌐</span>These ideas apply to any language: JavaScript, Go, Java, Python, and more.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2 -->
-    <div class="card">
-      <h2>📼 Old-School File Sharing</h2>
-      <ul>
-        <li><span class="emoji">💾</span>Used floppy disks, CDs, or USB sticks to move data between PCs.</li>
-        <li><span class="emoji">🚶‍♂️</span>You had to save file to disk, walk to another computer, then load it.</li>
-        <li><span class="emoji">✈️</span>To share with someone far away, you might even have to mail or fly the disk.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card">
-      <h2>🔌 Building a Simple Network</h2>
-      <ul>
-        <li><span class="emoji">📶</span>Use Ethernet cables to connect devices to a network switch.</li>
-        <li><span class="emoji">🔀</span>A switch directs data between connected computers automatically.</li>
-        <li><span class="emoji">⚙️</span>Switch setup may involve simple configuration (like SSH into it).</li>
-      </ul>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card">
-      <h2>💳 Network Interface &amp; MAC Address</h2>
-      <ul>
-        <li><span class="emoji">🖥️</span>Each computer has a network interface card (NIC) for cable connections.</li>
-        <li><span class="emoji">🔑</span>NIC has a unique MAC address (48‑bit identifier in hex).</li>
-        <li><span class="emoji">🔒</span>MAC addresses help switches know where to send data.</li>
-      </ul>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="card">
-      <h2>📦 Packets &amp; Frames</h2>
-      <ul>
-        <li><span class="emoji">✉️</span>Data is broken into packets (also called frames on Ethernet).</li>
-        <li><span class="emoji">📝</span>Each packet includes:<br>
-          • Source MAC (sender)<br>
-          • Destination MAC (receiver)<br>
-          • Payload (your data)
-        </li>
-        <li><span class="emoji">🔄</span>Switch reads destination MAC and forwards packet to the right device.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Local network frames · Taglish lesson</p><h1>MAC at switch: local delivery</h1><p>Isang device can have Ethernet, Wi-Fi, at virtual interfaces. Address ng local-link interface ang focus natin.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Maraming Ethernet MACs are 48 bits shown as hex pairs. Factory assignment helps pero puwedeng randomized, locally assigned, duplicated, o spoofed. Hindi permanent trusted person/device identity ang MAC.</p><p>Frame has source/destination link addresses at payload, often IP packet. Frame at packet are different layer units. Learning switch maps observed source MAC to port; known unicast forwards selectively, unknown/broadcast can flood within VLAN.</p><p>Managed switches may have admin login, unmanaged may not. Hindi kailangan ng SSH para sa lahat ng switch. Local-link destination muna ang MAC; sa susunod, next-hop routing gamit ang IP.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

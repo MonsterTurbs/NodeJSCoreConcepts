@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>📝 Study Notes – Copying Files Without Streams</title>
+  <title>Manual copy: bytesRead, hindi unang zero</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -68,76 +68,9 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Study Notes: Copying Files Without Streams</h1>
-  <div class="container">
-
-    <!-- Card 1: Overview -->
-    <div class="card">
-      <h2>🌟 Overview</h2>
-      <ul>
-        <li><span class="emoji">📂</span>Goal: Copy a large file from “source” to “destination” <strong>without</strong> using Node.js streams.</li>
-        <li><span class="emoji">⚠️</span>Copying in one go (e.g., <code>fs.readFile</code> + <code>fs.writeFile</code>) loads the entire file into memory.</li>
-        <li><span class="emoji">💡</span>When files exceed ~2 GB, <code>fs.readFile</code> fails, and memory usage becomes huge.</li>
-        <li><span class="emoji">🔧</span>This guide shows how to implement a manual “buffered” copy loop that reads &amp; writes in chunks.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Why Not Use readFile/writeFile? -->
-    <div class="card">
-      <h2>❌ Why Not <code>fs.readFile</code> / <code>fs.writeFile</code>?</h2>
-      <ul>
-        <li><span class="emoji">🔍</span><code>fs.readFile()</code> returns a single <code>Buffer</code> containing the entire file <strong>in memory</strong>.</li>
-        <li><span class="emoji">💾</span>If the file is > 2 GB, Node throws “file size > 2 GB” error. Even smaller large files use huge RAM (≈ file size).</li>
-        <li><span class="emoji">🐢</span>Example: Copying a 1 GB file with <code>readFile/writeFile</code> shows ~900 ms copy time but uses ≈1 GB RAM.</li>
-        <li><span class="emoji">⚡</span>Desirable: Keep memory usage low (e.g., 30–50 MB) even for multi-gigabyte files.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: Manual “Buffered” Copy Approach -->
-    <div class="card">
-      <h2>🔄 Manual “Buffered” Copy</h2>
-      <ul>
-        <li><span class="emoji">📌</span>Use <code>fs.open</code> to get file handles for source and destination.</li>
-        <li><span class="emoji">📤</span>In a loop:
-          <ol>
-            <li>Read a fixed-size chunk (e.g., 16 KB) from source via <code>fileHandle.read()</code>.</li>
-            <li>If <code>bytesRead</code> is zero → end of file, exit loop.</li>
-            <li>Write exactly <code>bytesRead</code> bytes to destination via <code>fileHandle.write()</code>.</li>
-            <li>Repeat until entire file is processed.</li>
-          </ol>
-        </li>
-        <li><span class="emoji">📉</span>Memory usage stays low (≈ size of one chunk) instead of file size.</li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Handling Partial Buffers -->
-    <div class="card">
-      <h2>🛠️ Handling Partial Buffers</h2>
-      <ul>
-        <li><span class="emoji">🔍</span>Last read often fills less than the full chunk size → leftover zeros in buffer.</li>
-        <li><span class="emoji">🧹</span>Solution:
-          <ol>
-            <li>After <code>read()</code>, check <code>bytesRead</code> vs. <code>buffer.length</code>.</li>
-            <li>If unequal:
-              <ul>
-                <li>Find index of first zero: <code>buffer.indexOf(0)</code>.</li>
-                <li>Create a new buffer of that “actual” size: <code>Buffer.alloc(actualSize)</code>.</li>
-                <li>Copy only those “actualSize” bytes: <code>buffer.copy(newBuffer, 0, 0, actualSize)</code>.</li>
-                <li>Write <code>newBuffer</code> instead of the full fixed buffer.</li>
-              </ul>
-            </li>
-            <li>Otherwise, write full fixed-size buffer.</li>
-          </ol>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Code Example – Buffered Copy -->
-    <div class="card">
-      <h2>💻 Code Example</h2>
-      <pre><code>const fs = require('fs/promises');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Manual buffered copy · Taglish lesson</p><h1>Manual copy: bytesRead, hindi unang zero</h1><p>Valid file data ang zero byte. Huwag hanapin ang null byte para malaman kung gaano karami ang nabasa.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Source indexOf(0) trimming loses embedded zeros at may stale tail sa reused buffer. Use exact bytesRead. Low-level writes can be partial; loop over bytesWritten hanggang complete valid region. Added helper demonstrates bounded partial I/O at zero-progress failure.</p><p>Caller opens distinct validated files at closes both in finally, even kung second open fails. Huwag same underlying input via alias/link. Loop preserves zeros at one chunk at a time, pero file can change during copy; hindi transactional snapshot.</p><p>readFile size limits/memory budget are version/workload-dependent, hindi universal 2 GB o 50 MB rule. Ordinary copyFile can fit pure copy; pipeline for transforms. Test short reads/writes at exact binary equality.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const fs = require('fs/promises');
 
 (async () =&gt; {
   // 1. Open source &amp; destination
@@ -156,7 +89,7 @@
 
     if (bytesRead === 0) break; // end of file
 
-    // 4. If last chunk < CHUNK_SIZE, trim zeros
+    // 4. If last chunk &lt; CHUNK_SIZE, trim zeros
     let toWrite = buf;
     if (bytesRead &lt; CHUNK_SIZE) {
       const cutOff = buf.indexOf(0); // find first zero byte
@@ -175,39 +108,19 @@
   await srcHandle.close();
   await dstHandle.close();
   console.log('✅ Copy completed!');
-})();</code></pre>
-    </div>
-
-    <!-- Card 6: Performance Comparison -->
-    <div class="card">
-      <h2>📊 Performance Comparison</h2>
-      <ul>
-        <li><span class="emoji">⚡</span>**Method A (readFile/writeFile):**</li>
-        <ul>
-          <li>✔️ Copy 1 GB in ~900 ms</li>
-          <li>❌ Uses ≈1 GB memory (unusable > 2 GB, OOM errors)</li>
-        </ul>
-        <li><span class="emoji">🔄</span>**Method B (Manual buffered loop):**</li>
-        <ul>
-          <li>✔️ Copy 1 GB in ~2 s</li>
-          <li>✔️ Uses ≈ 30–40 MB memory (just one 16 KB chunk at a time)</li>
-          <li>✔️ Can handle very large files (10 GB, 100 GB…) without OOM</li>
-        </ul>
-        <li><span class="emoji">💡</span>Tradeoff: Slightly slower, but extremely memory‐efficient.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Key Takeaways -->
-    <div class="card">
-      <h2>📌 Key Takeaways</h2>
-      <ul>
-        <li><span class="emoji">✅</span>Use <code>fs.readFile</code> only for small files (&lt; 50 MB). Otherwise risk high memory use or errors.</li>
-        <li><span class="emoji">🔨</span>Manual buffered copy (16 KB chunks) keeps RAM low, copying gigabytes effortlessly.</li>
-        <li><span class="emoji">🚫</span>Avoid loading entire file into memory; read &amp; write in loops of fixed‐size buffers.</li>
-        <li><span class="emoji">📚</span>Understanding buffers (byte arrays) and <code>fs.FileHandle.read()</code> / <code>.write()</code> is essential.</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+})();</code></pre></div><h3>Fragment 2</h3><div><code>buffer.copy(newBuffer, 0, 0, actualSize)</code></div></section><section class="tl-card"><h2>Dagdag na reviewed examples</h2><p>Ito ang mga corrected o bounded examples na kaugnay ng paliwanag sa itaas. Basahin ang assumptions at limits bago isama sa mas malaking app.</p><pre><code class="language-js" data-example="copyHandles">async function copyHandles(source, destination) {
+  const buffer = Buffer.alloc(16 * 1024);
+  while (true) {
+    const { bytesRead } = await source.read(buffer, 0, buffer.length, null);
+    if (bytesRead === 0) return;
+    let offset = 0;
+    while (offset &lt; bytesRead) {
+      const { bytesWritten } = await destination.write(
+        buffer, offset, bytesRead - offset, null
+      );
+      if (bytesWritten &lt;= 0) throw new Error('Write made no progress');
+      offset += bytesWritten;
+    }
+  }
+}</code></pre></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

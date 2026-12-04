@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>👩‍💻 Quick Guide: Worker Threads in Node.js</title>
+  <title>Worker API quick tour: para sa may threading background</title>
   <style>
     body { margin:0; padding:20px; font-family:Arial,sans-serif; background:#eef2f7; color:#2d3748; }
     h1 { text-align:center; color:#1a365d; margin-bottom:1em; }
@@ -28,71 +28,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>👩‍💻 Fast‐Track: Worker Threads in Node.js</h1>
-  <div class="container">
-
-    <div class="card">
-      <h2>🔍 Who Is This For?</h2>
-      <ul>
-        <li><span>🛠️</span>Advanced multithreading devs switching to Node.</li>
-        <li><span>⚡</span>Want just syntax &amp; API cheatsheet—no deep theory.</li>
-        <li><span>⏭️</span>If you’re new or intermediate, skip this—follow full module.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🚀 Spawning a Worker</h2>
-      <ul>
-        <li>Import: <code>const { Worker } = require('worker_threads')</code></li>
-        <li>Start: <code>new Worker('path/to/file.js')</code></li>
-        <li>Send data:<br/>
-          <code>worker.postMessage(data)</code>
-        </li>
-        <li>Receive data:<br/>
-          <code>worker.on('message', msg => {…})</code>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🔗 MessageChannel &amp; SharedArrayBuffer</h2>
-      <ul>
-        <li><code>MessageChannel</code> &amp; <code>MessagePort</code> for multi-port comms.</li>
-        <li><code>SharedArrayBuffer</code> + <code>Atomics</code> for shared memory.</li>
-        <li>Manual layout: break objects into TypedArrays or Buffers.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>⚠️ Sync Issues: Atomics &amp; Locks</h2>
-      <ul>
-        <li>Use <code>Atomics.wait</code> &amp; <code>Atomics.notify</code> to block/resume threads.</li>
-        <li>Build mutexes/semaphores with <code>Atomics.compareExchange</code>, <code>Atomics.add</code>.</li>
-        <li>Avoid race conditions &amp; deadlocks—test heavily!</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>📚 Must-Read API Docs</h2>
-      <ul>
-        <li>Node.js Worker Threads docs — syntax &amp; examples.</li>
-        <li>“Shared memory” section in source for implementation details.</li>
-        <li>Atomics on MDN — complete list of atomic ops.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>🎓 Recommended Deep-Dives</h2>
-      <ul>
-        <li>Main thread &amp; event-loop interaction</li>
-        <li>Node.js thread-pool operations (fs, zlib, crypto)</li>
-        <li>Examples: race conditions, mutexes, worker pools</li>
-        <li>Advanced: Native addons (C/C++) for max speed</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Worker API quick tour · Taglish lesson</p><h1>Worker API quick tour: para sa may threading background</h1><p>Kung familiar ka na sa locks at scheduling, ito ang maikling mapa ng Node APIs. Kung bago pa, okay lang dumiretso sa susunod na lesson.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Spawn, send, receive</h2><p>Gumawa ng Worker mula sa script path o URL. workerData ang initial input; postMessage at message event ang palitan ng resulta. I-handle din ang error, messageerror, at exit—hindi lahat ng worker ay magtatapos sa successful message.</p><p>MessageChannel ang pares ng MessagePort para sa hiwalay na communication path. Karaniwang structured clone ang messages; may transferable ArrayBuffer at shared SharedArrayBuffer. Hindi basta puwedeng magpadala ng function o umasa na buo ang custom class prototype.</p></section><section class="tl-card"><h2>Shared memory, may coordination</h2><p>Gamitin ang typed-array layout para sa shared bytes at Atomics para sa kailangan ng synchronization. Ang wait ay maaaring mag-block ng calling thread; huwag ilagay sa HTTP main loop. Ang lock ay kailangang may malinaw na acquire/release at failure policy.</p><p>Reference: <a href="https://nodejs.org/api/worker_threads.html">official Worker Threads API</a>. Piliin ang docs na tugma sa installed Node version; huwag ipagpalagay na available agad ang bagong API sa lumang runtime.</p></section><section class="tl-card"><h2>Syntax na puwedeng balikan</h2><p>Ito ang mga inline command o expression mula sa source. Iugnay sila sa tamang shell, file, at context; huwag isama ang prompt marker kapag nagta-type.</p><p><code>const { Worker } = require('worker_threads')</code></p><p><code>new Worker('path/to/file.js')</code></p><p><code>worker.on('message', msg =&gt; {…})</code></p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

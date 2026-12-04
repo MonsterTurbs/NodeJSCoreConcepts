@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>📝 Beginner-Friendly Study Notes – Introduction to Node.js Streams</title>
+  <title>Streams: paunti-unti, may flow control</title>
   <style>
     /* Base styles */
     body {
@@ -69,116 +69,29 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>📝 Beginner-Friendly Study Notes: Introduction to Node.js Streams</h1>
-
-  <div class="container">
-
-    <!-- Card 1: Why Streams Matter -->
-    <div class="card">
-      <h2>🌟 Why Streams Matter in Node.js</h2>
-      <ul>
-        <li><span class="emoji">⚡</span>Node.js is famous for handling lots of data quickly without waiting—streams make that possible.</li>
-        <li><span class="emoji">🔍</span>A stream is a way to read or write data piece by piece instead of all at once, saving memory and boosting speed.</li>
-        <li><span class="emoji">💡</span>Understanding streams lets you build faster, more efficient applications—especially when working with large files or real-time data.</li>
-      </ul>
-    </div>
-
-    <!-- Card 2: Learning Goals for This Section -->
-    <div class="card">
-      <h2>🎯 Learning Goals</h2>
-      <ul>
-        <li><span class="emoji">📚</span>Learn how to <strong>use existing readable streams</strong> from Node.js or packages you install.</li>
-        <li><span class="emoji">💼</span>Build your <strong>own readable streams</strong> to understand how they work under the hood.</li>
-        <li><span class="emoji">🔄</span>Create and use <strong>Duplex streams</strong> (streams you can read from and write to).</li>
-        <li><span class="emoji">🔐</span>Build a <strong>Transform stream</strong> to encrypt and decrypt data, learning how to manipulate raw bytes.</li>
-      </ul>
-    </div>
-
-    <!-- Card 3: What’s a Readable Stream? -->
-    <div class="card">
-      <h2>📖 What Is a Readable Stream?</h2>
-      <ul>
-        <li><span class="emoji">📂</span>A <strong>readable stream</strong> lets your code “pull” data in chunks from a source (like a file or network).</li>
-        <li><span class="emoji">👂</span>Instead of waiting for all data, you handle small pieces as they arrive—great for big files.</li>
-        <li><span class="emoji">🚀</span>Examples: 
-          <ul>
-            <li>Reading a large file bit by bit.</li>
-            <li>Receiving data from an HTTP request.</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 4: Using an Existing Readable Stream -->
-    <div class="card">
-      <h2>🔍 Using an Existing Readable Stream</h2>
-      <ul>
-        <li><span class="emoji">🔧</span>Many Node.js modules (like <code>fs.createReadStream()</code>) already give you a readable stream.</li>
-        <li><span class="emoji">👨‍💻</span>To use it, you attach event handlers like <code>data</code> (when a chunk arrives) and <code>end</code> (when it’s done).</li>
-        <li><span class="emoji">📋</span>Example:
-          <pre><code>const fs = require('fs');
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Streams introduction · Taglish lesson</p><h1>Streams: paunti-unti, may flow control</h1><p>Hindi kailangang ilagay ang buong file sa memory bago magsimula. Dapat nakikipagtulungan ang bawat stage.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Built-in file reader emits Buffer by default. data listener starts flowing; handle read errors. Text can split across UTF-8 bytes, kaya setEncoding o streaming decoder kapag text. Readable supplies, Writable accepts, Duplex has both, Transform derives output from input.</p><p>Skeleton lang ang custom classes: may hindi pa producing/finishing, independent ang Duplex sides, at undefined ang modifiedChunk sa placeholder. Hindi complete runnable app ang bawat fragment. XOR with repeated byte is reversible teaching puzzle, hindi secure encryption.</p><p>pipeline helps coordinated errors/completion. Large chunks, accumulated arrays, o ignored backpressure can still exhaust memory. Hindi automatic fastest ang streams; small correct flow muna.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre><code>const fs = require('fs');
 const reader = fs.createReadStream('bigfile.txt');
 
-reader.on('data', (chunk) => {
+reader.on('data', (chunk) =&gt; {
   console.log('Got a chunk:', chunk.toString());
 });
 
-reader.on('end', () => {
+reader.on('end', () =&gt; {
   console.log('All data read!');
-});</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 5: Building Your Own Readable Stream -->
-    <div class="card">
-      <h2>🛠️ Building Your Own Readable Stream</h2>
-      <ul>
-        <li><span class="emoji">📦</span>Use Node’s <code>stream</code> module and extend <code>Readable</code> to create a custom stream.</li>
-        <li><span class="emoji">🔍</span>Example steps:
-          <ol>
-            <li>Import: <code>const { Readable } = require('stream');</code></li>
-            <li>Create a class:
-              <pre><code>class MyStream extends Readable {
+});</code></pre></div><h3>Fragment 2</h3><div><code>const { Readable } = require('stream');</code></div><h3>Fragment 3</h3><div><pre><code>class MyStream extends Readable {
   _read() {
     // produce data here by calling this.push(dataChunk)
     // when done, call this.push(null)
   }
-}</code></pre>
-            </li>
-            <li>Use it:
-              <pre><code>const stream = new MyStream();
-stream.on('data', (chunk) => {
+}</code></pre></div><h3>Fragment 4</h3><div><pre><code>const stream = new MyStream();
+stream.on('data', (chunk) =&gt; {
   console.log(chunk.toString());
 });
-stream.on('end', () => {
+stream.on('end', () =&gt; {
   console.log('Done!');
-});</code></pre>
-            </li>
-          </ol>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 6: What’s a Duplex Stream? -->
-    <div class="card">
-      <h2>🔄 What Is a Duplex Stream?</h2>
-      <ul>
-        <li><span class="emoji">🔀</span>A <strong>Duplex stream</strong> can be both readable and writable. Think of it like a two-way pipe.</li>
-        <li><span class="emoji">📡</span>Examples: network sockets where you send (write) and receive (read) data on the same connection.</li>
-        <li><span class="emoji">🛠️</span>To create one, extend <code>Duplex</code> and implement both <code>_read()</code> and <code>_write()</code>.</li>
-      </ul>
-    </div>
-
-    <!-- Card 7: Using Your Duplex Stream -->
-    <div class="card">
-      <h2>⚙️ Using Your Duplex Stream</h2>
-      <ul>
-        <li><span class="emoji">🔧</span>After building a custom <code>Duplex</code> class, you pipe data into it and read from it:</li>
-        <li><span class="emoji">📋</span>Example:
-          <pre><code>const { Duplex } = require('stream');
+});</code></pre></div><h3>Fragment 5</h3><div><pre><code>const { Duplex } = require('stream');
 
 class MyDuplex extends Duplex {
   _read(size) {
@@ -191,23 +104,11 @@ class MyDuplex extends Duplex {
 }
 
 const duplex = new MyDuplex();
-duplex.on('data', (chunk) => {
+duplex.on('data', (chunk) =&gt; {
   console.log('From duplex:', chunk.toString());
 });
 duplex.write('Hello duplex!');
-duplex.end();</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 8: What Is a Transform Stream? -->
-    <div class="card">
-      <h2>🔄 What Is a Transform Stream?</h2>
-      <ul>
-        <li><span class="emoji">🔐</span>A <strong>Transform stream</strong> is a special Duplex that modifies data as it passes through (like encryption).</li>
-        <li><span class="emoji">🔧</span>To build one, extend <code>Transform</code> and implement <code>_transform()</code>:</li>
-        <li><span class="emoji">📋</span>Example skeleton:
-          <pre><code>const { Transform } = require('stream');
+duplex.end();</code></pre></div><h3>Fragment 6</h3><div><pre><code>const { Transform } = require('stream');
 
 class MyTransform extends Transform {
   _transform(chunk, encoding, callback) {
@@ -218,37 +119,17 @@ class MyTransform extends Transform {
 }
 
 const transformer = new MyTransform();
-transformer.on('data', (data) => {
+transformer.on('data', (data) =&gt; {
   console.log('Transformed:', data.toString());
 });
 transformer.write('abc');
-transformer.end();</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 9: Building an Encrypt/Decrypt Transform -->
-    <div class="card">
-      <h2>🔒 Building an Encrypt/Decrypt Transform</h2>
-      <ul>
-        <li><span class="emoji">🔢</span>We’ll work with raw binary data (bytes) to encrypt or decrypt:</li>
-        <li><span class="emoji">🛠️</span>Steps:
-          <ol>
-            <li>Import <code>Transform</code> from <code>stream</code>.</li>
-            <li>Create <code>EncryptStream</code> class extending <code>Transform</code>.</li>
-            <li>In <code>_transform(chunk, encoding, callback)</code>, apply a simple cipher (e.g., XOR each byte with a key).</li>
-            <li>Push the encrypted chunk onward.</li>
-            <li>Do the reverse in <code>DecryptStream</code>.</li>
-          </ol>
-        </li>
-        <li><span class="emoji">🎯</span>Example outline:
-          <pre><code>class EncryptStream extends Transform {
+transformer.end();</code></pre></div><h3>Fragment 7</h3><div><pre><code>class EncryptStream extends Transform {
   constructor(key) {
     super();
     this.key = key;
   }
   _transform(chunk, encoding, callback) {
-    const out = Buffer.from(chunk.map(byte => byte ^ this.key));
+    const out = Buffer.from(chunk.map(byte =&gt; byte ^ this.key));
     this.push(out);
     callback();
   }
@@ -260,101 +141,26 @@ class DecryptStream extends Transform {
     this.key = key;
   }
   _transform(chunk, encoding, callback) {
-    const out = Buffer.from(chunk.map(byte => byte ^ this.key));
+    const out = Buffer.from(chunk.map(byte =&gt; byte ^ this.key));
     this.push(out);
     callback();
   }
-}</code></pre>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 10: Using the Encrypt/Decrypt Streams -->
-    <div class="card">
-      <h2>🚀 Using Your Encrypt/Decrypt Streams</h2>
-      <ul>
-        <li><span class="emoji">🔗</span>Pipe data through your transform:
-          <pre><code>const fs = require('fs');
+}</code></pre></div><h3>Fragment 8</h3><div><pre><code>const fs = require('fs');
 const encrypt = new EncryptStream(42); // simple key
 const decrypt = new DecryptStream(42);
 
 fs.createReadStream('plain.txt')
   .pipe(encrypt)
   .pipe(fs.createWriteStream('encrypted.bin'))
-  .on('finish', () => {
+  .on('finish', () =&gt; {
     console.log('File encrypted!');
 
     // Now decrypt:
     fs.createReadStream('encrypted.bin')
       .pipe(decrypt)
       .pipe(fs.createWriteStream('decrypted.txt'))
-      .on('finish', () => {
+      .on('finish', () =&gt; {
         console.log('File decrypted back!');
       });
-  });</code></pre>
-        </li>
-        <li><span class="emoji">🎉</span>After running this, <code>decrypted.txt</code> matches <code>plain.txt</code>, proving your transform works.</li>
-      </ul>
-    </div>
-
-    <!-- Card 11: Stream Events & Methods -->
-    <div class="card">
-      <h2>📋 Common Stream Events & Methods</h2>
-      <ul>
-        <li><span class="emoji">📌</span><strong>Readable events:</strong>
-          <ul>
-            <li><code>data</code>: Emitted when a chunk is available.</li>
-            <li><code>end</code>: Emitted when no more data.</li>
-            <li><code>error</code>: Emitted on errors.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">📌</span><strong>Writable methods:</strong>
-          <ul>
-            <li><code>write(chunk)</code>: Write a chunk to the stream.</li>
-            <li><code>end()</code>: Signal that no more data will be written.</li>
-          </ul>
-        </li>
-        <li><span class="emoji">🔄</span><strong>Pipe method:</strong>
-          <ul>
-            <li>Connects a readable to a writable (or transform) automatically.</li>
-            <li>Example: <code>readable.pipe(writable);</code></li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Card 12: Putting It All Together -->
-    <div class="card">
-      <h2>🔗 Putting It All Together</h2>
-      <ul>
-        <li><span class="emoji">✅</span>First, practice using built-in readable streams (like <code>fs.createReadStream()</code>).</li>
-        <li><span class="emoji">✅</span>Next, create your own <code>Readable</code> class to see how data is pushed out in chunks.</li>
-        <li><span class="emoji">✅</span>Then, build a <code>Duplex</code> to handle both read and write behavior in one object.</li>
-        <li><span class="emoji">✅</span>Finally, implement a <code>Transform</code> to encrypt/decrypt data, learning how to manipulate raw bytes.</li>
-      </ul>
-    </div>
-
-    <!-- Card 13: Why Streams Are Crucial -->
-    <div class="card">
-      <h2>💡 Why Streams Are Crucial</h2>
-      <ul>
-        <li><span class="emoji">🚀</span>Without streams, Node.js would have to load entire files into memory—terrible for large data and slow performance.</li>
-        <li><span class="emoji">💾</span>Streams allow your program to process data as it arrives, using minimal memory.</li>
-        <li><span class="emoji">⚡</span>High-performance servers (file uploads, video processing) rely on streams to stay fast and responsive.</li>
-      </ul>
-    </div>
-
-    <!-- Card 14: Final Tips -->
-    <div class="card">
-      <h2>📋 Final Tips</h2>
-      <ul>
-        <li><span class="emoji">✍️</span>Write code along with tutorials—build small examples for each stream type.</li>
-        <li><span class="emoji">🔍</span>Experiment: change buffer sizes, add delays, and observe how chunks flow.</li>
-        <li><span class="emoji">🤝</span>Read Node.js official docs on <code>stream</code> to see additional methods like <code>pipe()</code> options, <code>destroy()</code>, and backpressure handling.</li>
-        <li><span class="emoji">🎉</span>With practice, streams will become second nature—unlocking powerful, efficient Node.js applications!</li>
-      </ul>
-    </div>
-
-  </div>
-</body>
+  });</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>📝 Beginner Notes: Bash Sourcing &amp; Reusable Code</title>
+  <title>source: sa kasalukuyang shell tumatakbo</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -56,53 +56,14 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-  <h1>🔄 Bash: Sourcing &amp; Reusable Code</h1>
-  <div class="container">
-
-    <!-- 1 -->
-    <div class="card">
-      <h2><span class="emoji">✏️</span>Defining Functions &amp; Variables</h2>
-      <ul>
-        <li>Function syntax:
-          <pre><code>myfunc() {
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · source · Taglish lesson</p><h1>source: sa kasalukuyang shell tumatakbo</h1><p>Kapag sourced ang file, puwede nitong baguhin ang current variables, functions, directory, at options. Hindi ito declaration-only import.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>source file o . file executes the contents now. Iba ito sa separate script process, na hindi basta nakakapagbago ng parent shell state. Source only reviewed trusted files dahil kasama ang arbitrary side effects.</p><p>Walang spaces sa ordinary shell assignment around =; quote variable expansions. Exported variables reach future children, pero hindi automatic exported ang lahat ng sourced variables. Hindi rin retroactive ang changes sa already-running o sibling shells.</p><p>Ang printed $ prompt marker ay hindi kasama sa command na ita-type. Maliit na variable example muna para kitang-kita kung ano ang nananatili sa session.</p></section><section class="tl-card"><h2>Mga code at command ng lesson</h2><p>Balikan ang paliwanag at corrections sa itaas habang sinusundan ang source fragments. May ilang snippets na bahagi ng mas malaking program, hindi standalone ready-to-run scripts. Piliin ang tamang shell at palitan ang sample paths bago gamitin.</p><h3>Fragment 1</h3><div><pre data-language="Bash"><code>myfunc() {
   echo "Hello!"
-}</code></pre>
-          Call with <code>myfunc</code>.</li>
-        <li>Variables:
-          <pre><code>myvar=100
-echo $myvar</code></pre>
-          Note: no spaces around <code>=</code>, use <code>$</code> when referencing.</li>
-      </ul>
-    </div>
-
-    <!-- 2 -->
-    <div class="card">
-      <h2><span class="emoji">📂</span>Making Code Available Everywhere</h2>
-      <p>To use your functions/vars/aliases in any shell, “include” your script:</p>
-      <pre><code>source ~/scripts.sh
+}</code></pre></div><h3>Fragment 2</h3><div><pre data-language="Bash"><code>myvar=100
+echo $myvar</code></pre></div><h3>Fragment 3</h3><div><pre data-language="Bash"><code>source ~/scripts.sh
 # or shorthand:
-. ~/scripts.sh</code></pre>
-      <p>This runs <code>scripts.sh</code> in the current shell.</p>
-    </div>
-
-    <!-- 3 -->
-    <div class="card">
-      <h2><span class="emoji">🚚</span>What Gets Imported?</h2>
-      <ul>
-        <li><strong>Functions</strong> — your custom bash functions.</li>
-        <li><strong>Variables</strong> — any <code>VAR=…</code> definitions.</li>
-        <li><strong>Aliases</strong> — e.g.
-          <pre><code>alias ll='ls -l'</code></pre>
-        </li>
-      </ul>
-      <p>After sourcing, you can immediately call them:</p>
-      <pre><code>$ myfunc
+. ~/scripts.sh</code></pre></div><h3>Fragment 4</h3><div><pre data-language="Bash"><code>alias ll='ls -l'</code></pre></div><h3>Fragment 5</h3><div><pre data-language="Bash"><code>$ myfunc
 $ echo $myvar
-$ ll</code></pre>
-    </div>
-
-  </div>
-</body>
+$ ll</code></pre></div></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>

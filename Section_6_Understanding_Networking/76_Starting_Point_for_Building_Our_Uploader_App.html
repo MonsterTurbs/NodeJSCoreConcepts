@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
-  <title>Uploader App – Beginner-Friendly Study Notes</title>
+  <title>Uploader plan: ano ang completed upload?</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -31,42 +31,7 @@
   </style>
 <link rel="stylesheet" href="../code-scroll.css" data-code-scroll-assets>
 <script defer src="../code-scroll.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../taglish-lesson.css">
 </head>
-<body>
-
-  <div class="card">
-    <h2><span class="emoji">🚀</span>Starting Point: Uploader App</h2>
-    <p>In the next <strong>five lectures</strong>, we will build our <strong>Uploader Application</strong> together.</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">⏰</span>Time Commitment</h2>
-    <ul>
-      <li>≈ <strong>2 hours</strong> total</li>
-      <li>Short, focused sessions (<em>five lectures</em>)</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🛠️</span>What You’ll Learn</h2>
-    <ul>
-      <li><strong>Net module</strong> in Node.js</li>
-      <li><strong>TCP</strong> fundamentals</li>
-      <li><strong>Streams</strong> for reading/writing data</li>
-      <li><strong>Networking</strong> concepts</li>
-      <li><strong>Transferring large files</strong> over the Internet</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🎯</span>Why It Matters</h2>
-    <p>By building an uploader, you’ll see how to move <strong>gigantic files</strong> reliably and efficiently across networks—an essential backend skill!</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="emoji">🗺️</span>Next Steps</h2>
-    <p>Jump into Lecture 1: Setting up the server and client for file uploads. See you there!</p>
-  </div>
-
-</body>
+<body class="tl-lesson"><main class="tl-page"><header class="tl-hero"><p class="tl-eyebrow">NodeJS · Uploader plan · Taglish lesson</p><h1>Uploader plan: ano ang completed upload?</h1><p>Client reads, server stores. Kailangan nating tukuyin ang metadata, payload, at final acceptance.</p><div class="tl-tools"><button type="button" onclick="window.print()">Print / Save as PDF</button></div></header><section class="tl-card"><h2>Himayin natin nang paisa-isa</h2><p>Define bounded metadata framing, max size, expected payload length, safe storage name, at acknowledgement. Header can split or arrive with payload; parser must preserve binary remainder. Per-connection state ang kailangan.</p><p>Honor backpressure at handle timeout/disconnect; separate partial files from accepted output. Tiny binary fixture with zeros at Unicode bytes muna, then exact comparison o suitable digest. Hindi kailangan giant file.</p><p>Raw TCP does not add identity, encryption, path safety, o durable storage. Name each boundary honestly habang sinusundan ang exercise. Sent is not yet saved.</p></section><footer>☕ Puwedeng mag-pause at bumalik. Gamitin ang Next kapag handa ka na sa susunod na lesson.</footer></main></body>
 </html>
